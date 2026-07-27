@@ -41,10 +41,43 @@ As per the assignment requirements, the final output will contain:
 *   Handle missing or zero-population values (imputation or removal).
 *   Verify Latitude and Longitude bounds (e.g., Lat between -90 and 90, Lon between -180 and 180).
 
-### Stage 2: Detect Metropolitan Cores (Anchors)
-*   **Local Density:** Calculate the radial population density for each city using a fixed search radius (e.g., a 15-mile Haversine distance).
-*   **National Baseline:** Group by `Country` and calculate the Median Local Density and the Median Absolute Deviation (MAD) for each nation.
-*   **Thresholding:** Calculate the Modified Z-Score for each city. Flag cities with a Modified Z-Score > 1 as Metropolitan Cores (`Is_Anchor = True`).
+### Stage 2: Identify Candidate Metropolitan Cores
+
+Metropolitan cores will be identified using a combination of settlement population, surrounding population mass, and regional prominence. National statistics may be used as supporting context, but cities will not be classified as cores solely because they are statistical outliers within their country.
+
+**Local Population Mass**
+
+For each city, calculate the total population represented by settlements within multiple distance bands, such as 15, 30, and 50 miles. Nearby cities may be weighted using a distance-decay function so that closer population contributes more strongly than population near the edge of the search area.
+
+[
+LocalMass_i = \sum_j Population_j \cdot e^{-d_{ij}/s}
+]
+
+where (d_{ij}) is the Haversine distance between cities (i) and (j), and (s) controls the rate of distance decay.
+
+**Regional Prominence**
+
+Measure whether the city is a meaningful center relative to nearby settlements. Cities located close to a substantially stronger core should generally be treated as secondary-core candidates rather than independent metropolitan anchors.
+
+**Minimum Core Eligibility**
+
+A city must meet an absolute minimum requirement based on either:
+
+* its own population;
+* the aggregate population within its surrounding catchment;
+* or a combination of both.
+
+This prevents small settlements from becoming metropolitan anchors merely because they are unusual relative to a sparse national baseline.
+
+**Country-Relative Context**
+
+Within each country, calculate population and local-mass percentiles to identify nationally or regionally important centers. These relative measures will supplement the absolute thresholds, particularly in countries with smaller populations, but will not independently determine anchor status.
+
+**Candidate Anchor Score**
+
+Create a composite score using transformed city population, surrounding population mass, and regional prominence. Cities exceeding the eligibility requirements and anchor-score threshold will be flagged as candidate metropolitan cores.
+
+The resulting anchors may include nearby primary and secondary centers. These will be reconciled during Stage 3 to form polycentric metropolitan hubs where appropriate.
 
 ### Stage 3: Merge Related Cores
 *   Identify Metropolitan Cores that exist in close physical proximity to one another (e.g., Dallas and Fort Worth, or San Francisco and Oakland).
