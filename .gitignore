@@ -32,6 +32,13 @@ data/reports/*
 !data/reports/field_completeness_global.csv
 !data/reports/traditional_msa_status_summary.csv
 
-# Sensitivity-variant outputs are regenerated with --all-variants.
+# Modelling outputs: the deliverable and the metro table are tracked, the
+# per-record detail files are regenerated with `python run_modelling.py`.
+data/output/*
+!data/output/msa_assignments.csv
+!data/output/generated_metros.csv
+
+# Sensitivity-variant and tuning-sweep outputs are regenerated on demand.
 data/processed/*__*.csv
 data/reports/*__*
+data/output/*__*

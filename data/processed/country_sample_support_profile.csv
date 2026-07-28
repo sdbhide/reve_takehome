@@ -1,5 +1,5 @@
 country,records,model_eligible_records,positive_population_records,unknown_population_records,missing_region_records,low_precision_records,duplicate_candidate_records,alias_records,population_sum,population_median,population_max,positive_population_share,unknown_population_share,missing_region_share,low_precision_share,duplicate_candidate_share,model_eligible_share,Country_Sample_Support_Tier,Country_Sparse_Sample,Country_High_Zero_Population_Rate,Country_Low_Coordinate_Precision,Country_Relative_Statistics_Eligible
-united states,7484,7484,7158,326,0,3,38,2,222987916.0,10567.0,8804190.0,0.9564,0.0436,0.0,0.0004,0.0051,1.0,High_Sample_Support,False,False,False,True
+united states,7484,7484,7158,326,0,3,45,2,222987916.0,10567.0,8804190.0,0.9564,0.0436,0.0,0.0004,0.006,1.0,High_Sample_Support,False,False,False,True
 france,2341,2341,2329,12,0,20,14,0,35659186.0,7105.0,794811.0,0.9949,0.0051,0.0,0.0085,0.006,1.0,High_Sample_Support,False,False,False,True
 united kingdom,1398,1398,1365,33,0,55,80,0,64457477.0,16446.0,8961989.0,0.9764,0.0236,0.0,0.0393,0.0572,1.0,High_Sample_Support,False,False,False,True
 italy,1114,1114,1112,2,0,1,2,0,29463156.0,11925.5,2318895.0,0.9982,0.0018,0.0,0.0009,0.0018,1.0,High_Sample_Support,False,False,False,True

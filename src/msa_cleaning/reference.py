@@ -163,14 +163,26 @@ ADMINISTRATIVE_NAME_SUFFIXES: tuple[str, ...] = (
 #: and must not be re-derived from population size: boundary definitions, census
 #: years and municipal-versus-urban-area figures routinely make a constituent
 #: district report a larger number than its parent.
+#: The source spells New York City that way, so both keys are declared: a
+#: registry that silently matches nothing is worse than no registry at all.
+_NEW_YORK_BOROUGHS: tuple[str, ...] = (
+    "brooklyn",
+    "queens",
+    "manhattan",
+    "bronx",
+    "the bronx",
+    "staten island",
+)
+
 PARENT_CHILD_SETTLEMENTS: dict[tuple[str, str], tuple[str, ...]] = {
-    ("united states", "new york"): (
-        "brooklyn",
-        "queens",
-        "manhattan",
-        "bronx",
-        "the bronx",
-        "staten island",
+    ("united states", "new york"): _NEW_YORK_BOROUGHS,
+    ("united states", "new york city"): _NEW_YORK_BOROUGHS,
+    ("united states", "boston"): (
+        "south boston",
+        "east boston",
+        "charlestown",
+        "dorchester",
+        "roxbury",
     ),
     ("united kingdom", "london"): (
         "city of london",

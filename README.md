@@ -1,25 +1,26 @@
-# MSA Generation — Data Cleaning Phase
+# Operational MSA Generation
 
-Take-home project for Revelio Labs. This repository implements the data-cleaning
-phase described in [`MSA_Data_Cleaning_Roadmap.md`](MSA_Data_Cleaning_Roadmap.md)
-and produces the single input file that the modelling phase in
-[`MSA_Modelling_Blueprint.md`](MSA_Modelling_Blueprint.md) consumes.
+Take-home project for Revelio Labs. Two phases: the data cleaning described in
+[`MSA_Data_Cleaning_Roadmap.md`](MSA_Data_Cleaning_Roadmap.md), then the
+metropolitan-area model described in
+[`MSA_Modelling_Blueprint.md`](MSA_Modelling_Blueprint.md).
 
 ```
-data/raw/RevelioLabs_LocationSample_Nov22.csv   →   data/processed/msa_model_nodes.csv
-              25,410 source records                     25,385 settlement nodes
+data/raw/RevelioLabs_LocationSample_Nov22.csv     25,410 source records
+                    │
+                    │  run_cleaning.py     Roadmap stages 0-9
+                    ▼
+data/processed/msa_model_nodes.csv                25,385 settlement nodes
+                    │
+                    │  run_modelling.py    Blueprint stages 2-7
+                    ▼
+data/output/msa_assignments.csv                   25,410 rows, 7 columns
 ```
 
-Every node in the output carries its own eligibility for each modelling function
-— anchor detection, local mass, assignment, labelling, validation — so the model
-never has to re-decide what a zero population or a duplicated city means.
-
-**Status: an interpretable modelling baseline, not an approved final input.** All
-25 acceptance gates pass and no blocking gate fails, but four pass *with
-documented exceptions* and 1,413 records remain `Pending_Review`. Those gates
-test the implemented structural and policy criteria; they do not certify that
-the open semantic questions listed at the bottom of this file have been
-answered.
+**The deliverable is [`data/output/msa_assignments.csv`](data/output/msa_assignments.csv)**
+— one row for every record in the supplied file, with the required columns:
+`City`, `State`, `Latitude`, `Longitude`, `Population`, `Traditional MSA`,
+`Your MSA`.
 
 ---
 
@@ -28,16 +29,57 @@ answered.
 ```bash
 pip install -r requirements.txt
 
-python run_cleaning.py                  # writes the cleaned dataset + reports
-python run_cleaning.py --all-variants   # plus the five sensitivity sets
-python run_cleaning.py --strict         # non-zero exit on a blocking QA gate
-python -m pytest tests -q               # 47 behavioural tests
+python run_cleaning.py                  # cleaned dataset + governance reports
+python run_modelling.py                 # generates the metros, writes the CSV
+python -m pytest tests -q               # 66 behavioural tests
 
-python examples/modelling_entrypoint.py # how the modelling phase picks it up
+python run_cleaning.py --all-variants   # the five cleaning sensitivity sets
+python run_modelling.py --tune          # parameter sweep + selection report
 ```
 
-Runs in about ten seconds on the supplied sample. Only `pandas` and `numpy` are
-required — the spatial index and entity resolution are implemented in-repo.
+About ten seconds per phase on the supplied sample. Only `pandas` and `numpy`
+are required — the spatial index, entity resolution and clustering metrics are
+implemented in-repo.
+
+---
+
+## The result
+
+| | |
+|---|---:|
+| Metros generated | 2,420 |
+| ...of them polycentric | 452 |
+| ...of them spanning a national border | 90 |
+| US metros | 214 |
+| Settlements placed in a metro | 19,524 (76.9%) |
+| Settlements left non-metro | 5,861 |
+| Share of world population in a metro | 95.2% |
+| Longest spoke-to-core distance | 105 km |
+
+Against the higher-confidence US benchmark the cleaning phase produced
+(6,025 records):
+
+| Measure | Value |
+|---|---:|
+| Metro / non-metro agreement | 85.1% |
+| ...recall of traditional metro records | 0.843 |
+| ...recall of traditional non-metro records | 0.876 |
+| Pairwise F1 (clustering) | 0.845 |
+| Adjusted Rand index | 0.840 |
+| Official MSAs reproduced as a single cluster | 237 of 289 |
+
+Sample of the delivered file:
+
+| City | State | Population | Traditional MSA | Your MSA |
+|---|---|---:|---|---|
+| Mahopac | New York | 8,369 | New York-Northern New Jersey-Long Island NY-NJ-PA MSA | New York City MSA |
+| Gibbsboro | New Jersey | 2,244 | Philadelphia-Camden-Wilmington PA-NJ-DE-MD MSA | Philadelphia MSA |
+| New Martinsville | West Virginia | 5,218 | WV NONMETROPOLITAN AREA | Non-Metro: New Martinsville |
+| Jacksonville | Oregon | 2,883 | Jacksonville FL MSA | Medford-Ashland MSA |
+
+That last row is the model disagreeing with the benchmark and being right: the
+supplied label matched an Oregon town to a Florida metro by name, which is one
+of the 915 label errors the cleaning phase flagged.
 
 ---
 
@@ -169,27 +211,136 @@ being discarded.
 
 ---
 
+## How the model works
+
+Each stage is one module under `src/msa_modelling/stages/`, mapped onto the
+blueprint.
+
+**Stage 2 — candidate cores.** For every settlement, the population within 15,
+30 and 50 miles plus a distance-decayed total, `Σ pop_j · e^(−d/25km)`. Local
+mass is *not* restricted by country: the objective is a border-agnostic model,
+so a town across a national border still contributes.
+
+A core must clear an absolute floor — 50,000 of its own people, or 250,000
+within 15 miles — and then score above the anchor threshold. The catchment band
+is deliberately tight: measured over 50 miles, *any* village near a city clears
+250,000, and an early version made 21,166 of 25,385 settlements metropolitan
+anchors.
+
+Regional prominence enters as a **discount, not a bonus**. Prominence is a
+city's population as a share of its strongest neighbour's, so an isolated hamlet
+scores 1.0 — in nobody's shadow — and an additive term would hand it the same
+credit as Tokyo. As a multiplier it leaves size to carry the score and only
+demotes cities standing next to something much larger, which is what the
+blueprint asks for.
+
+**Stage 3 — polycentric hubs.** Cores merge when they are within 15 miles, or
+within 35 miles *with* built-up area continuing between them. Merging is
+transitive, so proximity alone chains a dense corridor into one hub: an early
+run produced a "Cologne-Koln-Amsterdam MSA" of 44 cores spanning three
+countries. A hub is now capped at 50 miles core-to-core, which keeps
+Dallas–Fort Worth (67 km) and San Jose–San Francisco–Oakland (67 km) whole while
+refusing the Rhine–Randstad chain.
+
+**Stages 4 and 5 — assignment, or non-metro.** Each city joins the hub with the
+greatest `CoreMass / Distance²` within 65 miles, provided the pull clears a
+minimum. The spoke's own population is deliberately absent from that expression:
+it is constant across every candidate hub so it cannot change the winner, and
+including it would score every unknown-population settlement at zero — the
+1,478 records the cleaning phase kept precisely so they could still be placed.
+Confidence combines the strength of the pull, the margin over the runner-up, and
+proximity.
+
+**Stage 6 — labels.** The leading one to three cities of a cluster, by
+population, joined with hyphens and suffixed "MSA"; only cities the cleaning
+phase marked `Eligible_For_Metro_Label` may appear. Two candidates within 8 km
+are one place under two names — Cologne and Köln, St Paul and Saint Paul — and
+only the larger is named. Where two clusters would still collide, the leading
+city's region disambiguates, so every label in the delivered file identifies
+exactly one cluster.
+
+**Stage 7 — evaluation.** Structural metrics apply to all 215 countries and need
+no benchmark. Benchmark agreement is measured only on the US higher-confidence
+subset, and as a *clustering* comparison rather than a string match: generated
+labels are new strings, so what is compared is whether the two schemes agree, for
+each pair of benchmark cities, on belonging together.
+
+### Tuning, and one metric that lies
+
+`python run_modelling.py --tune` sweeps the maximum assignment distance against
+the minimum attraction and ranks runs by the **mean of the two benchmark
+recalls** — not by pairwise F1.
+
+F1 is computed only over records that *both* schemes call metropolitan, so it
+improves as the model gives up on assigning cities at all. The sweep's highest
+F1 (0.968) comes from a configuration that leaves 62% of the world non-metro and
+agrees with the benchmark on barely half of all records. Balanced recall cannot
+be gamed that way, because shrinking the metro side costs metro recall directly.
+The chosen operating point — 65 miles, attraction 150 — scores 0.859 balanced
+recall with F1 0.845.
+
+The benchmark itself is *higher confidence, not ground truth*. It cannot detect
+a wrong MSA match inside the correct state, so disagreement is a prompt to look
+at a case, not proof the model is wrong.
+
+### Known limitations
+
+1. **Coverage bounds the labels.** Paris, France is not in the supplied sample,
+   so the Île-de-France cluster is named after the largest French city that is
+   (`Cergy Pontoise-Saint Quentin en Yvelines-Boulogne Billancourt MSA`). The
+   labels describe the sample, not the world.
+2. **Some official MSAs are split or absorbed.** Riverside–San Bernardino–
+   Ontario becomes five clusters — that official area extends far into the
+   desert — and Allentown is absorbed into Philadelphia at 80 km. Both are
+   visible in `data/reports/modelling_per_traditional_msa.csv`.
+3. **Dense corridors are a judgement call.** Manchester, Liverpool and Leeds end
+   up in one hub. There is no benchmark outside the US to adjudicate that, and
+   the hub-span cap is the lever if a reviewer disagrees.
+4. **The model inherits the cleaning phase's open items**, including 1,413
+   records still marked `Pending_Review`.
+
+---
+
 ## Repository layout
 
 ```
-run_cleaning.py                    CLI entry point
-examples/modelling_entrypoint.py   how modelling consumes the output
+run_cleaning.py                    phase 1 entry point
+run_modelling.py                   phase 2 entry point
+examples/modelling_entrypoint.py   the handoff contract, demonstrated
+
 src/msa_cleaning/
     config.py         every threshold and the sensitivity variants
     reference.py      declared reference data (country aliases, US state codes,
-                      parent/child settlements, administrative name patterns)
+                      parent/child settlements, administrative overrides)
     registry.py       cleaning-rule registry, severities, decision log
     normalize.py      raw / display / match / core / compact string forms
     geo.py            Haversine + a grid spatial index (no scipy needed)
     stages/           one module per roadmap stage, 0 through 9
     pipeline.py       orchestration
     model_input.py    the handoff API for the modelling phase
-tests/                47 behavioural tests, including regression cases
-                      for every semantic decision above
+
+src/msa_modelling/
+    config.py         every tunable parameter, in miles where the blueprint is
+    spatial.py        vectorised neighbourhood sums and nearest-hub search
+    stages/           one module per blueprint stage, 2 through 7
+    pipeline.py       orchestration
+    output.py         the delivered seven-column CSV
+
+tests/                66 behavioural tests across both phases
 data/raw/             the immutable source file
 data/processed/       cleaned datasets
-data/reports/         diagnostics, decision log, QA acceptance report
+data/output/          the deliverable and the generated metro table
+data/reports/         diagnostics, decision log, QA and modelling reports
 ```
+
+| Blueprint stage | Module | Produces |
+|---|---|---|
+| 1 Clean and validate | *(phase 1)* | `msa_model_nodes.csv` |
+| 2 Candidate cores | `stage2_cores.py` | Local mass, prominence, anchor score, `Is_Metro_Core` |
+| 3 Merge related cores | `stage3_hubs.py` | Polycentric hubs, merge decisions with reasons |
+| 4/5 Assign or leave non-metro | `stage4_assignment.py` | `Metro_ID`, classification, confidence |
+| 6 Generate labels | `stage6_labels.py` | `Your MSA` labels, cluster summaries |
+| 7 Evaluate | `stage7_evaluate.py` | Structural metrics, benchmark agreement |
 
 Each stage module maps one-to-one onto a roadmap stage:
 
