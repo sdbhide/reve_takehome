@@ -1,0 +1,1213 @@
+left_city,left_region,right_city,right_region,country,distance_km,merged,reason
+Kunsan,Jeonbuk,Gunsan,Jeollabuk do,South Korea,0.0,True,cores within the close-merge distance
+Gondar,Amhara,Gonder,Amara,Ethiopia,0.0,True,cores within the close-merge distance
+Brugge,Flanders,Bruges,Flanders,Belgium,0.0,True,cores within the close-merge distance
+Campos,Rio de Janeiro,Campos dos Goytacazes,Rio de Janeiro,Brazil,0.01,True,cores within the close-merge distance
+Antwerp,Flanders,Antwerpen,Flanders,Belgium,0.01,True,cores within the close-merge distance
+Nuremberg,Bavaria,Nurnberg,Bavaria,Germany,0.03,True,cores within the close-merge distance
+Uzhhorod,Zakarpats Ka Oblast,Uzhgorod,Transcarpathia,Ukraine,0.04,True,cores within the close-merge distance
+Las Pinas City,Las Pinas,Las Pinas,Metro Manila,Philippines,0.08,True,cores within the close-merge distance
+Tel Aviv Yafo,Tel Aviv,Tel Aviv,Tel Aviv,Israel,0.11,True,cores within the close-merge distance
+Lucerne,Luzern,Luzern,Lucerne,Switzerland,0.21,True,cores within the close-merge distance
+Reggio Emilia,Emilia Romagna,Reggio Nell Emilia,Emilia Romagna,Italy,0.25,True,cores within the close-merge distance
+Udupi,Karnataka,Udipi,Karnataka,India,0.27,True,cores within the close-merge distance
+Cergy Pontoise,Ile de France,Cergy,Ile de France,France,0.31,True,cores within the close-merge distance
+Frankfurt,Hesse,Frankfurt Am Main,Hesse,Germany,0.38,True,cores within the close-merge distance
+Geneve,Geneva,Geneva,Geneve,Switzerland,0.41,True,cores within the close-merge distance
+Purnia,Bihar,Purnea,Bihar,India,0.44,True,cores within the close-merge distance
+Santiago de Queretaro,Queretaro,Queretaro,Queretaro,Mexico,0.5,True,cores within the close-merge distance
+Quilon,Kerala,Kollam,Kerala,India,0.5,True,cores within the close-merge distance
+Suhaj,Suhaj,Sohag,Sohag,Egypt,0.51,True,cores within the close-merge distance
+Bangalore,Karnataka,Bengaluru,Karnataka,India,0.52,True,cores within the close-merge distance
+Rostov,Rostovskaya Oblast,Rostov Na Donu,Rostov,Russia,0.54,True,cores within the close-merge distance
+Płock,Mazovia,Plock,Mazowieckie,Poland,0.56,True,cores within the close-merge distance
+Villa de Alvarez,Colima,Colima,Colima,Mexico,0.65,True,cores within the close-merge distance
+Sirnak,Sirnak,Sırnak,Sırnak,Turkey,0.66,True,cores within the close-merge distance
+Kempten Allgau,Bavaria,Kempten,Bavaria,Germany,0.76,True,cores within the close-merge distance
+Pilsen,Plzensky Kraj,Plzen,Plzensky Kraj,Czechia,0.76,True,cores within the close-merge distance
+Trichur,Kerala,Thrissur,Kerala,India,0.82,True,cores within the close-merge distance
+Goma,Nord Kivu,Goma,Nord Kivu,Democratic Republic of the Congo,0.82,True,cores within the close-merge distance
+Cape Breton,Nova Scotia,Sydney,Nova Scotia,Canada,0.88,True,cores within the close-merge distance
+Donostia San Sebastian,Basque Country,Donostia,Basque Country,Spain,0.89,True,cores within the close-merge distance
+Saint Paul,Minnesota,St Paul,Minnesota,United States,0.92,True,cores within the close-merge distance
+Almere,Flevoland,Almere Stad,Flevoland,Netherlands,0.99,True,cores within the close-merge distance
+Durango,Durango,Victoria de Durango,Durango,Mexico,1.01,True,cores within the close-merge distance
+Jazan,Jazan,Jizan,Jazan Region,Saudi Arabia,1.06,True,cores within the close-merge distance
+Esfahan,Esfahan,Isfahan,Isfahan,Iran,1.09,True,cores within the close-merge distance
+Bacolod,Bacolod,Bacolod City,Western Visayas,Philippines,1.1,True,cores within the close-merge distance
+Beyrouth,Beyrouth,Beirut,Beyrouth,Lebanon,1.12,True,cores within the close-merge distance
+Umtata,Eastern Cape,Mthatha,Eastern Cape,South Africa,1.12,True,cores within the close-merge distance
+Koln,North Rhine Westphalia,Cologne,North Rhine Westphalia,Germany,1.13,True,cores within the close-merge distance
+Jambi City,Jambi,Jambi,Jambi,Indonesia,1.34,True,cores within the close-merge distance
+Aqaba,Aqaba,Al Aqabah,Al Aqabah,Jordan,1.34,True,cores within the close-merge distance
+East Hampton,Virginia,Hampton,Virginia,United States,1.47,True,cores within the close-merge distance
+Pedro Juan Caballero,Amambay,Ponta Pora,Mato Grosso do Sul,Paraguay,1.47,True,cores within the close-merge distance
+Agrı,Agrı,Agri,Agri,Turkey,1.5,True,cores within the close-merge distance
+Suresnes,Ile de France,Puteaux,Ile de France,France,1.51,True,cores within the close-merge distance
+Kozhikode,Kerala,Calicut,Kerala,India,1.51,True,cores within the close-merge distance
+Sudbury,Ontario,Greater Sudbury,Ontario,Canada,1.53,True,cores within the close-merge distance
+Xalapa de Enriquez,Veracruz,Xalapa,Veracruz,Mexico,1.56,True,cores within the close-merge distance
+Rock Island,Illinois,Davenport,Iowa,United States,1.58,True,cores within the close-merge distance
+Clichy,Ile de France,Levallois Perret,Ile de France,France,1.68,True,cores within the close-merge distance
+Mannheim,Baden Wurttemberg,Ludwigshafen Am Rhein,Rheinland Pfalz,Germany,1.72,True,cores within the close-merge distance
+Levallois Perret,Ile de France,Neuilly Sur Seine,Ile de France,France,1.73,True,cores within the close-merge distance
+Al Fujairah City,Fujairah,Al Fujayrah,Al Fujayrah,United Arab Emirates,1.74,True,cores within the close-merge distance
+Santa Cruz,Santa Cruz,Santa Cruz de la Sierra,Santa Cruz,Bolivia,1.76,True,cores within the close-merge distance
+Vincennes,Ile de France,Montreuil,Ile de France,France,1.78,True,cores within the close-merge distance
+Thoothukudi,Tamil Nadu,Tuticorin,Tamil Nadu,India,1.78,True,cores within the close-merge distance
+Bobigny,Ile de France,Drancy,Ile de France,France,1.81,True,cores within the close-merge distance
+Le Blanc Mesnil,Ile de France,Drancy,Ile de France,France,1.86,True,cores within the close-merge distance
+Aguimes,Canary Islands,Ingenio,Canary Islands,Spain,1.86,True,cores within the close-merge distance
+Clichy,Ile de France,Saint Ouen,Ile de France,France,1.88,True,cores within the close-merge distance
+Miramar,Florida,Pembroke Pines,Florida,United States,1.95,True,cores within the close-merge distance
+Shreveport,Louisiana,Bossier City,Louisiana,United States,1.98,True,cores within the close-merge distance
+Bettendorf,Iowa,Moline,Illinois,United States,1.98,True,cores within the close-merge distance
+Saint Maur des Fosses,Ile de France,Creteil,Ile de France,France,2.02,True,cores within the close-merge distance
+Fontenay Sous Bois,Ile de France,Rosny Sous Bois,Ile de France,France,2.12,True,cores within the close-merge distance
+Rueil Malmaison,Ile de France,Nanterre,Ile de France,France,2.13,True,cores within the close-merge distance
+Clamart,Ile de France,Issy les Moulineaux,Ile de France,France,2.14,True,cores within the close-merge distance
+Noisy le Sec,Ile de France,Bondy,Ile de France,France,2.15,True,cores within the close-merge distance
+Asnieres Sur Seine,Ile de France,Colombes,Ile de France,France,2.15,True,cores within the close-merge distance
+Mersa Matruh,Matruh,Matruh,Matruh,Egypt,2.21,True,cores within the close-merge distance
+Gennevilliers,Ile de France,Asnieres Sur Seine,Ile de France,France,2.22,True,cores within the close-merge distance
+Puteaux,Ile de France,Neuilly Sur Seine,Ile de France,France,2.25,True,cores within the close-merge distance
+Noisy le Sec,Ile de France,Bobigny,Ile de France,France,2.29,True,cores within the close-merge distance
+East Jerusalem,West Bank,Jerusalem,Jerusalem,Palestinian Territory,2.3,True,cores within the close-merge distance
+Montrouge,Ile de France,Bagneux,Ile de France,France,2.33,True,cores within the close-merge distance
+Santana do Livramento,Rio Grande do Sul,Rivera,Rivera,Brazil,2.36,True,cores within the close-merge distance
+Le Blanc Mesnil,Ile de France,Aulnay Sous Bois,Ile de France,France,2.38,True,cores within the close-merge distance
+Skanes,Al Munastir,Monastir,Al Munastir,Tunisia,2.43,True,cores within the close-merge distance
+Meudon,Ile de France,Boulogne Billancourt,Ile de France,France,2.45,True,cores within the close-merge distance
+Murray,Utah,Millcreek,Utah,United States,2.46,True,cores within the close-merge distance
+Saint Maur des Fosses,Ile de France,Champigny Sur Marne,Ile de France,France,2.5,True,cores within the close-merge distance
+Epinay Sur Seine,Ile de France,Gennevilliers,Ile de France,France,2.5,True,cores within the close-merge distance
+Puteaux,Ile de France,Nanterre,Ile de France,France,2.54,True,cores within the close-merge distance
+Brownsville,Texas,Heroica Matamoros,Tamaulipas,United States,2.54,True,cores within the close-merge distance
+Aulnay Sous Bois,Ile de France,Sevran,Ile de France,France,2.55,True,cores within the close-merge distance
+Asnieres Sur Seine,Ile de France,Levallois Perret,Ile de France,France,2.56,True,cores within the close-merge distance
+Clamart,Ile de France,Meudon,Ile de France,France,2.63,True,cores within the close-merge distance
+Montrouge,Ile de France,Issy les Moulineaux,Ile de France,France,2.74,True,cores within the close-merge distance
+Vandœuvre les Nancy,Grand Est,Nancy,Grand Est,France,2.78,True,cores within the close-merge distance
+Dartmouth,Nova Scotia,Halifax,Nova Scotia,Canada,2.79,True,cores within the close-merge distance
+Vila Nova de Gaia,Porto,Porto,Porto,Portugal,2.85,True,cores within the close-merge distance
+Creteil,Ile de France,Maisons Alfort,Ile de France,France,2.86,True,cores within the close-merge distance
+Tlemcen,Tlemcen,Mansoura,Tlemcen,Algeria,2.9,True,cores within the close-merge distance
+Godoy Cruz,Mendoza,Mendoza,Mendoza,Argentina,2.93,True,cores within the close-merge distance
+Aubervilliers,Ile de France,Saint Denis,Ile de France,France,3.01,True,cores within the close-merge distance
+Livry Gargan,Ile de France,Sevran,Ile de France,France,3.05,True,cores within the close-merge distance
+Saint Cloud,Minnesota,St Cloud,Minnesota,United States,3.08,True,cores within the close-merge distance
+Fontenay Sous Bois,Ile de France,Montreuil,Ile de France,France,3.08,True,cores within the close-merge distance
+St George,Utah,Saint George,Utah,United States,3.08,True,cores within the close-merge distance
+Pantin,Ile de France,Aubervilliers,Ile de France,France,3.12,True,cores within the close-merge distance
+Las Vegas,Nevada,North las Vegas,Nevada,United States,3.19,True,cores within the close-merge distance
+Takoradi,Western,Sekondi Takoradi,Western,Ghana,3.2,True,cores within the close-merge distance
+Lyon,Auvergne Rhone Alpes,Villeurbanne,Auvergne Rhone Alpes,France,3.21,True,cores within the close-merge distance
+Chesapeake,Virginia,Norfolk,Virginia,United States,3.22,True,cores within the close-merge distance
+Taguig City,Taguig,Taguig,Metro Manila,Philippines,3.25,True,cores within the close-merge distance
+Vitry Sur Seine,Ile de France,Villejuif,Ile de France,France,3.27,True,cores within the close-merge distance
+Argenteuil,Ile de France,Colombes,Ile de France,France,3.27,True,cores within the close-merge distance
+Little Rock,Arkansas,North Little Rock,Arkansas,United States,3.29,True,cores within the close-merge distance
+Normal,Illinois,Bloomington,Illinois,United States,3.35,True,cores within the close-merge distance
+Noisy le Sec,Ile de France,Montreuil,Ile de France,France,3.41,True,cores within the close-merge distance
+Butterworth,Penang,George Town,Penang,Malaysia,3.42,True,cores within the close-merge distance
+Tourcoing,Hauts de France,Roubaix,Hauts de France,France,3.43,True,cores within the close-merge distance
+Pantin,Ile de France,Bobigny,Ile de France,France,3.44,True,cores within the close-merge distance
+Epinay Sur Seine,Ile de France,Saint Denis,Ile de France,France,3.46,True,cores within the close-merge distance
+Nuevo Laredo,Tamaulipas,Laredo,Texas,Mexico,3.46,True,cores within the close-merge distance
+Sarcelles,Ile de France,Garges les Gonesse,Ile de France,France,3.58,True,cores within the close-merge distance
+Aqtobe,Aqtobe,Aktobe,Aqtobe,Kazakhstan,3.66,True,cores within the close-merge distance
+Beau Bassin Rose Hill,Plaines Wilhems,Quatre Bornes,Plaines Wilhems,Mauritius,3.66,True,cores within the close-merge distance
+Kryvyy Rih,Dnipropetrovsk Oblast,Kryvyi Rih,Dnipropetrovs Ka Oblast,Ukraine,3.8,True,cores within the close-merge distance
+Delmas 73,Ouest,Port Au Prince,Ouest,Haiti,3.8,True,cores within the close-merge distance
+Vitry Sur Seine,Ile de France,Maisons Alfort,Ile de France,France,3.8,True,cores within the close-merge distance
+Vacoas,Plaines Wilhems,Quatre Bornes,Plaines Wilhems,Mauritius,3.81,True,cores within the close-merge distance
+Villejuif,Ile de France,Bagneux,Ile de France,France,3.81,True,cores within the close-merge distance
+Monclova,Coahuila,Frontera,Coahuila,Mexico,3.92,True,cores within the close-merge distance
+Leicester,England,Birstall,Leicester,United Kingdom,3.97,True,cores within the close-merge distance
+Tunis,Tunis,Gouvernorat de Tunis,Tunis,Tunisia,4.01,True,cores within the close-merge distance
+Gothenburg,Vastra Gotaland,Goteborg,Vastra Gotaland,Sweden,4.03,True,cores within the close-merge distance
+Santo Domingo,Ozama,Santo Domingo Este,Santo Domingo,Dominican Republic,4.05,True,cores within the close-merge distance
+Argenteuil,Ile de France,Sartrouville,Ile de France,France,4.07,True,cores within the close-merge distance
+Suresnes,Ile de France,Boulogne Billancourt,Ile de France,France,4.1,True,cores within the close-merge distance
+Chelles,Ile de France,Noisy le Grand,Ile de France,France,4.13,True,cores within the close-merge distance
+Pessac,Nouvelle Aquitaine,Merignac,Nouvelle Aquitaine,France,4.22,True,cores within the close-merge distance
+Pasco,Washington,Kennewick,Washington,United States,4.23,True,cores within the close-merge distance
+Windsor,Ontario,Detroit,Michigan,Canada,4.23,True,cores within the close-merge distance
+Delmas 73,Ouest,Petion Ville,Ouest,Haiti,4.28,True,cores within the close-merge distance
+Murray,Utah,Taylorsville,Utah,United States,4.29,True,cores within the close-merge distance
+Dosquebradas,Risaralda,Pereira,Risaralda,Colombia,4.3,True,cores within the close-merge distance
+Santo Andre,Sao Paulo,Sao Bernardo do Campo,Sao Paulo,Brazil,4.3,True,cores within the close-merge distance
+Carapicuiba,Sao Paulo,Barueri,Sao Paulo,Brazil,4.4,True,cores within the close-merge distance
+West Haven,Connecticut,New Haven,Connecticut,United States,4.46,True,cores within the close-merge distance
+Tampico,Tamaulipas,Ciudad Madero,Tamaulipas,Mexico,4.51,True,cores within the close-merge distance
+Kansas City,Missouri,Kansas City,Kansas,United States,4.51,True,cores within the close-merge distance
+Merkezefendi,Denizli,Denizli,Denizli,Turkey,4.55,True,cores within the close-merge distance
+Corbeil Essonnes,Ile de France,Evry,Ile de France,France,4.56,True,cores within the close-merge distance
+Johor Bahru,Johor,Woodlands,,Malaysia,4.6,True,cores within the close-merge distance
+Hawalli,Hawalli,As Salimiyah,Hawalli,Kuwait,4.61,True,cores within the close-merge distance
+Peristeri,Attica,Athens,Attica,Greece,4.72,True,cores within the close-merge distance
+West Hartford,Connecticut,Hartford,Connecticut,United States,4.73,True,cores within the close-merge distance
+Stratford,Connecticut,Bridgeport,Connecticut,United States,4.75,True,cores within the close-merge distance
+Antony,Ile de France,Bagneux,Ile de France,France,4.78,True,cores within the close-merge distance
+Saint Denis,Ile de France,Garges les Gonesse,Ile de France,France,4.81,True,cores within the close-merge distance
+Foz do Iguacu,Parana,Ciudad del Este,Alto Parana,Brazil,4.82,True,cores within the close-merge distance
+Vitoria,Espirito Santo,Vila Velha,Espirito Santo,Brazil,4.86,True,cores within the close-merge distance
+Alappuzha,Kerala,Alleppey,Kerala,India,4.92,True,cores within the close-merge distance
+El Paso,Texas,Ciudad Juarez,Chihuahua,United States,4.94,True,cores within the close-merge distance
+Bnei Brak,Tel Aviv,Tel Aviv,Tel Aviv,Israel,5.02,True,cores within the close-merge distance
+Sandy,Utah,South Jordan,Utah,United States,5.05,True,cores within the close-merge distance
+Sandy,Utah,West Jordan,Utah,United States,5.06,True,cores within the close-merge distance
+Las Pinas,Metro Manila,Paranaque City,Metro Manila,Philippines,5.08,True,cores within the close-merge distance
+Bordeaux,Nouvelle Aquitaine,Merignac,Nouvelle Aquitaine,France,5.1,True,cores within the close-merge distance
+Petah Tiqva,Central District,Bnei Brak,Tel Aviv,Israel,5.11,True,cores within the close-merge distance
+Davenport,Iowa,Bettendorf,Iowa,United States,5.16,True,cores within the close-merge distance
+Rosny Sous Bois,Ile de France,Noisy le Grand,Ile de France,France,5.17,True,cores within the close-merge distance
+Springfield,Oregon,Eugene,Oregon,United States,5.21,True,cores within the close-merge distance
+Sao Joao de Meriti,Rio de Janeiro,Belford Roxo,Rio de Janeiro,Brazil,5.22,True,cores within the close-merge distance
+Taguig City,Taguig,Paranaque City,Metro Manila,Philippines,5.25,True,cores within the close-merge distance
+Concordia,Entre Rios,Salto,Salto,Argentina,5.26,True,cores within the close-merge distance
+Manila,Metro Manila,Caloocan City,Metro Manila,Philippines,5.27,True,cores within the close-merge distance
+Sparks,Nevada,Reno,Nevada,United States,5.27,True,cores within the close-merge distance
+Shevchenko,Mangghystau,Mangghystau,Mangghystau,Kazakhstan,5.32,True,cores within the close-merge distance
+Nova Iguacu,Rio de Janeiro,Belford Roxo,Rio de Janeiro,Brazil,5.33,True,cores within the close-merge distance
+Curepipe,Plaines Wilhems,Vacoas,Plaines Wilhems,Mauritius,5.36,True,cores within the close-merge distance
+Chicopee,Massachusetts,Springfield,Massachusetts,United States,5.46,True,cores within the close-merge distance
+Stockton on Tees,England,Middlesbrough,England,United Kingdom,5.47,True,cores within the close-merge distance
+North Shore,Auckland,Auckland,Auckland,New Zealand,5.53,True,cores within the close-merge distance
+San Salvador,San Salvador,Soyapango,San Salvador,El Salvador,5.61,True,cores within the close-merge distance
+Diyarbakır,Diyarbakır,Diyarbakir,Diyarbakir,Turkey,5.66,True,cores within the close-merge distance
+Recife,Pernambuco,Olinda,Pernambuco,Brazil,5.76,True,cores within the close-merge distance
+Saanich,British Columbia,Victoria,British Columbia,Canada,5.77,True,cores within the close-merge distance
+Palm Bay,Florida,Melbourne,Florida,United States,5.79,True,cores within the close-merge distance
+Valenzuela,Valenzuela,Caloocan City,Metro Manila,Philippines,5.85,True,cores within the close-merge distance
+Soledad,Atlantico,Barranquilla,Atlantico,Colombia,5.86,True,cores within the close-merge distance
+Joue les Tours,Centre,Tours,Centre,France,5.87,True,cores within the close-merge distance
+Lansing,Michigan,East Lansing,Michigan,United States,5.87,True,cores within the close-merge distance
+West Valley City,Utah,Taylorsville,Utah,United States,5.88,True,cores within the close-merge distance
+Massa,Tuscany,Carrara,Tuscany,Italy,5.89,True,cores within the close-merge distance
+Diadema,Sao Paulo,Sao Bernardo do Campo,Sao Paulo,Brazil,5.95,True,cores within the close-merge distance
+Arlington,Virginia,Washington,Washington D C,United States,6.08,True,cores within the close-merge distance
+Dehiwala Mount Lavinia,Western,Maharagama,Western,Sri Lanka,6.17,True,cores within the close-merge distance
+College Station,Texas,Bryan,Texas,United States,6.18,True,cores within the close-merge distance
+Neuquen,Neuquen,Cipolletti,Rio Negro,Argentina,6.27,True,cores within the close-merge distance
+Sosnowiec,Silesia,Katowice,Silesia,Poland,6.28,True,cores within the close-merge distance
+Bilbao,Basque Country,Barakaldo,Basque Country,Spain,6.32,True,cores within the close-merge distance
+Wyoming,Michigan,Grand Rapids,Michigan,United States,6.33,True,cores within the close-merge distance
+San Nicolas de los Garza,Nuevo Leon,Ciudad General Escobedo,Nuevo Leon,Mexico,6.35,True,cores within the close-merge distance
+Zapopan,Jalisco,Guadalajara,Jalisco,Mexico,6.35,True,cores within the close-merge distance
+Carrefour,Ouest,Port Au Prince,Ouest,Haiti,6.37,True,cores within the close-merge distance
+East Hartford,Connecticut,Hartford,Connecticut,United States,6.4,True,cores within the close-merge distance
+Tonala,Jalisco,Tlaquepaque,Jalisco,Mexico,6.41,True,cores within the close-merge distance
+Lustenau,Vorarlberg,Dornbirn,Vorarlberg,Austria,6.42,True,cores within the close-merge distance
+West Jordan,Utah,Taylorsville,Utah,United States,6.45,True,cores within the close-merge distance
+Sao Joao de Meriti,Rio de Janeiro,Duque de Caxias,Rio de Janeiro,Brazil,6.53,True,cores within the close-merge distance
+Benoni,Gauteng,Boksburg,Gauteng,South Africa,6.64,True,cores within the close-merge distance
+Mount Pleasant,South Carolina,Charleston,South Carolina,United States,6.68,True,cores within the close-merge distance
+La Laguna,Canary Islands,Santa Cruz de Tenerife,Canary Islands,Spain,6.68,True,cores within the close-merge distance
+Davie,Florida,Pembroke Pines,Florida,United States,6.7,True,cores within the close-merge distance
+Bregenz,Vorarlberg,Lindau,Bavaria,Austria,6.72,True,cores within the close-merge distance
+Aqaba,Aqaba,Eilat,Southern District,Jordan,6.74,True,cores within the close-merge distance
+Cuiaba,Mato Grosso,Varzea Grande,Mato Grosso,Brazil,6.81,True,cores within the close-merge distance
+Kentwood,Michigan,Wyoming,Michigan,United States,6.94,True,cores within the close-merge distance
+South Jordan,Utah,Draper,Utah,United States,6.95,True,cores within the close-merge distance
+Quezon City,Metro Manila,Pasig City,Metro Manila,Philippines,6.97,True,cores within the close-merge distance
+Getxo,Basque Country,Barakaldo,Basque Country,Spain,6.99,True,cores within the close-merge distance
+Kalamaria,Central Macedonia,Thessaloniki,Central Macedonia,Greece,6.99,True,cores within the close-merge distance
+Subang Jaya,Selangor,Shah Alam,Selangor,Malaysia,7.01,True,cores within the close-merge distance
+Giza,Giza,Cairo,Cairo,Egypt,7.11,True,cores within the close-merge distance
+Irondequoit,New York,Rochester,New York,United States,7.14,True,cores within the close-merge distance
+Pasig City,Metro Manila,Taguig,Metro Manila,Philippines,7.22,True,cores within the close-merge distance
+Timoteo,Minas Gerais,Coronel Fabriciano,Minas Gerais,Brazil,7.27,True,cores within the close-merge distance
+Suzano,Sao Paulo,Itaquaquecetuba,Sao Paulo,Brazil,7.34,True,cores within the close-merge distance
+Gatineau,Quebec,Ottawa,Ontario,Canada,7.35,True,cores within the close-merge distance
+Vina del Mar,Valparaiso,Valparaiso,Valparaiso,Chile,7.36,True,cores within the close-merge distance
+Al Buraymi,Al Buraimi,Al Ain City,Abu Dhabi,Oman,7.37,True,cores within the close-merge distance
+Rialto,California,San Bernardino,California,United States,7.42,True,cores within the close-merge distance
+Meudon,Ile de France,Versailles,Ile de France,France,7.47,True,cores within the close-merge distance
+Hollywood,Florida,Pembroke Pines,Florida,United States,7.49,True,cores within the close-merge distance
+Dehiwala Mount Lavinia,Western,Moratuwa,Western,Sri Lanka,7.56,True,cores within the close-merge distance
+Montesilvano Marina,Abruzzo,Pescara,Abruzzo,Italy,7.56,True,cores within the close-merge distance
+San Nicolas de los Garza,Nuevo Leon,Monterrey,Nuevo Leon,Mexico,7.58,True,cores within the close-merge distance
+Rueil Malmaison,Ile de France,Saint Germain en Laye,Ile de France,France,7.59,True,cores within the close-merge distance
+Subang Jaya,Selangor,Petaling Jaya,Selangor,Malaysia,7.62,True,cores within the close-merge distance
+Jaboatao,Pernambuco,Jaboatao dos Guararapes,Pernambuco,Brazil,7.65,True,cores within the close-merge distance
+Orem,Utah,Provo,Utah,United States,7.65,True,cores within the close-merge distance
+Stratford,Connecticut,Milford,Connecticut,United States,7.67,True,cores within the close-merge distance
+Alto Hospicio,Tarapaca,Iquique,Tarapaca,Chile,7.77,True,cores within the close-merge distance
+Sakakah,Al Jawf Region,Sakaka,Al Jawf,Saudi Arabia,7.8,True,cores within the close-merge distance
+Santo Andre,Sao Paulo,Maua,Sao Paulo,Brazil,7.85,True,cores within the close-merge distance
+Pasig City,Metro Manila,Antipolo,Calabarzon,Philippines,7.87,True,cores within the close-merge distance
+Criciuma,Santa Catarina,Icara,Santa Catarina,Brazil,7.88,True,cores within the close-merge distance
+Floridablanca,Santander,Bucaramanga,Santander,Colombia,7.93,True,cores within the close-merge distance
+Gelsenkirchen,North Rhine Westphalia,Essen,North Rhine Westphalia,Germany,7.95,True,cores within the close-merge distance
+Mishawaka,Indiana,South Bend,Indiana,United States,7.95,True,cores within the close-merge distance
+Saint Pierre,Reunion,Le Tampon,Reunion,Reunion,8.09,True,cores within the close-merge distance
+New Orleans,Louisiana,Metairie,Louisiana,United States,8.18,True,cores within the close-merge distance
+Gomez Palacio,Durango,Torreon,Coahuila,Mexico,8.24,True,cores within the close-merge distance
+Salt Lake City,Utah,Millcreek,Utah,United States,8.32,True,cores within the close-merge distance
+Zabrze,Silesia,Gliwice,Silesia,Poland,8.33,True,cores within the close-merge distance
+Ingenio,Canary Islands,Telde,Canary Islands,Spain,8.35,True,cores within the close-merge distance
+Evry,Ile de France,Savigny Sur Orge,Ile de France,France,8.35,True,cores within the close-merge distance
+Le Port,Reunion,Saint Paul,Reunion,Reunion,8.36,True,cores within the close-merge distance
+Oberhausen,North Rhine Westphalia,Duisburg,North Rhine Westphalia,Germany,8.44,True,cores within the close-merge distance
+Athens,Attica,Piraeus,Attica,Greece,8.53,True,cores within the close-merge distance
+Nepean,Ontario,Ottawa,Ontario,Canada,8.55,True,cores within the close-merge distance
+Nossa Senhora do Socorro,Sergipe,Aracaju,Sergipe,Brazil,8.62,True,cores within the close-merge distance
+Guaruja,Sao Paulo,Santos,Sao Paulo,Brazil,8.63,True,cores within the close-merge distance
+Praia Grande,Sao Paulo,Santos,Sao Paulo,Brazil,8.63,True,cores within the close-merge distance
+Beau Bassin Rose Hill,Plaines Wilhems,Port Louis,Port Louis,Mauritius,8.64,True,cores within the close-merge distance
+Paradise,Nevada,Las Vegas,Nevada,United States,8.69,True,cores within the close-merge distance
+Gelsenkirchen,North Rhine Westphalia,Bochum,North Rhine Westphalia,Germany,8.7,True,cores within the close-merge distance
+Pasig City,Metro Manila,Manila,Metro Manila,Philippines,8.74,True,cores within the close-merge distance
+Hengelo,Overijssel,Enschede,Overijssel,Netherlands,8.77,True,cores within the close-merge distance
+West des Moines,Iowa,Des Moines,Iowa,United States,8.89,True,cores within the close-merge distance
+Richmond,British Columbia,Vancouver,British Columbia,Canada,8.95,True,cores within the close-merge distance
+Cadiz,Andalusia,El Puerto de Santa Maria,Andalusia,Spain,8.99,True,cores within the close-merge distance
+Cimahi,West Java,Bandung,West Java,Indonesia,9.03,True,cores within the close-merge distance
+Palm Desert,California,La Quinta,California,United States,9.04,True,cores within the close-merge distance
+Temecula,California,Murrieta,California,United States,9.05,True,cores within the close-merge distance
+Medinipur,West Bengal,Kharagpur,West Bengal,India,9.06,True,cores within the close-merge distance
+Cheektowaga,New York,Amherst,New York,United States,9.11,True,cores within the close-merge distance
+Lakewood,Colorado,Denver,Colorado,United States,9.11,True,cores within the close-merge distance
+Mestre,Veneto,Venice,Veneto,Italy,9.12,True,cores within the close-merge distance
+Saint Louis,Reunion,Saint Pierre,Reunion,Reunion,9.13,True,cores within the close-merge distance
+Saint Quentin en Yvelines,Ile de France,Versailles,Ile de France,France,9.16,True,cores within the close-merge distance
+Glenville,New York,Schenectady,New York,United States,9.16,True,cores within the close-merge distance
+Bayamon,Bayamon,San Juan,San Juan,Puerto Rico,9.2,True,cores within the close-merge distance
+Antony,Ile de France,Savigny Sur Orge,Ile de France,France,9.31,True,cores within the close-merge distance
+Barletta,Apulia,Andria,Apulia,Italy,9.34,True,cores within the close-merge distance
+Southington,Connecticut,Bristol,Connecticut,United States,9.38,True,cores within the close-merge distance
+Lisbon,Lisbon,Amadora,Lisbon,Portugal,9.41,True,cores within the close-merge distance
+Cabo Frio,Rio de Janeiro,Sao Pedro da Aldeia,Rio de Janeiro,Brazil,9.49,True,cores within the close-merge distance
+North Charleston,South Carolina,Charleston,South Carolina,United States,9.6,True,cores within the close-merge distance
+Southington,Connecticut,Meriden,Connecticut,United States,9.61,True,cores within the close-merge distance
+Kuala Lumpur,Kuala Lumpur,Petaling Jaya,Selangor,Malaysia,9.72,True,cores within the close-merge distance
+Rimini,Emilia Romagna,Riccione,Emilia Romagna,Italy,9.77,True,cores within the close-merge distance
+Arlington,Virginia,Alexandria,Virginia,United States,9.82,True,cores within the close-merge distance
+Bregenz,Vorarlberg,Dornbirn,Vorarlberg,Austria,9.89,True,cores within the close-merge distance
+San Fernando,Andalusia,Cadiz,Andalusia,Spain,9.9,True,cores within the close-merge distance
+Troy,New York,Albany,New York,United States,9.94,True,cores within the close-merge distance
+Ibirite,Minas Gerais,Contagem,Minas Gerais,Brazil,10.05,True,cores within the close-merge distance
+Santa Tecla,La Libertad,San Salvador,San Salvador,El Salvador,10.09,True,cores within the close-merge distance
+Hamden,Connecticut,New Haven,Connecticut,United States,10.11,True,cores within the close-merge distance
+Mixco,Guatemala,Guatemala City,Guatemala,Guatemala,10.16,True,cores within the close-merge distance
+Cheektowaga,New York,Buffalo,New York,United States,10.24,True,cores within the close-merge distance
+La Serena,Coquimbo Region,Coquimbo,Coquimbo Region,Chile,10.27,True,cores within the close-merge distance
+Palm Desert,California,Cathedral City,California,United States,10.35,True,cores within the close-merge distance
+Puerto la Cruz,Anzoategui,Barcelona,Anzoategui,Venezuela,10.42,True,cores within the close-merge distance
+Southington,Connecticut,New Britain,Connecticut,United States,10.44,True,cores within the close-merge distance
+Vina del Mar,Valparaiso,Quilpue,Valparaiso,Chile,10.51,True,cores within the close-merge distance
+Bukit Mertajam,Penang,Kulim,Kedah,Malaysia,10.53,True,cores within the close-merge distance
+Quanzhou,Fujian,Jinjiang,Fujian,China,10.53,True,cores within the close-merge distance
+Laval,Quebec,Montreal,Quebec,Canada,10.58,True,cores within the close-merge distance
+West Haven,Connecticut,Milford,Connecticut,United States,10.61,True,cores within the close-merge distance
+Roubaix,Hauts de France,Lille,Hauts de France,France,10.64,True,cores within the close-merge distance
+Oberhausen,North Rhine Westphalia,Essen,North Rhine Westphalia,Germany,10.65,True,cores within the close-merge distance
+Juazeiro do Norte,Ceara,Crato,Ceara,Brazil,10.65,True,cores within the close-merge distance
+Tlaquepaque,Jalisco,Guadalajara,Jalisco,Mexico,10.65,True,cores within the close-merge distance
+Indio,California,La Quinta,California,United States,10.73,True,cores within the close-merge distance
+Doha,Baladiyat Ad Dawhah,Ar Rayyan,Baladiyat Ar Rayyan,Qatar,10.73,True,cores within the close-merge distance
+Zabrze,Silesia,Bytom,Silesia,Poland,10.75,True,cores within the close-merge distance
+Belfast,Northern Ireland,Lisburn,Northern Ireland,United Kingdom,10.81,True,cores within the close-merge distance
+Oita,Oita,Beppu,Oita,Japan,10.82,True,cores within the close-merge distance
+Dehiwala Mount Lavinia,Western,Colombo,Western,Sri Lanka,10.88,True,cores within the close-merge distance
+Mishawaka,Indiana,Granger,Indiana,United States,10.91,True,cores within the close-merge distance
+South Shields,England,Sunderland,England,United Kingdom,10.92,True,cores within the close-merge distance
+Dayton,Ohio,Huber Heights,Ohio,United States,11.05,True,cores within the close-merge distance
+Chiguayante,Biobio,Concepcion,Biobio,Chile,11.13,True,cores within the close-merge distance
+Davie,Florida,Fort Lauderdale,Florida,United States,11.13,True,cores within the close-merge distance
+Mainz,Rheinland Pfalz,Wiesbaden,Hesse,Germany,11.15,True,cores within the close-merge distance
+Vasco da Gama,Goa,Panaji,Goa,India,11.16,True,cores within the close-merge distance
+Ipatinga,Minas Gerais,Coronel Fabriciano,Minas Gerais,Brazil,11.17,True,cores within the close-merge distance
+Cagliari,Sardinia,Quartu Sant Elena,Sardinia,Italy,11.27,True,cores within the close-merge distance
+Klang,Selangor,Shah Alam,Selangor,Malaysia,11.3,True,cores within the close-merge distance
+Pikine,Dakar,Dakar,Dakar,Senegal,11.55,True,cores within the close-merge distance
+Cotonou,Littoral,Abomey Calavi,Atlantique,Benin,11.55,True,cores within the close-merge distance
+New Britain,Connecticut,West Hartford,Connecticut,United States,11.64,True,cores within the close-merge distance
+Guaratingueta,Sao Paulo,Lorena,Sao Paulo,Brazil,11.78,True,cores within the close-merge distance
+Khartoum,Khartoum,Omdurman,Khartoum,Sudan,11.86,True,cores within the close-merge distance
+Newcastle Upon Tyne,England,South Shields,England,United Kingdom,11.93,True,cores within the close-merge distance
+Guilderland,New York,Schenectady,New York,United States,11.97,True,cores within the close-merge distance
+Mixco,Guatemala,Villa Nueva,Guatemala,Guatemala,11.98,True,cores within the close-merge distance
+Bytom,Silesia,Katowice,Silesia,Poland,12.02,True,cores within the close-merge distance
+Bukit Mertajam,Penang,Butterworth,Penang,Malaysia,12.08,True,cores within the close-merge distance
+Rishon Letsiyyon,Central District,Tel Aviv Yafo,Tel Aviv,Israel,12.15,True,cores within the close-merge distance
+Victorville,California,Hesperia,California,United States,12.23,True,cores within the close-merge distance
+Burnaby,British Columbia,Vancouver,British Columbia,Canada,12.24,True,cores within the close-merge distance
+San Nicolas de los Garza,Nuevo Leon,Ciudad Apodaca,Nuevo Leon,Mexico,12.25,True,cores within the close-merge distance
+Hartlepool,England,Middlesbrough,England,United Kingdom,12.26,True,cores within the close-merge distance
+Maputo,Maputo City,Matola,Maputo Province,Mozambique,12.43,True,cores within the close-merge distance
+Burnaby,British Columbia,Coquitlam,British Columbia,Canada,12.53,True,cores within the close-merge distance
+Hialeah,Florida,Miami,Florida,United States,12.54,True,cores within the close-merge distance
+Newport News,Virginia,Hampton,Virginia,United States,12.54,True,cores within the close-merge distance
+Pimpri,Maharashtra,Pune,Maharashtra,India,12.57,True,cores within the close-merge distance
+Chieti,Abruzzo,Pescara,Abruzzo,Italy,12.63,True,cores within the close-merge distance
+Cape Coral,Florida,Fort Myers,Florida,United States,12.65,True,cores within the close-merge distance
+Havirov,Moravskoslezsky,Ostrava,Moravskoslezsky,Czechia,12.67,True,cores within the close-merge distance
+Suzano,Sao Paulo,Mogi das Cruzes,Sao Paulo,Brazil,12.68,True,cores within the close-merge distance
+Aguimes,Canary Islands,San Bartolome de Tirajana,Canary Islands,Spain,12.68,True,cores within the close-merge distance
+Reus,Catalonia,Tarragona,Catalonia,Spain,12.76,True,cores within the close-merge distance
+Talcahuano,Biobio,Concepcion,Biobio,Chile,12.82,True,cores within the close-merge distance
+Hoover,Alabama,Birmingham,Alabama,United States,12.84,True,cores within the close-merge distance
+Portland,Oregon,Vancouver,Washington,United States,12.87,True,cores within the close-merge distance
+Sartrouville,Ile de France,Cergy,Ile de France,France,12.94,True,cores within the close-merge distance
+Pompano Beach,Florida,Fort Lauderdale,Florida,United States,12.98,True,cores within the close-merge distance
+Raleigh,North Carolina,Cary,North Carolina,United States,13.04,True,cores within the close-merge distance
+St Paul,Minnesota,Minneapolis,Minnesota,United States,13.08,True,cores within the close-merge distance
+Aracatuba,Sao Paulo,Birigui,Sao Paulo,Brazil,13.08,True,cores within the close-merge distance
+Sandnes,Rogaland,Stavanger,Rogaland,Norway,13.08,True,cores within the close-merge distance
+Aurora,Colorado,Denver,Colorado,United States,13.11,True,cores within the close-merge distance
+Meriden,Connecticut,Middletown,Connecticut,United States,13.29,True,cores within the close-merge distance
+Jerez de la Frontera,Andalusia,El Puerto de Santa Maria,Andalusia,Spain,13.44,True,cores within the close-merge distance
+Hengelo,Overijssel,Almelo,Overijssel,Netherlands,13.45,True,cores within the close-merge distance
+Oakland,California,San Francisco,California,United States,13.46,True,cores within the close-merge distance
+Jonquiere,Quebec,Saguenay,Quebec,Canada,13.51,True,cores within the close-merge distance
+Canoas,Rio Grande do Sul,Porto Alegre,Rio Grande do Sul,Brazil,13.56,True,cores within the close-merge distance
+Elkhart,Indiana,Granger,Indiana,United States,13.68,True,cores within the close-merge distance
+Ramagundam,Telangana,Mancheral,Telangana,India,13.73,True,cores within the close-merge distance
+Ventura,California,Oxnard,California,United States,13.96,True,cores within the close-merge distance
+Santa Catarina,Nuevo Leon,Monterrey,Nuevo Leon,Mexico,14.0,True,cores within the close-merge distance
+Richland,Washington,Kennewick,Washington,United States,14.02,True,cores within the close-merge distance
+Fayetteville,Arkansas,Springdale,Arkansas,United States,14.04,True,cores within the close-merge distance
+Independence,Missouri,Kansas City,Missouri,United States,14.1,True,cores within the close-merge distance
+Khartoum,Khartoum,Khartoum North,Khartoum,Sudan,14.1,True,cores within the close-merge distance
+Wellington,Wellington,Lower Hutt,Wellington,New Zealand,14.13,True,cores within the close-merge distance
+Spokane Valley,Washington,Spokane,Washington,United States,14.29,True,cores within the close-merge distance
+Ankeny,Iowa,Des Moines,Iowa,United States,14.37,True,cores within the close-merge distance
+Brampton,Ontario,Mississauga,Ontario,Canada,14.51,True,cores within the close-merge distance
+Mumbai,Maharashtra,Navi Mumbai,Maharashtra,India,14.56,True,cores within the close-merge distance
+Ciamis,West Java,Tasikmalaya,West Java,Indonesia,14.64,True,cores within the close-merge distance
+Sintra,Lisboa,Amadora,Lisbon,Portugal,14.66,True,cores within the close-merge distance
+Albany,Oregon,Corvallis,Oregon,United States,14.72,True,cores within the close-merge distance
+Corrientes,Corrientes,Resistencia,Chaco,Argentina,14.77,True,cores within the close-merge distance
+Draper,Utah,Lehi,Utah,United States,14.84,True,cores within the close-merge distance
+Reynosa,Tamaulipas,McAllen,Texas,Mexico,14.84,True,cores within the close-merge distance
+Great Yarmouth,England,Lowestoft,England,United Kingdom,14.87,True,cores within the close-merge distance
+Islamabad,Islamabad,Rawalpindi,Punjab,Pakistan,14.88,True,cores within the close-merge distance
+Clifton Park,New York,Schenectady,New York,United States,14.89,True,cores within the close-merge distance
+Coral Springs,Florida,Pompano Beach,Florida,United States,15.01,True,cores within the close-merge distance
+Vantaa,Uusimaa,Helsinki,Uusimaa,Finland,15.03,True,cores within the close-merge distance
+Miramar,Florida,Hialeah,Florida,United States,15.13,True,cores within the close-merge distance
+Kansas City,Kansas,Overland Park,Kansas,United States,15.14,True,cores within the close-merge distance
+Meridian,Idaho,Boise,Idaho,United States,15.14,True,cores within the close-merge distance
+Southington,Connecticut,Waterbury,Connecticut,United States,15.17,True,cores within the close-merge distance
+Madison,Alabama,Huntsville,Alabama,United States,15.24,True,cores within the close-merge distance
+Irun,Basque Country,Donostia San Sebastian,Basque Country,Spain,15.29,True,cores within the close-merge distance
+Sousse,Susah,Skanes,Al Munastir,Tunisia,15.43,True,cores within the close-merge distance
+Modena,Emilia Romagna,Carpi Centro,Emilia Romagna,Italy,15.43,True,cores within the close-merge distance
+Clay,New York,Syracuse,New York,United States,15.45,True,cores within the close-merge distance
+Chiguayante,Biobio,Coronel,Biobio,Chile,15.6,True,cores within the close-merge distance
+Contagem,Minas Gerais,Betim,Minas Gerais,Brazil,15.65,True,cores within the close-merge distance
+Guangzhou,Guangdong,Foshan,Guangdong,China,15.71,True,cores within the close-merge distance
+Stockton on Tees,England,Darlington,England,United Kingdom,15.73,True,cores within the close-merge distance
+Arnhem,Gelderland,Nijmegen,Gelderland,Netherlands,15.8,True,cores within the close-merge distance
+Bhilai,Chhattisgarh,Durg,Chhattisgarh,India,15.91,True,cores within the close-merge distance
+Jastrzebie Zdroj,Silesia,Rybnik,Silesia,Poland,15.93,True,cores within the close-merge distance
+Nampa,Idaho,Meridian,Idaho,United States,15.97,True,cores within the close-merge distance
+St Charles,Missouri,O Fallon,Missouri,United States,16.05,True,cores within the close-merge distance
+Recife,Pernambuco,Jaboatao dos Guararapes,Pernambuco,Brazil,16.1,True,cores within the close-merge distance
+Paradise,Nevada,Henderson,Nevada,United States,16.13,True,cores within the close-merge distance
+Goiania,Goias,Aparecida de Goiania,Goias,Brazil,16.13,True,cores within the close-merge distance
+Menifee,California,Hemet,California,United States,16.17,True,cores within the close-merge distance
+Rogers,Arkansas,Springdale,Arkansas,United States,16.18,True,cores within the close-merge distance
+North Port,Florida,Port Charlotte,Florida,United States,16.26,True,cores within the close-merge distance
+Florence,Tuscany,Prato,Tuscany,Italy,16.44,True,cores within the close-merge distance
+Sogamoso,Boyaca,Duitama,Boyaca,Colombia,16.52,True,cores within the close-merge distance
+Clifton Park,New York,Troy,New York,United States,16.57,True,cores within the close-merge distance
+Macapa,Amapa,Santana,Amapa,Brazil,16.77,True,cores within the close-merge distance
+Nampa,Idaho,Caldwell,Idaho,United States,16.86,True,cores within the close-merge distance
+Orem,Utah,Lehi,Utah,United States,16.91,True,cores within the close-merge distance
+Haarlem,Noord Holland,Amsterdam,North Holland,Netherlands,16.92,True,cores within the close-merge distance
+Tampa,Florida,Brandon,Florida,United States,16.98,True,cores within the close-merge distance
+Negapatam,Tamil Nadu,Karaikal,Puducherry,India,17.04,True,cores within the close-merge distance
+Olathe,Kansas,Overland Park,Kansas,United States,17.04,True,cores within the close-merge distance
+Napier,Hawke S Bay,Hastings,Hawke S Bay,New Zealand,17.06,True,cores within the close-merge distance
+Le Port,Reunion,Saint Denis,Reunion,Reunion,17.35,True,cores within the close-merge distance
+Cardiff,Wales,Newport,Wales,United Kingdom,17.36,True,cores within the close-merge distance
+Iligan City,Soccsksargen,Iligan,Northern Mindanao,Philippines,17.39,True,cores within the close-merge distance
+Meriden,Connecticut,Hamden,Connecticut,United States,17.49,False,"merging would stretch the hub to 83 km, beyond the 80 km limit"
+Neunkirchen,Saarland,Saarbrucken,Saarland,Germany,17.55,True,cores within the close-merge distance
+Dortmund,North Rhine Westphalia,Bochum,North Rhine Westphalia,Germany,17.66,True,cores within the close-merge distance
+Jitra,Kedah,Alor Setar,Kedah,Malaysia,17.71,True,cores within the close-merge distance
+Ananindeua,Para,Belem,Para,Brazil,17.8,True,cores within the close-merge distance
+El Ejido,Andalusia,Roquetas de Mar,Andalusia,Spain,17.85,True,cores within the close-merge distance
+Layton,Utah,Ogden,Utah,United States,18.1,True,cores within the close-merge distance
+Krefeld,North Rhine Westphalia,Duisburg,North Rhine Westphalia,Germany,18.14,True,cores within the close-merge distance
+Antibes,Provence Alpes Cote D Azur,Nice,Provence Alpes Cote D Azur,France,18.2,True,cores within the close-merge distance
+Ferrol,Galicia,A Coruna,Galicia,Spain,18.21,True,cores within the close-merge distance
+Carolina,Carolina,San Juan,San Juan,Puerto Rico,18.31,True,cores within the close-merge distance
+Genk,Flanders,Maastricht,Limburg,Belgium,18.5,True,cores within the close-merge distance
+New Kingston,St Andrew,Spanish Town,Saint Catherine,Jamaica,18.52,True,cores within the close-merge distance
+Monchengladbach,North Rhine Westphalia,Krefeld,North Rhine Westphalia,Germany,18.52,True,cores within the close-merge distance
+Cesena,Emilia Romagna,Forli,Emilia Romagna,Italy,18.53,True,cores within the close-merge distance
+Contagem,Minas Gerais,Ribeirao das Neves,Minas Gerais,Brazil,18.64,True,cores within the close-merge distance
+Dammam,Eastern Province,Al Khubar,Ash Sharqiyah,Saudi Arabia,18.74,True,cores within the close-merge distance
+Amman,Amman,Zarqa,Zarqa,Jordan,18.77,True,cores within the close-merge distance
+La Rioja,La Rioja,Logrono,La Rioja,Spain,18.98,True,cores within the close-merge distance
+Itaquaquecetuba,Sao Paulo,Guarulhos,Sao Paulo,Brazil,19.05,True,cores within the close-merge distance
+Virginia,Orange Free State,Welkom,Orange Free State,South Africa,19.05,True,cores within the close-merge distance
+Trujillo,Trujillo,Valera,Trujillo,Venezuela,19.05,True,cores within the close-merge distance
+Manukau City,Auckland,Auckland,Auckland,New Zealand,19.09,True,cores within the close-merge distance
+Hradec Kralove,Kralovehradecky Kraj,Pardubice,Pardubicky,Czechia,19.16,True,cores within the close-merge distance
+Santa Fe,Santa Fe,Parana,Entre Rios,Argentina,19.39,True,cores within the close-merge distance
+Mestre,Veneto,Treviso,Veneto,Italy,19.47,True,cores within the close-merge distance
+Sandy Springs,Georgia,Atlanta,Georgia,United States,19.51,True,cores within the close-merge distance
+Moreno Valley,California,San Bernardino,California,United States,19.76,True,cores within the close-merge distance
+Johannesburg,Gauteng,Soweto,Gauteng,South Africa,19.85,True,cores within the close-merge distance
+Fort Worth,Texas,Arlington,Texas,United States,19.94,True,cores within the close-merge distance
+Gdansk,Pomerania,Gdynia,Pomerania,Poland,20.02,True,cores within the close-merge distance
+Krefeld,North Rhine Westphalia,Dusseldorf,North Rhine Westphalia,Germany,20.05,True,cores within the close-merge distance
+Burnaby,British Columbia,Surrey,British Columbia,Canada,20.06,True,cores within the close-merge distance
+Zurich,Zurich,Winterthur,Zurich,Switzerland,20.26,True,cores within the close-merge distance
+Madgaon,Goa,Vasco da Gama,Goa,India,20.32,True,cores within the close-merge distance
+Minatitlan,Veracruz,Coatzacoalcos,Veracruz,Mexico,20.37,True,cores within the close-merge distance
+Menifee,California,Murrieta,California,United States,20.38,True,cores within the close-merge distance
+Nnewi,Anambra,Onitsha,Anambra,Nigeria,20.52,True,cores within the close-merge distance
+Lucca,Tuscany,Viareggio,Tuscany,Italy,20.55,True,cores within the close-merge distance
+Jinotega,Jinotega,Matagalpa,Matagalpa,Nicaragua,20.57,True,cores within the close-merge distance
+Viamao,Rio Grande do Sul,Porto Alegre,Rio Grande do Sul,Brazil,20.62,True,cores within the close-merge distance
+Harare,Harare,Chitungwiza,Harare,Zimbabwe,20.71,True,cores within the close-merge distance
+Ostend,Flanders,Bruges,Flanders,Belgium,20.72,True,cores within the close-merge distance
+Suzano,Sao Paulo,Maua,Sao Paulo,Brazil,20.72,True,cores within the close-merge distance
+Massa,Tuscany,Viareggio,Tuscany,Italy,20.73,True,cores within the close-merge distance
+Erfurt,Thuringia,Weimar,Thuringia,Germany,20.74,True,cores within the close-merge distance
+Turlock,California,Modesto,California,United States,20.82,True,cores within the close-merge distance
+Cuddalore,Tamil Nadu,Puducherry,Puducherry,India,20.9,True,cores within the close-merge distance
+Norfolk,Virginia,Hampton,Virginia,United States,21.04,True,cores within the close-merge distance
+West Palm Beach,Florida,Boynton Beach,Florida,United States,21.17,True,cores within the close-merge distance
+Windhoek,,Khomas,,Namibia,21.19,True,cores within the close-merge distance
+Ichalkaranji,Maharashtra,Sangli,Maharashtra,India,21.24,True,cores within the close-merge distance
+Rahim Yar Khan,Punjab,Saddiqabad,Punjab,Pakistan,21.25,True,cores within the close-merge distance
+Elche,Valencia,Alicante,Valencia,Spain,21.27,True,cores within the close-merge distance
+Broken Arrow,Oklahoma,Tulsa,Oklahoma,United States,21.36,True,cores within the close-merge distance
+Reggio Emilia,Emilia Romagna,Carpi Centro,Emilia Romagna,Italy,21.37,True,cores within the close-merge distance
+Raipur,Chhattisgarh,Bhilai,Chhattisgarh,India,21.4,True,cores within the close-merge distance
+Vitoria,Espirito Santo,Serra,Espirito Santo,Brazil,21.45,True,cores within the close-merge distance
+Lehigh Acres,Florida,Fort Myers,Florida,United States,21.45,True,cores within the close-merge distance
+Boksburg,Gauteng,Johannesburg,Gauteng,South Africa,21.57,True,cores within the close-merge distance
+Al Mahallah Al Kubra,Gharbia,Al Mansurah,Dakahlia,Egypt,21.65,True,cores within the close-merge distance
+Unye,Ordu,Fatsa,Ordu,Turkey,21.66,True,cores within the close-merge distance
+Vellore,Tamil Nadu,Ranipet,Tamil Nadu,India,21.77,True,cores within the close-merge distance
+Havirov,Moravskoslezsky,Jastrzebie Zdroj,Silesia,Czechia,21.88,True,cores within the close-merge distance
+Joao Monlevade,Minas Gerais,Itabira,Minas Gerais,Brazil,21.94,True,cores within the close-merge distance
+Elk Grove,California,Sacramento,California,United States,21.98,True,cores within the close-merge distance
+Almere Stad,Flevoland,Amsterdam,North Holland,Netherlands,22.03,True,cores within the close-merge distance
+Waterbury,Connecticut,Hamden,Connecticut,United States,22.17,False,"merging would stretch the hub to 83 km, beyond the 80 km limit"
+Butwal,Lumbini Province,Bhairahawa,Lumbini,Nepal,22.3,True,cores within the close-merge distance
+Hastings,England,Eastbourne,England,United Kingdom,22.43,True,cores within the close-merge distance
+Negapatam,Tamil Nadu,Thiruvarur,Tamil Nadu,India,22.56,True,cores within the close-merge distance
+Saint Andre,Reunion,Saint Denis,Reunion,Reunion,22.63,True,cores within the close-merge distance
+Chelles,Ile de France,Meaux,Ile de France,France,22.66,True,cores within the close-merge distance
+Ostrow Wielkopolski,Greater Poland,Kalisz,Greater Poland,Poland,22.86,True,cores within the close-merge distance
+Rio das Ostras,Rio de Janeiro,Macae,Rio de Janeiro,Brazil,22.93,True,cores within the close-merge distance
+Pontevedra,Galicia,Vigo,Galicia,Spain,22.96,True,cores within the close-merge distance
+Soio,Zaire,Moanda,Bas Congo,Angola,23.06,True,cores within the close-merge distance
+Pesaro,The Marches,Riccione,Emilia Romagna,Italy,23.07,True,cores within the close-merge distance
+Sumare,Sao Paulo,Campinas,Sao Paulo,Brazil,23.07,True,cores within the close-merge distance
+High Point,North Carolina,Greensboro,North Carolina,United States,23.18,True,cores within the close-merge distance
+Jalgaon,Maharashtra,Bhusaval,Maharashtra,India,23.18,True,cores within the close-merge distance
+Southington,Connecticut,Hamden,Connecticut,United States,23.29,False,"merging would stretch the hub to 83 km, beyond the 80 km limit"
+Benoni,Gauteng,Tembisa,Gauteng,South Africa,23.33,True,cores within the close-merge distance
+Paysandu,Paysandu,Concepcion del Uruguay,Entre Rios,Uruguay,23.43,True,cores within the close-merge distance
+Torrelavega,Cantabria,Santander,Cantabria,Spain,23.47,True,cores within the close-merge distance
+Phoenix,Arizona,Mesa,Arizona,United States,23.51,True,cores within the close-merge distance
+Cruzeiro,Sao Paulo,Lorena,Sao Paulo,Brazil,23.58,True,cores within the close-merge distance
+Phaltan,Maharashtra,Baramati,Maharashtra,India,23.6,True,cores within the close-merge distance
+Mississauga,Ontario,Toronto,Ontario,Canada,23.68,True,cores within the close-merge distance
+New Mirpur,Azad Kashmir,Jhelum,Punjab,Pakistan,23.8,True,cores within the close-merge distance
+Rishon Letsiyyon,Central District,Ashdod,Southern District,Israel,23.87,True,cores within the close-merge distance
+Madison,Alabama,Decatur,Alabama,United States,23.87,True,cores within the close-merge distance
+Duque de Caxias,Rio de Janeiro,Niteroi,Rio de Janeiro,Brazil,23.93,True,cores within the close-merge distance
+Banjarbaru,Kalimantan Selatan,Banjarmasin,South Kalimantan,Indonesia,24.06,True,cores within the close-merge distance
+Essen,North Rhine Westphalia,Wuppertal,North Rhine Westphalia,Germany,24.19,True,built-up area continues between the cores
+Seeb,Muscat,Muscat,Muscat,Oman,24.25,True,built-up area continues between the cores
+Rybnik,Silesia,Gliwice,Silesia,Poland,24.27,True,built-up area continues between the cores
+Bonn,North Rhine Westphalia,Koln,North Rhine Westphalia,Germany,24.37,True,built-up area continues between the cores
+Ichalkaranji,Maharashtra,Kolhapur,Maharashtra,India,24.38,True,built-up area continues between the cores
+Southampton,Southampton,Portsmouth,England,United Kingdom,24.41,True,built-up area continues between the cores
+Varginha,Minas Gerais,Tres Coracoes,Minas Gerais,Brazil,24.42,True,built-up area continues between the cores
+Moreno Valley,California,Menifee,California,United States,24.52,True,built-up area continues between the cores
+Beziers,Occitanie,Narbonne,Occitanie,France,24.54,True,built-up area continues between the cores
+Hardenberg,Overijssel,Almelo,Overijssel,Netherlands,24.54,True,built-up area continues between the cores
+Moradabad,Uttar Pradesh,Rampur,Uttar Pradesh,India,24.58,True,built-up area continues between the cores
+Ribeirao das Neves,Minas Gerais,Santa Luzia,Minas Gerais,Brazil,24.62,True,built-up area continues between the cores
+Xiangtan,Hunan,Zhuzhou,Hunan,China,24.65,True,built-up area continues between the cores
+San Jose,California,Fremont,California,United States,24.65,True,built-up area continues between the cores
+Wolfsburg,Lower Saxony,Braunschweig,Lower Saxony,Germany,24.71,True,built-up area continues between the cores
+St Petersburg,Florida,Clearwater,Florida,United States,24.72,True,built-up area continues between the cores
+Assen,Drenthe,Groningen,Groningen,Netherlands,24.74,True,built-up area continues between the cores
+Ravenna,Emilia Romagna,Forli,Emilia Romagna,Italy,24.82,True,built-up area continues between the cores
+Cary,North Carolina,Durham,North Carolina,United States,24.88,True,built-up area continues between the cores
+Hat Yai,Songkhla,Songkhla,Songkhla,Thailand,24.88,True,built-up area continues between the cores
+Tourcoing,Hauts de France,Roeselare,Flanders,France,24.9,True,built-up area continues between the cores
+Sao Pedro da Aldeia,Rio de Janeiro,Araruama,Rio de Janeiro,Brazil,24.9,True,built-up area continues between the cores
+Montelibano,Cordoba,Caucasia,Antioquia,Colombia,24.98,True,built-up area continues between the cores
+Cartago,Valle del Cauca,Pereira,Risaralda,Colombia,25.02,True,built-up area continues between the cores
+Macon,Georgia,Warner Robins,Georgia,United States,25.02,True,built-up area continues between the cores
+Cotonou,Littoral,Porto Novo,Oueme,Benin,25.13,True,built-up area continues between the cores
+Setif,Setif,El Eulma,Setif,Algeria,25.18,True,built-up area continues between the cores
+Maastricht,Limburg,Liege,Wallonia,Netherlands,25.35,True,built-up area continues between the cores
+Middelburg,Mpumalanga,Witbank,Mpumalanga,South Africa,25.53,True,built-up area continues between the cores
+Ipswich,England,Colchester,England,United Kingdom,25.56,True,built-up area continues between the cores
+Al Mahallah Al Kubra,Gharbia,Tanta,Gharbia,Egypt,25.65,True,built-up area continues between the cores
+Abha,Asir Region,Khamis Mushait,Asir Region,Saudi Arabia,25.81,True,built-up area continues between the cores
+Apartado,Antioquia,Turbo,Antioquia,Colombia,25.89,True,built-up area continues between the cores
+Itabuna,Bahia,Ilheus,Bahia,Brazil,25.9,True,built-up area continues between the cores
+Sacramento,California,Roseville,California,United States,26.09,True,built-up area continues between the cores
+Dortyol,Hatay,Osmaniye,Osmaniye,Turkey,26.18,True,built-up area continues between the cores
+Kissimmee,Florida,Orlando,Florida,United States,26.24,True,built-up area continues between the cores
+Grimsby,England,Kingston Upon Hull,England,United Kingdom,26.27,True,built-up area continues between the cores
+Hospet,Karnataka,Koppal,Karnataka,India,26.3,True,built-up area continues between the cores
+Ajmer,Rajasthan,Kishangarh,Rajasthan,India,26.35,True,built-up area continues between the cores
+Stalowa Wola,Subcarpathia,Tarnobrzeg,Subcarpathia,Poland,26.43,True,built-up area continues between the cores
+Urdaneta,Ilocos,Dagupan,Ilocos,Philippines,26.49,True,built-up area continues between the cores
+Yambol,Yambol,Sliven,Sliven,Bulgaria,26.51,True,built-up area continues between the cores
+Jiangyin,Jiangsu,Zhangjiagang,Jiangsu,China,26.54,True,built-up area continues between the cores
+Parma,Emilia Romagna,Reggio Nell Emilia,Emilia Romagna,Italy,26.59,True,built-up area continues between the cores
+Nganjuk,East Java,Kediri,East Java,Indonesia,26.63,True,built-up area continues between the cores
+Chesapeake,Virginia,Virginia Beach,Virginia,United States,26.69,True,built-up area continues between the cores
+Hartlepool,England,Sunderland,England,United Kingdom,26.74,True,built-up area continues between the cores
+Catanzaro,Calabria,Lamezia Terme,Calabria,Italy,26.74,True,built-up area continues between the cores
+High Point,North Carolina,Winston Salem,North Carolina,United States,26.81,True,built-up area continues between the cores
+Cheonan,Chungcheongnam do,Sejong,Sejong Si,South Korea,26.88,True,built-up area continues between the cores
+Tegal,Central Java,Pemalang,Central Java,Indonesia,26.88,True,built-up area continues between the cores
+San Fernando,San Fernando,Chaguanas,Chaguanas,Trinidad and Tobago,26.95,True,built-up area continues between the cores
+Patan,Gujarat,Unjha,Gujarat,India,27.1,True,built-up area continues between the cores
+Beaumont,Texas,Port Arthur,Texas,United States,27.11,True,built-up area continues between the cores
+Pattaya,Chon Buri,Si Racha,Chon Buri,Thailand,27.23,True,built-up area continues between the cores
+Cesena,Emilia Romagna,Rimini,Emilia Romagna,Italy,27.27,True,built-up area continues between the cores
+Blora,Central Java,Cepu,Central Java,Indonesia,27.4,True,built-up area continues between the cores
+Awka,Anambra,Nnewi,Anambra,Nigeria,27.45,True,built-up area continues between the cores
+Petah Tiqva,Central District,Netanya,Central District,Israel,27.46,True,built-up area continues between the cores
+Meriden,Connecticut,New Haven,Connecticut,United States,27.5,False,"merging would stretch the hub to 83 km, beyond the 80 km limit"
+Coventry,England,Birmingham,England,United Kingdom,27.56,True,built-up area continues between the cores
+Hamden,Connecticut,Middletown,Connecticut,United States,27.62,False,"merging would stretch the hub to 83 km, beyond the 80 km limit"
+Disa,Gujarat,Palanpur,Gujarat,India,27.91,True,built-up area continues between the cores
+San Diego,California,Tijuana,Baja California,United States,28.08,True,built-up area continues between the cores
+Barishal,Barisal,Bhola,Barisal,Bangladesh,28.16,True,built-up area continues between the cores
+Dallas,Texas,Plano,Texas,United States,28.19,True,built-up area continues between the cores
+Pretoria,Gauteng,Tembisa,Gauteng,South Africa,28.24,True,built-up area continues between the cores
+Carapicuiba,Sao Paulo,Diadema,Sao Paulo,Brazil,28.24,True,built-up area continues between the cores
+Ikot Ekpene,Akwa Ibom,Uyo,Akwa Ibom,Nigeria,28.24,True,built-up area continues between the cores
+Kitwe,Copperbelt,Mufulira,Copperbelt,Zambia,28.25,True,built-up area continues between the cores
+Appleton,Wisconsin,Oshkosh,Wisconsin,United States,28.26,True,built-up area continues between the cores
+Basel,Basel City,Mulhouse,Grand Est,Switzerland,28.27,True,built-up area continues between the cores
+Purnia,Bihar,Katihar,Bihar,India,28.42,True,built-up area continues between the cores
+Karaikal,Puducherry,Mayiladuthurai,Tamil Nadu,India,28.47,True,built-up area continues between the cores
+Dortyol,Hatay,I Skenderun,Hatay,Turkey,28.47,True,built-up area continues between the cores
+Al Ahmadi,Al Ahmadi,As Salimiyah,Hawalli,Kuwait,28.58,True,built-up area continues between the cores
+Gopalganj,Bihar,Siwan,Bihar,India,28.66,True,built-up area continues between the cores
+Dallas,Texas,Arlington,Texas,United States,28.67,True,built-up area continues between the cores
+Yokohama,Kanagawa,Tokyo,Tokyo,Japan,28.73,True,built-up area continues between the cores
+Seogwipo,Jeju do,Jeju City,Jeju do,South Korea,28.75,True,built-up area continues between the cores
+Maastricht,Limburg,Aachen,North Rhine Westphalia,Netherlands,28.84,True,built-up area continues between the cores
+Cabo San Lucas,Baja California Sur,San Jose del Cabo,Baja California Sur,Mexico,28.84,True,built-up area continues between the cores
+Gela,Sicily,Vittoria,Sicily,Italy,28.92,True,built-up area continues between the cores
+San Severo,Apulia,Foggia,Apulia,Italy,28.97,True,built-up area continues between the cores
+Jieyang,Guangdong,Chaozhou,Guangdong,China,28.99,True,built-up area continues between the cores
+Deventer,Overijssel,Zwolle,Overijssel,Netherlands,29.02,True,built-up area continues between the cores
+Exeter,England,Torquay,England,United Kingdom,29.09,True,built-up area continues between the cores
+Kobe,Hyogo,Osaka,Osaka,Japan,29.18,True,built-up area continues between the cores
+St Petersburg,Florida,Tampa,Florida,United States,29.28,True,built-up area continues between the cores
+Norwich,Norfolk,Great Yarmouth,England,United Kingdom,29.37,True,built-up area continues between the cores
+Padova,Veneto,Mestre,Veneto,Italy,29.55,True,built-up area continues between the cores
+Tilburg,North Brabant,Eindhoven,North Brabant,Netherlands,29.64,True,built-up area continues between the cores
+Waterbury,Connecticut,New Haven,Connecticut,United States,29.64,False,"merging would stretch the hub to 83 km, beyond the 80 km limit"
+Aguachica,Cesar,Ocana,Norte de Santander,Colombia,29.73,True,built-up area continues between the cores
+Hardenberg,Overijssel,Emmen,Drenthe,Netherlands,29.78,True,built-up area continues between the cores
+Jaragua do Sul,Santa Catarina,Joinville,Santa Catarina,Brazil,29.88,True,built-up area continues between the cores
+Roeselare,Flanders,Bruges,Flanders,Belgium,30.02,True,built-up area continues between the cores
+Bonita Springs,Florida,Cape Coral,Florida,United States,30.07,True,built-up area continues between the cores
+Setubal,District of Setubal,Lisbon,Lisbon,Portugal,30.18,True,built-up area continues between the cores
+Baku,Baki,Sumqayıt,Sumqayit,Azerbaijan,30.21,True,built-up area continues between the cores
+Payyannur,Kerala,Kannur,Kerala,India,30.27,True,built-up area continues between the cores
+Uitenhage,Eastern Cape,Port Elizabeth,Eastern Cape,South Africa,30.28,True,built-up area continues between the cores
+Chittaurgarh,Rajasthan,Nimbahera,Rajasthan,India,30.33,True,built-up area continues between the cores
+Tulungagung,East Java,Kediri,East Java,Indonesia,30.41,True,built-up area continues between the cores
+Durres,Durres,Tirana,Tirana,Albania,30.42,True,built-up area continues between the cores
+Bhimavaram,Andhra Pradesh,Tadepallegudem,Andhra Pradesh,India,30.46,True,built-up area continues between the cores
+Dosquebradas,Risaralda,Manizales,Caldas,Colombia,30.47,True,built-up area continues between the cores
+Portoviejo,Manabi,Manta,Manabi,Ecuador,30.5,True,built-up area continues between the cores
+Vicenza,Veneto,Padova,Veneto,Italy,30.56,True,built-up area continues between the cores
+Hamm,North Rhine Westphalia,Dortmund,North Rhine Westphalia,Germany,30.64,False,"merging would stretch the hub to 110 km, beyond the 80 km limit"
+Babol,Mazandaran,Amol,Mazandaran,Iran,30.67,True,built-up area continues between the cores
+Guntur,Andhra Pradesh,Vijayawada,Andhra Pradesh,India,30.68,True,built-up area continues between the cores
+Dubai,Dubai,Sharjah,Sharjah,United Arab Emirates,30.72,True,built-up area continues between the cores
+Sungai Petani,Kedah,Butterworth,Penang,Malaysia,30.79,True,built-up area continues between the cores
+Netanya,Central District,Haifa,Haifa,Israel,30.79,False,"merging would stretch the hub to 94 km, beyond the 80 km limit"
+Saharanpur,Uttar Pradesh,Yamunanagar,Haryana,India,30.83,True,built-up area continues between the cores
+Penapolis,Sao Paulo,Birigui,Sao Paulo,Brazil,30.85,True,built-up area continues between the cores
+Wiesbaden,Hesse,Frankfurt,Hesse,Germany,30.89,True,built-up area continues between the cores
+Luanshya,Copperbelt,Ndola,Copperbelt,Zambia,30.98,True,built-up area continues between the cores
+Hamden,Connecticut,Bristol,Connecticut,United States,30.98,False,"merging would stretch the hub to 83 km, beyond the 80 km limit"
+Changshu,Jiangsu,Zhangjiagang,Jiangsu,China,31.01,True,built-up area continues between the cores
+Piracicaba,Sao Paulo,Limeira,Sao Paulo,Brazil,31.05,True,built-up area continues between the cores
+Cirebon,West Java,Kuningan,West Java,Indonesia,31.06,True,built-up area continues between the cores
+Hamden,Connecticut,New Britain,Connecticut,United States,31.07,False,"merging would stretch the hub to 83 km, beyond the 80 km limit"
+Pereira,Risaralda,Armenia,Quindio,Colombia,31.12,True,built-up area continues between the cores
+Greifswald,Mecklenburg Vorpommern,Stralsund,Mecklenburg Vorpommern,Germany,31.2,True,built-up area continues between the cores
+Nottingham,England,Birstall,Leicester,United Kingdom,31.2,True,built-up area continues between the cores
+Jitra,Kedah,Kangar,Perlis,Malaysia,31.29,True,built-up area continues between the cores
+Vihari,Punjab,Burewala,Punjab,Pakistan,31.41,True,built-up area continues between the cores
+Halle Saale,Saxony Anhalt,Leipzig,Saxony,Germany,31.43,True,built-up area continues between the cores
+Bristol,England,Newport,Wales,United Kingdom,31.46,True,built-up area continues between the cores
+Elche,Valencia,Torrevieja,Valencia,Spain,31.56,True,built-up area continues between the cores
+Shenzhen,Guangdong,Hong Kong,Central and Western,China,31.66,True,built-up area continues between the cores
+Sao Joao da Boa Vista,Sao Paulo,Pocos de Caldas,Minas Gerais,Brazil,31.67,True,built-up area continues between the cores
+Presov,Presovsky Kraj,Kosice,Kosicky Kraj,Slovakia,31.68,True,built-up area continues between the cores
+Utrecht,Utrecht,Almere Stad,Flevoland,Netherlands,31.69,True,built-up area continues between the cores
+Bokaro,Jharkhand,Dhanbad,Jharkhand,India,31.72,True,built-up area continues between the cores
+Limeira,Sao Paulo,Sumare,Sao Paulo,Brazil,31.77,True,built-up area continues between the cores
+Muktsar,Punjab,Faridkot,Punjab,India,31.9,True,built-up area continues between the cores
+West Haven,Connecticut,Meriden,Connecticut,United States,31.95,False,"merging would stretch the hub to 83 km, beyond the 80 km limit"
+Johnson City,Tennessee,Kingsport,Tennessee,United States,32.1,True,built-up area continues between the cores
+Bojonegoro,East Java,Cepu,Central Java,Indonesia,32.12,True,built-up area continues between the cores
+Odessa,Texas,Midland,Texas,United States,32.13,True,built-up area continues between the cores
+Tubarao,Santa Catarina,Sao Jose,Santa Catarina,Brazil,32.21,True,built-up area continues between the cores
+Salvaleon de Higuey,La Altagracia,Punta Cana,La Altagracia,Dominican Republic,32.22,True,built-up area continues between the cores
+Pemalang,Central Java,Pekalongan,Central Java,Indonesia,32.31,True,built-up area continues between the cores
+Pompano Beach,Florida,Boynton Beach,Florida,United States,32.49,False,"merging would stretch the hub to 106 km, beyond the 80 km limit"
+Elbasan,Elbasan,Tirana,Tirana,Albania,32.51,True,built-up area continues between the cores
+Bridgeport,Connecticut,Danbury,Connecticut,United States,32.61,True,built-up area continues between the cores
+Kraljevo,Central Serbia,Cacak,Central Serbia,Serbia,32.89,True,built-up area continues between the cores
+Changzhou,Jiangsu,Jiangyin,Jiangsu,China,32.95,True,built-up area continues between the cores
+Bento Goncalves,Rio Grande do Sul,Caxias do Sul,Rio Grande do Sul,Brazil,32.99,True,built-up area continues between the cores
+Hisar,Haryana,Gorakhpur,Haryana,India,33.03,True,built-up area continues between the cores
+Legaspi,Bicol,Sorsogon,Bicol,Philippines,33.09,True,built-up area continues between the cores
+Waterbury,Connecticut,West Haven,Connecticut,United States,33.13,False,"merging would stretch the hub to 83 km, beyond the 80 km limit"
+Shantou,Guangdong,Chaozhou,Guangdong,China,33.14,True,built-up area continues between the cores
+Southington,Connecticut,New Haven,Connecticut,United States,33.25,False,"merging would stretch the hub to 83 km, beyond the 80 km limit"
+St Charles,Missouri,St Louis,Missouri,United States,33.32,True,built-up area continues between the cores
+Neyveli,Tamil Nadu,Cuddalore,Tamil Nadu,India,33.43,True,built-up area continues between the cores
+Veliko Tarnovo,Veliko Tarnovo,Gabrovo,Gabrovo,Bulgaria,33.44,True,built-up area continues between the cores
+Assen,Drenthe,Emmen,Drenthe,Netherlands,33.45,False,"merging would stretch the hub to 113 km, beyond the 80 km limit"
+Akron,Ohio,Canton,Ohio,United States,33.56,True,built-up area continues between the cores
+Dusseldorf,North Rhine Westphalia,Cologne,North Rhine Westphalia,Germany,33.57,False,"merging would stretch the hub to 91 km, beyond the 80 km limit"
+Mazatenango,Suchitepequez,Quetzaltenango,Quetzaltenango,Guatemala,33.57,True,built-up area continues between the cores
+Battle Creek,Michigan,Kalamazoo,Michigan,United States,33.76,True,built-up area continues between the cores
+Karnal,Haryana,Panipat,Haryana,India,33.9,True,built-up area continues between the cores
+Ankeny,Iowa,Ames,Iowa,United States,33.93,True,built-up area continues between the cores
+Layton,Utah,Salt Lake City,Utah,United States,33.97,False,"merging would stretch the hub to 113 km, beyond the 80 km limit"
+Saint Louis,Reunion,Saint Paul,Reunion,Reunion,33.97,True,built-up area continues between the cores
+Petropolis,Rio de Janeiro,Duque de Caxias,Rio de Janeiro,Brazil,34.05,True,built-up area continues between the cores
+Rajahmundry,Andhra Pradesh,Tadepallegudem,Andhra Pradesh,India,34.06,True,built-up area continues between the cores
+Goalpara,Assam,Bongaigaon,Assam,India,34.08,True,built-up area continues between the cores
+Sari,Mazandaran,Babol,Mazandaran,Iran,34.1,True,built-up area continues between the cores
+Hamm,North Rhine Westphalia,Munster,North Rhine Westphalia,Germany,34.11,True,built-up area continues between the cores
+Cucuta,Norte de Santander,San Cristobal,Tachira,Colombia,34.2,True,built-up area continues between the cores
+Koln,North Rhine Westphalia,Dusseldorf,North Rhine Westphalia,Germany,34.29,False,"merging would stretch the hub to 91 km, beyond the 80 km limit"
+Pisco,Ica,Chincha Alta,Ica,Peru,34.33,True,built-up area continues between the cores
+Schweinfurt,Bavaria,Wurzburg,Bavaria,Germany,34.38,True,built-up area continues between the cores
+Churu,Rajasthan,Fatehpur,Rajasthan,India,34.41,True,built-up area continues between the cores
+Juchitan de Zaragoza,Oaxaca,Salina Cruz,Oaxaca,Mexico,34.45,True,built-up area continues between the cores
+Albany,Oregon,Salem,Oregon,United States,34.52,True,built-up area continues between the cores
+Karnal,Haryana,Thanesar,Haryana,India,34.55,True,built-up area continues between the cores
+Tuban,East Java,Bojonegoro,East Java,Indonesia,34.61,True,built-up area continues between the cores
+Moradabad,Uttar Pradesh,Sambhal,Uttar Pradesh,India,34.73,True,built-up area continues between the cores
+Lapu Lapu City,Central Visayas,Toledo,Central Visayas,Philippines,34.81,True,built-up area continues between the cores
+Coral Springs,Florida,Boynton Beach,Florida,United States,34.82,False,"merging would stretch the hub to 106 km, beyond the 80 km limit"
+Salvaleon de Higuey,La Altagracia,La Romana,La Romana,Dominican Republic,34.86,True,built-up area continues between the cores
+Lakeland,Florida,Brandon,Florida,United States,34.89,False,"merging would stretch the hub to 84 km, beyond the 80 km limit"
+Santos,Sao Paulo,Maua,Sao Paulo,Brazil,35.08,False,"merging would stretch the hub to 83 km, beyond the 80 km limit"
+Arnhem,Gelderland,Deventer,Overijssel,Netherlands,35.11,True,built-up area continues between the cores
+Hesperia,California,San Bernardino,California,United States,35.38,False,"merging would stretch the hub to 117 km, beyond the 80 km limit"
+Principality of Asturias,Asturias,Gijon,Asturias,Spain,35.4,True,built-up area continues between the cores
+Sukkur,Sindh,Shikarpur,Sindh,Pakistan,35.47,True,built-up area continues between the cores
+Ijui,Rio Grande do Sul,Santo Angelo,Rio Grande do Sul,Brazil,35.49,True,built-up area continues between the cores
+Netrakona,Mymensingh Division,Mymensingh,Mymensingh Division,Bangladesh,35.49,True,built-up area continues between the cores
+East Hartford,Connecticut,Springfield,Massachusetts,United States,35.54,True,built-up area continues between the cores
+Tarbes,Occitanie,Pau,Nouvelle Aquitaine,France,35.63,True,built-up area continues between the cores
+Resende,Rio de Janeiro,Volta Redonda,Rio de Janeiro,Brazil,35.7,True,built-up area continues between the cores
+Deventer,Overijssel,Almelo,Overijssel,Netherlands,35.74,False,"merging would stretch the hub to 126 km, beyond the 80 km limit"
+Tres Lagoas,Mato Grosso do Sul,Andradina,Sao Paulo,Brazil,35.76,True,built-up area continues between the cores
+Nelspruit,Mpumalanga,Barberton,Mpumalanga,South Africa,35.88,True,built-up area continues between the cores
+Manfredonia,Apulia,Foggia,Apulia,Italy,36.04,True,built-up area continues between the cores
+Jundiai,Sao Paulo,Barueri,Sao Paulo,Brazil,36.06,True,built-up area continues between the cores
+Jundiai,Sao Paulo,Campinas,Sao Paulo,Brazil,36.08,False,"merging would stretch the hub to 174 km, beyond the 80 km limit"
+Bani Suwayf,Beni Suweif,Al Fayyum,Faiyum,Egypt,36.11,True,built-up area continues between the cores
+Rialto,California,Hesperia,California,United States,36.15,False,"merging would stretch the hub to 117 km, beyond the 80 km limit"
+Hardenberg,Overijssel,Zwolle,Overijssel,Netherlands,36.19,False,"merging would stretch the hub to 126 km, beyond the 80 km limit"
+Lucca,Tuscany,Livorno,Tuscany,Italy,36.25,True,built-up area continues between the cores
+Leicester,England,Coventry,England,United Kingdom,36.45,True,built-up area continues between the cores
+Middletown,Connecticut,New Haven,Connecticut,United States,36.52,False,"merging would stretch the hub to 118 km, beyond the 80 km limit"
+Tarnobrzeg,Subcarpathia,Mielec,Subcarpathia,Poland,36.58,True,built-up area continues between the cores
+Singrauli,Madhya Pradesh,Renukut,Uttar Pradesh,India,36.6,True,built-up area continues between the cores
+Colmar,Grand Est,Mulhouse,Grand Est,France,36.61,True,built-up area continues between the cores
+Nantong,Jiangsu,Zhangjiagang,Jiangsu,China,36.63,False,"merging would stretch the hub to 91 km, beyond the 80 km limit"
+Gaza,Gaza Strip,Ashdod,Southern District,Palestinian Territory,36.65,False,"merging would stretch the hub to 100 km, beyond the 80 km limit"
+Nicosia,Nicosia,Larnaca,Larnaka,Cyprus,36.66,True,built-up area continues between the cores
+Puertollano,Castille la Mancha,Ciudad Real,Castille la Mancha,Spain,36.67,True,built-up area continues between the cores
+Temple,Texas,Killeen,Texas,United States,36.72,True,built-up area continues between the cores
+Brindisi,Apulia,Lecce,Apulia,Italy,36.75,True,built-up area continues between the cores
+General Roca,Rio Negro,Cipolletti,Rio Negro,Argentina,36.87,True,built-up area continues between the cores
+Bielsko Biala,Silesia,Jastrzebie Zdroj,Silesia,Poland,36.91,True,built-up area continues between the cores
+Kragujevac,Central Serbia,Kraljevo,Central Serbia,Serbia,37.12,True,built-up area continues between the cores
+Bahawalnagar,Punjab,Arifwala,Punjab,Pakistan,37.14,True,built-up area continues between the cores
+Rio Grande,Rio Grande do Sul,Pelotas,Rio Grande do Sul,Brazil,37.31,True,built-up area continues between the cores
+Waterbury,Connecticut,Milford,Connecticut,United States,37.34,False,"merging would stretch the hub to 118 km, beyond the 80 km limit"
+Cologne,North Rhine Westphalia,Wuppertal,North Rhine Westphalia,Germany,37.37,False,"merging would stretch the hub to 91 km, beyond the 80 km limit"
+Sete Lagoas,Minas Gerais,Ribeirao das Neves,Minas Gerais,Brazil,37.44,True,built-up area continues between the cores
+Eger,Heves,Miskolc,Borsod Abauj Zemplen,Hungary,37.46,True,built-up area continues between the cores
+Cagayan de Oro,Northern Mindanao,Iligan City,Soccsksargen,Philippines,37.5,True,built-up area continues between the cores
+Galle,Southern,Matara,Southern,Sri Lanka,37.54,True,built-up area continues between the cores
+Dunkerque,Hauts de France,Calais,Hauts de France,France,37.56,True,built-up area continues between the cores
+Jamalpur,Bihar,Begusarai,Bihar,India,37.56,True,built-up area continues between the cores
+Belfort,Bourgogne Franche Comte,Mulhouse,Grand Est,France,37.58,True,built-up area continues between the cores
+Southington,Connecticut,West Haven,Connecticut,United States,37.59,False,"merging would stretch the hub to 118 km, beyond the 80 km limit"
+Cosenza,Calabria,Lamezia Terme,Calabria,Italy,37.71,True,built-up area continues between the cores
+Gopalganj,Bihar,Bettiah,Bihar,India,37.76,True,built-up area continues between the cores
+Oakland,California,Fremont,California,United States,37.79,True,built-up area continues between the cores
+Rheine,North Rhine Westphalia,Enschede,Overijssel,Germany,37.82,True,built-up area continues between the cores
+Santos,Sao Paulo,Sao Bernardo do Campo,Sao Paulo,Brazil,37.88,False,"merging would stretch the hub to 110 km, beyond the 80 km limit"
+Taubate,Sao Paulo,Sao Jose dos Campos,Sao Paulo,Brazil,37.95,True,built-up area continues between the cores
+Durgapur,West Bengal,Asansol,West Bengal,India,37.97,True,built-up area continues between the cores
+Konstanz,Baden Wurttemberg,Winterthur,Zurich,Germany,37.99,True,built-up area continues between the cores
+Rheine,North Rhine Westphalia,Munster,North Rhine Westphalia,Germany,38.05,False,"merging would stretch the hub to 137 km, beyond the 80 km limit"
+Praia Grande,Sao Paulo,Maua,Sao Paulo,Brazil,38.06,False,"merging would stretch the hub to 110 km, beyond the 80 km limit"
+Jinotega,Jinotega,Esteli,Esteli,Nicaragua,38.07,True,built-up area continues between the cores
+Colmar,Grand Est,Freiburg,Baden Wurttemberg,France,38.09,False,"merging would stretch the hub to 84 km, beyond the 80 km limit"
+Bielefeld,North Rhine Westphalia,Paderborn,North Rhine Westphalia,Germany,38.1,True,built-up area continues between the cores
+Wuxi,Jiangsu,Jiangyin,Jiangsu,China,38.12,True,built-up area continues between the cores
+Waterbury,Connecticut,Danbury,Connecticut,United States,38.14,False,"merging would stretch the hub to 118 km, beyond the 80 km limit"
+Avignon,Provence Alpes Cote D Azur,Nimes,Occitanie,France,38.22,True,built-up area continues between the cores
+Sao Pedro da Aldeia,Rio de Janeiro,Rio das Ostras,Rio de Janeiro,Brazil,38.31,True,built-up area continues between the cores
+Praia Grande,Sao Paulo,Sao Bernardo do Campo,Sao Paulo,Brazil,38.41,False,"merging would stretch the hub to 110 km, beyond the 80 km limit"
+Kirklareli,Kirklareli,Luleburgaz,Kırklareli,Turkey,38.44,True,built-up area continues between the cores
+Norrkoping,Ostergotland,Linkoping,Ostergotland,Sweden,38.44,True,built-up area continues between the cores
+Sao Carlos,Sao Paulo,Araraquara,Sao Paulo,Brazil,38.45,True,built-up area continues between the cores
+Koln,North Rhine Westphalia,Wuppertal,North Rhine Westphalia,Germany,38.48,False,"merging would stretch the hub to 91 km, beyond the 80 km limit"
+Gottingen,Lower Saxony,Kassel,Hesse,Germany,38.53,True,built-up area continues between the cores
+Turlock,California,Merced,California,United States,38.6,True,built-up area continues between the cores
+Brugge,Flanders,Gent,Flanders,Belgium,38.64,True,built-up area continues between the cores
+Linares,Andalusia,Jaen,Andalusia,Spain,38.69,True,built-up area continues between the cores
+Prievidza,Trenciansky Kraj,Banska Bystrica,Banskobystricky Kraj,Slovakia,38.75,False,no settlement continuity between the cores
+Suriapet,Telangana,Nalgonda,Telangana,India,38.76,False,no settlement continuity between the cores
+Chingola,Copperbelt,Mufulira,Copperbelt,Zambia,38.81,False,no settlement continuity between the cores
+Conway,Arkansas,North Little Rock,Arkansas,United States,38.91,True,built-up area continues between the cores
+Manado,North Sulawesi,Bitung,Sulawesi Utara,Indonesia,38.98,False,no settlement continuity between the cores
+Martin,Zilinsky Kraj,Prievidza,Trenciansky Kraj,Slovakia,39.04,False,no settlement continuity between the cores
+Santo Andre,Sao Paulo,Santos,Sao Paulo,Brazil,39.04,False,"merging would stretch the hub to 110 km, beyond the 80 km limit"
+Murcia,Murcia,Torrevieja,Valencia,Spain,39.26,True,built-up area continues between the cores
+Siliguri,West Bengal,Darjiling,West Bengal,India,39.37,False,no settlement continuity between the cores
+Xiangtan,Hunan,Changsha,Hunan,China,39.4,False,no settlement continuity between the cores
+Aba,Abia,Ikot Ekpene,Akwa Ibom,Nigeria,39.46,False,no settlement continuity between the cores
+Varna,Varna,Dobrich,Dobrich,Bulgaria,39.5,False,no settlement continuity between the cores
+Balaghat,Madhya Pradesh,Gondia,Maharashtra,India,39.51,False,no settlement continuity between the cores
+Lucerne,Luzern,Zurich,Zurich,Switzerland,39.52,False,"merging would stretch the hub to 94 km, beyond the 80 km limit"
+Cascavel,Parana,Toledo,Parana,Brazil,39.61,False,no settlement continuity between the cores
+Tubarao,Santa Catarina,Icara,Santa Catarina,Brazil,39.64,True,built-up area continues between the cores
+Zurich,Zurich,Luzern,Lucerne,Switzerland,39.68,False,"merging would stretch the hub to 94 km, beyond the 80 km limit"
+Abohar,Punjab,Ganganagar,Rajasthan,India,39.69,False,no settlement continuity between the cores
+Mississauga,Ontario,Hamilton,Ontario,Canada,39.69,True,built-up area continues between the cores
+Bankura,West Bengal,Durgapur,West Bengal,India,39.69,False,no settlement continuity between the cores
+Sambalpur,Odisha,Bargarh,Odisha,India,39.73,False,no settlement continuity between the cores
+Iowa City,Iowa,Cedar Rapids,Iowa,United States,39.74,True,built-up area continues between the cores
+Horsens,Central Jutland,Arhus,Central Jutland,Denmark,39.82,True,built-up area continues between the cores
+Dharan,Province 1,Biratnagar,Province 1,Nepal,39.97,False,no settlement continuity between the cores
+Tecoman,Colima,Villa de Alvarez,Colima,Mexico,40.05,False,no settlement continuity between the cores
+Martin,Zilinsky Kraj,Banska Bystrica,Banskobystricky Kraj,Slovakia,40.05,False,no settlement continuity between the cores
+Itajai,Santa Catarina,Blumenau,Santa Catarina,Brazil,40.1,True,built-up area continues between the cores
+Konstanz,Baden Wurttemberg,Lindau,Bavaria,Germany,40.18,False,"merging would stretch the hub to 91 km, beyond the 80 km limit"
+Tacoma,Washington,Seattle,Washington,United States,40.19,True,built-up area continues between the cores
+Malacca,Melaka,Muar,Johor,Malaysia,40.21,False,no settlement continuity between the cores
+Gonda City,Uttar Pradesh,Balrampur,Uttar Pradesh,India,40.27,False,no settlement continuity between the cores
+Tecoman,Colima,Colima,Colima,Mexico,40.29,False,no settlement continuity between the cores
+Uzice,Central Serbia,Cacak,Central Serbia,Serbia,40.32,False,no settlement continuity between the cores
+Ventura,California,Santa Barbara,California,United States,40.42,True,built-up area continues between the cores
+Praia Grande,Sao Paulo,Santo Andre,Sao Paulo,Brazil,40.44,False,"merging would stretch the hub to 110 km, beyond the 80 km limit"
+Bristol,Connecticut,New Haven,Connecticut,United States,40.47,False,"merging would stretch the hub to 118 km, beyond the 80 km limit"
+Dschang,West,Bafoussam,West,Cameroon,40.5,False,no settlement continuity between the cores
+Changshu,Jiangsu,Suzhou,Jiangsu,China,40.51,False,no settlement continuity between the cores
+Batangas,Calabarzon,Calapan,Mimaropa,Philippines,40.56,False,no settlement continuity between the cores
+West Haven,Connecticut,Middletown,Connecticut,United States,40.78,False,"merging would stretch the hub to 118 km, beyond the 80 km limit"
+Szeged,Csongrad,Subotica,Vojvodina,Hungary,40.8,False,no settlement continuity between the cores
+Meriden,Connecticut,Milford,Connecticut,United States,40.82,False,"merging would stretch the hub to 118 km, beyond the 80 km limit"
+Haarlem,Noord Holland,The Hague,South Holland,Netherlands,41.02,True,built-up area continues between the cores
+Jammu,Jammu and Kashmir,Sialkot,Punjab,India,41.05,False,no settlement continuity between the cores
+Layton,Utah,West Valley City,Utah,United States,41.07,False,"merging would stretch the hub to 113 km, beyond the 80 km limit"
+Birganj,Province 2,Mothihari,Bihar,Nepal,41.13,False,no settlement continuity between the cores
+Unjha,Gujarat,Palanpur,Gujarat,India,41.16,False,no settlement continuity between the cores
+New Britain,Connecticut,New Haven,Connecticut,United States,41.16,False,"merging would stretch the hub to 118 km, beyond the 80 km limit"
+Uba,Minas Gerais,Vicosa,Minas Gerais,Brazil,41.2,True,built-up area continues between the cores
+Jacobabad,Sindh,Shikarpur,Sindh,Pakistan,41.27,False,no settlement continuity between the cores
+Torun,Kujawsko Pomorskie,Bydgoszcz,Kujawsko Pomorskie,Poland,41.3,True,built-up area continues between the cores
+Antwerpen,Flanders,Brussels,Brussels Capital,Belgium,41.3,True,built-up area continues between the cores
+Ado Ekiti,Ekiti,Akure,Ondo,Nigeria,41.34,False,no settlement continuity between the cores
+Wuxi,Jiangsu,Suzhou,Jiangsu,China,41.4,False,no settlement continuity between the cores
+Ciamis,West Java,Kuningan,West Java,Indonesia,41.45,False,no settlement continuity between the cores
+Batam,Riau,Woodlands,,Indonesia,41.46,False,no settlement continuity between the cores
+Cruz Alta,Rio Grande do Sul,Ijui,Rio Grande do Sul,Brazil,41.47,False,no settlement continuity between the cores
+Rheine,North Rhine Westphalia,Osnabruck,Lower Saxony,Germany,41.47,False,"merging would stretch the hub to 103 km, beyond the 80 km limit"
+Beersheba,Southern District,Gaza,Gaza Strip,Israel,41.49,True,built-up area continues between the cores
+Dire Dawa,Dire Dawa,Harar,Harari,Ethiopia,41.57,False,no settlement continuity between the cores
+Daytona Beach,Florida,Deltona,Florida,United States,41.69,True,built-up area continues between the cores
+Chungju,North Chungcheong,Wonju,Gangwon do,South Korea,41.69,False,no settlement continuity between the cores
+Pato Branco,Parana,Francisco Beltrao,Parana,Brazil,41.73,False,no settlement continuity between the cores
+Tehran,Tehran,Karaj,Alborz Province,Iran,41.73,False,no settlement continuity between the cores
+Guaruja,Sao Paulo,Maua,Sao Paulo,Brazil,41.75,False,"merging would stretch the hub to 110 km, beyond the 80 km limit"
+Oldenburg,Lower Saxony,Bremen,Bremen,Germany,41.79,True,built-up area continues between the cores
+Deltona,Florida,Orlando,Florida,United States,41.82,False,"merging would stretch the hub to 108 km, beyond the 80 km limit"
+Nganjuk,East Java,Madiun,East Java,Indonesia,41.93,False,no settlement continuity between the cores
+Lalitpur,Uttar Pradesh,Tikamgarh,Madhya Pradesh,India,41.98,False,no settlement continuity between the cores
+Praia Grande,Sao Paulo,Diadema,Sao Paulo,Brazil,42.01,False,"merging would stretch the hub to 110 km, beyond the 80 km limit"
+Cilacap,Central Java,Purwokerto,Central Java,Indonesia,42.02,False,no settlement continuity between the cores
+Abbotsford,British Columbia,Surrey,British Columbia,Canada,42.04,True,built-up area continues between the cores
+Stratford,Connecticut,Waterbury,Connecticut,United States,42.1,False,"merging would stretch the hub to 118 km, beyond the 80 km limit"
+Leme,Sao Paulo,Limeira,Sao Paulo,Brazil,42.18,False,"merging would stretch the hub to 87 km, beyond the 80 km limit"
+Proddatur,Andhra Pradesh,Cuddapah,Andhra Pradesh,India,42.2,False,no settlement continuity between the cores
+Almelo,Overijssel,Zwolle,Overijssel,Netherlands,42.23,False,"merging would stretch the hub to 126 km, beyond the 80 km limit"
+Arifwala,Punjab,Burewala,Punjab,Pakistan,42.25,False,no settlement continuity between the cores
+Bacolod City,Western Visayas,Iloilo,Western Visayas,Philippines,42.26,True,built-up area continues between the cores
+Layton,Utah,Millcreek,Utah,United States,42.28,False,"merging would stretch the hub to 113 km, beyond the 80 km limit"
+Antakya,Hatay,I Skenderun,Hatay,Turkey,42.35,False,no settlement continuity between the cores
+Bielefeld,North Rhine Westphalia,Osnabruck,Lower Saxony,Germany,42.38,True,built-up area continues between the cores
+Diadema,Sao Paulo,Santos,Sao Paulo,Brazil,42.41,False,"merging would stretch the hub to 110 km, beyond the 80 km limit"
+Appleton,Wisconsin,Green Bay,Wisconsin,United States,42.5,True,built-up area continues between the cores
+Reims,Grand Est,Chalons en Champagne,Grand Est,France,42.5,True,built-up area continues between the cores
+Hamden,Connecticut,West Hartford,Connecticut,United States,42.7,False,"merging would stretch the hub to 118 km, beyond the 80 km limit"
+Agartala,Tripura,Comilla,Chittagong,India,42.7,False,no settlement continuity between the cores
+Palencia,Castille and Leon,Valladolid,Castille and Leon,Spain,42.74,True,built-up area continues between the cores
+Vitoria,Espirito Santo,Guarapari,Espirito Santo,Brazil,42.75,True,built-up area continues between the cores
+Barranca,Lima,Huacho,Lima,Peru,42.79,False,no settlement continuity between the cores
+Hengelo,Overijssel,Deventer,Overijssel,Netherlands,42.84,False,"merging would stretch the hub to 126 km, beyond the 80 km limit"
+Tainan,Taiwan,Kaohsiung,Takao,Taiwan,42.89,False,no settlement continuity between the cores
+Kyoto,Kyoto,Osaka,Osaka,Japan,43.04,True,built-up area continues between the cores
+Kunsan,Jeonbuk,Jeonju,Jeollabuk do,South Korea,43.08,False,no settlement continuity between the cores
+Jeonju,Jeollabuk do,Gunsan,Jeollabuk do,South Korea,43.09,False,no settlement continuity between the cores
+Guna,Madhya Pradesh,Ashoknagar,Madhya Pradesh,India,43.18,False,no settlement continuity between the cores
+Luanshya,Copperbelt,Kitwe,Copperbelt,Zambia,43.21,False,no settlement continuity between the cores
+Olavarria,Buenos Aires,Azul,Buenos Aires,Argentina,43.25,False,no settlement continuity between the cores
+Ondo,Ondo,Akure,Ondo,Nigeria,43.27,False,no settlement continuity between the cores
+Ostend,Flanders,Dunkerque,Hauts de France,Belgium,43.36,False,"merging would stretch the hub to 131 km, beyond the 80 km limit"
+Gorlitz,Saxony,Liberec,Liberecky Kraj,Germany,43.41,True,built-up area continues between the cores
+Sambalpur,Odisha,Jharsuguda,Odisha,India,43.49,False,no settlement continuity between the cores
+Haridwar,Uttarakhand,Dehra Dun,Uttarakhand,India,43.59,True,built-up area continues between the cores
+Jendouba,Jundubah,Beja,Bajah,Tunisia,43.67,False,no settlement continuity between the cores
+Waterbury,Connecticut,Bridgeport,Connecticut,United States,43.68,False,"merging would stretch the hub to 118 km, beyond the 80 km limit"
+Gujrat,Punjab,Sialkot,Punjab,Pakistan,43.69,False,no settlement continuity between the cores
+Layton,Utah,Taylorsville,Utah,United States,43.73,False,"merging would stretch the hub to 113 km, beyond the 80 km limit"
+Sendai,Miyagi,Yamagata,Yamagata,Japan,43.82,False,no settlement continuity between the cores
+Stockton,California,Modesto,California,United States,43.84,False,"merging would stretch the hub to 102 km, beyond the 80 km limit"
+Guaratingueta,Sao Paulo,Taubate,Sao Paulo,Brazil,43.88,False,"merging would stretch the hub to 116 km, beyond the 80 km limit"
+Sitapur,Uttar Pradesh,Lakhimpur,Uttar Pradesh,India,44.0,False,no settlement continuity between the cores
+Włocławek,Kujawsko Pomorskie,Plock,Mazowieckie,Poland,44.07,False,no settlement continuity between the cores
+Santa Cruz do Capibaribe,Pernambuco,Caruaru,Pernambuco,Brazil,44.11,False,no settlement continuity between the cores
+Tiruppur,Tamil Nadu,Coimbatore,Tamil Nadu,India,44.12,True,built-up area continues between the cores
+Neunkirchen,Saarland,Kaiserslautern,Rheinland Pfalz,Germany,44.16,True,built-up area continues between the cores
+Cixi,Zhejiang,Ningbo,Zhejiang,China,44.21,False,no settlement continuity between the cores
+Changsha,Hunan,Zhuzhou,Hunan,China,44.27,False,no settlement continuity between the cores
+Loznica,Loznica,Tuzla,Federation of B H,Serbia,44.29,False,no settlement continuity between the cores
+Layton,Utah,Murray,Utah,United States,44.29,False,"merging would stretch the hub to 113 km, beyond the 80 km limit"
+Murcia,Murcia,Cartagena,Murcia,Spain,44.31,False,"merging would stretch the hub to 93 km, beyond the 80 km limit"
+Birganj,Province 2,Bettiah,Bihar,Nepal,44.42,False,no settlement continuity between the cores
+Nagykanizsa,Zala,Zalaegerszeg,Zala,Hungary,44.42,False,no settlement continuity between the cores
+Bettiah,Bihar,Mothihari,Bihar,India,44.48,False,no settlement continuity between the cores
+Changshu,Jiangsu,Nantong,Jiangsu,China,44.51,False,no settlement continuity between the cores
+Hamden,Connecticut,Hartford,Connecticut,United States,44.52,False,"merging would stretch the hub to 118 km, beyond the 80 km limit"
+Dibrugarh,Assam,Tinsukia,Assam,India,44.55,False,no settlement continuity between the cores
+Płock,Mazovia,Włocławek,Kujawsko Pomorskie,Poland,44.58,False,no settlement continuity between the cores
+Lustenau,Vorarlberg,Konstanz,Baden Wurttemberg,Austria,44.6,False,"merging would stretch the hub to 91 km, beyond the 80 km limit"
+Celaya,Guanajuato,Queretaro,Queretaro,Mexico,44.6,True,built-up area continues between the cores
+West Haven,Connecticut,Bristol,Connecticut,United States,44.6,False,"merging would stretch the hub to 118 km, beyond the 80 km limit"
+Tarnobrzeg,Subcarpathia,Ostrowiec Swietokrzyski,Swietokrzyskie,Poland,44.7,True,built-up area continues between the cores
+Prievidza,Trenciansky Kraj,Trencin,Trenciansky Kraj,Slovakia,44.72,True,built-up area continues between the cores
+Uyo,Akwa Ibom,Calabar,Cross River,Nigeria,44.78,False,no settlement continuity between the cores
+Evansville,Indiana,Owensboro,Kentucky,United States,44.79,False,no settlement continuity between the cores
+Plymouth,England,Torquay,England,United Kingdom,44.92,True,built-up area continues between the cores
+Southington,Connecticut,Milford,Connecticut,United States,45.02,False,"merging would stretch the hub to 118 km, beyond the 80 km limit"
+Osnabruck,Lower Saxony,Munster,North Rhine Westphalia,Germany,45.04,False,"merging would stretch the hub to 82 km, beyond the 80 km limit"
+Penapolis,Sao Paulo,Lins,Sao Paulo,Brazil,45.05,False,"merging would stretch the hub to 88 km, beyond the 80 km limit"
+Roman,Neamt,Piatra Neamt,Neamt,Romania,45.05,False,no settlement continuity between the cores
+Monchengladbach,North Rhine Westphalia,Cologne,North Rhine Westphalia,Germany,45.08,False,"merging would stretch the hub to 91 km, beyond the 80 km limit"
+Hamah,Hama,Homs,Homs,Syria,45.14,False,no settlement continuity between the cores
+Monchengladbach,North Rhine Westphalia,Koln,North Rhine Westphalia,Germany,45.25,False,"merging would stretch the hub to 91 km, beyond the 80 km limit"
+Ikot Ekpene,Akwa Ibom,Umuahia,Abia,Nigeria,45.26,False,no settlement continuity between the cores
+Palm Coast,Florida,Daytona Beach,Florida,United States,45.3,True,built-up area continues between the cores
+Disa,Gujarat,Patan,Gujarat,India,45.36,False,no settlement continuity between the cores
+Providence,Rhode Island,New Bedford,Massachusetts,United States,45.45,True,built-up area continues between the cores
+Fort Lauderdale,Florida,Boynton Beach,Florida,United States,45.47,False,"merging would stretch the hub to 106 km, beyond the 80 km limit"
+Batu Pahat,Johor,Muar,Johor,Malaysia,45.57,False,no settlement continuity between the cores
+Vereeniging,Gauteng,Soweto,Gauteng,South Africa,45.57,False,no settlement continuity between the cores
+Potchefstroom,North West,Klerksdorp,North West,South Africa,45.57,False,no settlement continuity between the cores
+West Haven,Connecticut,New Britain,Connecticut,United States,45.62,False,"merging would stretch the hub to 118 km, beyond the 80 km limit"
+Ohrid,Ohrid,Bitola,Bitola,North Macedonia,45.67,False,no settlement continuity between the cores
+Emden,Lower Saxony,Groningen,Groningen,Germany,45.69,True,built-up area continues between the cores
+Fatehpur,Rajasthan,Jhunjhunun,Rajasthan,India,45.71,False,no settlement continuity between the cores
+Guaruja,Sao Paulo,Sao Bernardo do Campo,Sao Paulo,Brazil,45.74,False,"merging would stretch the hub to 110 km, beyond the 80 km limit"
+Vicenza,Veneto,Verona,Veneto,Italy,45.77,False,"merging would stretch the hub to 105 km, beyond the 80 km limit"
+Corlu,Tekirdag,Luleburgaz,Kırklareli,Turkey,45.79,False,no settlement continuity between the cores
+Kaithal,Haryana,Thanesar,Haryana,India,45.86,False,no settlement continuity between the cores
+Chambery,Auvergne Rhone Alpes,Grenoble,Auvergne Rhone Alpes,France,46.0,True,built-up area continues between the cores
+Batam,Riau,Johor Bahru,Johor,Indonesia,46.01,True,built-up area continues between the cores
+Moanda,Bas Congo,Cabinda,Cabinda,Democratic Republic of the Congo,46.07,False,no settlement continuity between the cores
+Nimes,Occitanie,Montpellier,Occitanie,France,46.12,False,"merging would stretch the hub to 84 km, beyond the 80 km limit"
+Rishon Letsiyyon,Central District,Jerusalem,Jerusalem,Israel,46.15,True,built-up area continues between the cores
+Janesville,Wisconsin,Rockford,Illinois,United States,46.19,True,built-up area continues between the cores
+Fatehpur,Rajasthan,Sikar,Rajasthan,India,46.24,False,no settlement continuity between the cores
+Bregenz,Vorarlberg,Konstanz,Baden Wurttemberg,Austria,46.28,False,"merging would stretch the hub to 91 km, beyond the 80 km limit"
+Barletta,Apulia,Manfredonia,Apulia,Italy,46.39,False,no settlement continuity between the cores
+Baharampur,West Bengal,Rajshahi,Rajshahi Division,India,46.4,True,built-up area continues between the cores
+Santa Tecla,La Libertad,Santa Ana,Santa Ana,El Salvador,46.46,True,built-up area continues between the cores
+Santo Andre,Sao Paulo,Guaruja,Sao Paulo,Brazil,46.5,False,"merging would stretch the hub to 110 km, beyond the 80 km limit"
+Kaposvar,Somogy,Pecs,Baranya,Hungary,46.57,False,no settlement continuity between the cores
+Suzano,Sao Paulo,Santos,Sao Paulo,Brazil,46.57,False,"merging would stretch the hub to 110 km, beyond the 80 km limit"
+Port Charlotte,Florida,Fort Myers,Florida,United States,46.58,False,"merging would stretch the hub to 91 km, beyond the 80 km limit"
+Zalaegerszeg,Zala,Szombathely,Vas,Hungary,46.62,False,no settlement continuity between the cores
+Churu,Rajasthan,Jhunjhunun,Rajasthan,India,46.65,False,no settlement continuity between the cores
+Logrono,La Rioja,Vitoria Gasteiz,Basque Country,Spain,46.7,False,no settlement continuity between the cores
+Vannes,Brittany,Lorient,Brittany,France,46.74,True,built-up area continues between the cores
+Thanesar,Haryana,Yamunanagar,Haryana,India,46.74,False,no settlement continuity between the cores
+Ogbomoso,Oyo,Oyo,Oyo,Nigeria,46.8,False,no settlement continuity between the cores
+Craiova,Dolj,Slatina,Olt,Romania,46.87,False,no settlement continuity between the cores
+Chingola,Copperbelt,Kitwe,Copperbelt,Zambia,46.92,False,no settlement continuity between the cores
+Hardenberg,Overijssel,Assen,Drenthe,Netherlands,46.95,False,"merging would stretch the hub to 129 km, beyond the 80 km limit"
+Riobamba,Chimborazo,Ambato,Tungurahua,Ecuador,47.03,False,no settlement continuity between the cores
+Kohima,Nagaland,Dimapur,Nagaland,India,47.05,False,no settlement continuity between the cores
+Talca,Maule Region,Linares,Maule Region,Chile,47.07,False,no settlement continuity between the cores
+Hemet,California,Cathedral City,California,United States,47.08,False,"merging would stretch the hub to 115 km, beyond the 80 km limit"
+Villahermosa,Tabasco,Cardenas,Tabasco,Mexico,47.12,True,built-up area continues between the cores
+Hardenberg,Overijssel,Deventer,Overijssel,Netherlands,47.19,False,"merging would stretch the hub to 126 km, beyond the 80 km limit"
+Akbou,Bejaia,Bordj Bou Arreridj,Bordj Bou Arreridj,Algeria,47.24,False,no settlement continuity between the cores
+Hamm,North Rhine Westphalia,Bochum,North Rhine Westphalia,Germany,47.25,False,"merging would stretch the hub to 119 km, beyond the 80 km limit"
+Relizane,Relizane,Mostaganem,Mostaganem,Algeria,47.28,False,no settlement continuity between the cores
+Rewa,Madhya Pradesh,Satna,Madhya Pradesh,India,47.31,False,no settlement continuity between the cores
+Braga,Braga,Porto,Porto,Portugal,47.32,True,built-up area continues between the cores
+Marbella,Andalusia,Malaga,Andalusia,Spain,47.37,True,built-up area continues between the cores
+Patan,Gujarat,Palanpur,Gujarat,India,47.47,False,no settlement continuity between the cores
+Kolding,South Denmark,Horsens,Central Jutland,Denmark,47.51,False,"merging would stretch the hub to 87 km, beyond the 80 km limit"
+Freiburg,Baden Wurttemberg,Mulhouse,Grand Est,Germany,47.54,False,"merging would stretch the hub to 84 km, beyond the 80 km limit"
+Victorville,California,San Bernardino,California,United States,47.57,False,"merging would stretch the hub to 117 km, beyond the 80 km limit"
+Houmt el Souk,Madanin,Zarzis,Madanin,Tunisia,47.58,False,no settlement continuity between the cores
+Osh,Osh,Andijon,Andijon,Kyrgyzstan,47.59,False,no settlement continuity between the cores
+Debrecen,Hajdu Bihar,Nyiregyhaza,Szabolcs Szatmar Bereg,Hungary,47.62,False,no settlement continuity between the cores
+Bhisho,Eastern Cape,East London,Eastern Cape,South Africa,47.63,False,no settlement continuity between the cores
+Mangalore,Karnataka,Udipi,Karnataka,India,47.65,False,no settlement continuity between the cores
+Lucca,Tuscany,Prato,Tuscany,Italy,47.68,False,"merging would stretch the hub to 98 km, beyond the 80 km limit"
+Gujranwala,Punjab,Gujrat,Punjab,Pakistan,47.7,True,built-up area continues between the cores
+Sidi Bel Abbes,Sidi Bel Abbes,Ain Temouchent,Ain Temouchent,Algeria,47.79,False,no settlement continuity between the cores
+Itajuba,Minas Gerais,Lorena,Sao Paulo,Brazil,47.82,False,no settlement continuity between the cores
+Stratford,Connecticut,Meriden,Connecticut,United States,47.82,False,"merging would stretch the hub to 118 km, beyond the 80 km limit"
+Erode,Tamil Nadu,Tiruppur,Tamil Nadu,India,47.89,False,"merging would stretch the hub to 91 km, beyond the 80 km limit"
+Abohar,Punjab,Muktsar,Punjab,India,47.9,False,no settlement continuity between the cores
+Mangalore,Karnataka,Udupi,Karnataka,India,47.92,False,no settlement continuity between the cores
+Yiwu,Zhejiang,Jinhua,Zhejiang,China,47.95,False,no settlement continuity between the cores
+Port Charlotte,Florida,Cape Coral,Florida,United States,48.05,False,"merging would stretch the hub to 91 km, beyond the 80 km limit"
+Le Havre,Normandy,Caen,Normandy,France,48.13,True,built-up area continues between the cores
+Ramnicu Valcea,Valcea,Pitesti,Arges,Romania,48.16,True,built-up area continues between the cores
+Jaragua do Sul,Santa Catarina,Blumenau,Santa Catarina,Brazil,48.18,True,built-up area continues between the cores
+Mardan,Khyber Pakhtunkhwa,Peshawar,Khyber Pakhtunkhwa,Pakistan,48.25,True,built-up area continues between the cores
+Villingen Schwenningen,Baden Wurttemberg,Freiburg,Baden Wurttemberg,Germany,48.26,True,built-up area continues between the cores
+Rialto,California,Victorville,California,United States,48.33,False,"merging would stretch the hub to 117 km, beyond the 80 km limit"
+Metz,Grand Est,Nancy,Grand Est,France,48.35,True,built-up area continues between the cores
+Aba,Abia,Umuahia,Abia,Nigeria,48.63,False,no settlement continuity between the cores
+Tasikmalaya,West Java,Kuningan,West Java,Indonesia,48.64,False,no settlement continuity between the cores
+Taiping,Perak,Ipoh,Perak,Malaysia,48.73,True,built-up area continues between the cores
+Akron,Ohio,Cleveland,Ohio,United States,48.77,False,"merging would stretch the hub to 82 km, beyond the 80 km limit"
+Abu Road,Rajasthan,Palanpur,Gujarat,India,48.9,False,no settlement continuity between the cores
+Kitakyushu,Fukuoka,Fukuoka,Fukuoka,Japan,48.91,False,no settlement continuity between the cores
+Caltanissetta,Sicily,Gela,Sicily,Italy,48.92,False,no settlement continuity between the cores
+Kaiserslautern,Rheinland Pfalz,Ludwigshafen Am Rhein,Rheinland Pfalz,Germany,48.95,False,"merging would stretch the hub to 109 km, beyond the 80 km limit"
+Tunja,Boyaca,Duitama,Boyaca,Colombia,48.97,True,built-up area continues between the cores
+Andria,Apulia,Bari,Puglia,Italy,49.03,True,built-up area continues between the cores
+Mogi das Cruzes,Sao Paulo,Sao Jose dos Campos,Sao Paulo,Brazil,49.03,False,"merging would stretch the hub to 145 km, beyond the 80 km limit"
+Hamden,Connecticut,East Hartford,Connecticut,United States,49.06,False,"merging would stretch the hub to 118 km, beyond the 80 km limit"
+Kitwe,Copperbelt,Ndola,Copperbelt,Zambia,49.07,False,no settlement continuity between the cores
+Auburn,Alabama,Columbus,Georgia,United States,49.1,True,built-up area continues between the cores
+Manchester,Manchester,Liverpool,England,United Kingdom,49.12,True,built-up area continues between the cores
+Jamalpur,Bihar,Bhagalpur,Bihar,India,49.15,False,no settlement continuity between the cores
+Kakinada,Andhra Pradesh,Rajahmundry,Andhra Pradesh,India,49.2,False,no settlement continuity between the cores
+Bregenz,Vorarlberg,Kempten Allgau,Bavaria,Austria,49.23,True,built-up area continues between the cores
+Tlemcen,Tlemcen,Ain Temouchent,Ain Temouchent,Algeria,49.24,False,no settlement continuity between the cores
+Mielec,Subcarpathia,Rzeszow,Subcarpathia,Poland,49.24,False,no settlement continuity between the cores
+Mathura,Uttar Pradesh,Agra,Uttar Pradesh,India,49.25,False,no settlement continuity between the cores
+Granada,Andalusia,Motril,Andalusia,Spain,49.28,False,no settlement continuity between the cores
+Damietta,Damietta,Port Said,Port Said,Egypt,49.35,False,no settlement continuity between the cores
+Rayong,Rayong,Pattaya,Chon Buri,Thailand,49.37,False,no settlement continuity between the cores
+Cartagena,Murcia,Torrevieja,Valencia,Spain,49.39,False,"merging would stretch the hub to 93 km, beyond the 80 km limit"
+Chikmagalur,Karnataka,Hassan,Karnataka,India,49.45,False,no settlement continuity between the cores
+Jelenia Gora,Lower Silesia,Liberec,Liberecky Kraj,Poland,49.5,False,no settlement continuity between the cores
+Gujranwala,Punjab,Sialkot,Punjab,Pakistan,49.51,False,no settlement continuity between the cores
+Girardot City,Cundinamarca,Ibague,Tolima,Colombia,49.53,False,no settlement continuity between the cores
+Brussels,Brussels Capital,Gent,Flanders,Belgium,49.53,False,"merging would stretch the hub to 115 km, beyond the 80 km limit"
+Mymensingh,Mymensingh Division,Jamalpur,Mymensingh Division,Bangladesh,49.69,False,no settlement continuity between the cores
+Indramayu,West Java,Cirebon,West Java,Indonesia,49.7,False,no settlement continuity between the cores
+Vavuniya,Northern Province,Anuradhapura,North Central,Sri Lanka,49.7,False,no settlement continuity between the cores
+Thoothukudi,Tamil Nadu,Tirunelveli,Tamil Nadu,India,49.7,False,no settlement continuity between the cores
+Tirunelveli,Tamil Nadu,Tuticorin,Tamil Nadu,India,49.79,False,no settlement continuity between the cores
+Lyon,Auvergne Rhone Alpes,Saint Etienne,Auvergne Rhone Alpes,France,49.86,True,built-up area continues between the cores
+Bilbao,Basque Country,Vitoria Gasteiz,Basque Country,Spain,49.93,True,built-up area continues between the cores
+Zielona Gora,Lubusz,Głogow,Lower Silesia,Poland,49.94,True,built-up area continues between the cores
+Jorhat,Assam,Sibsagar,Assam,India,49.96,False,no settlement continuity between the cores
+Deventer,Overijssel,Enschede,Overijssel,Netherlands,50.01,False,"merging would stretch the hub to 126 km, beyond the 80 km limit"
+Ubatuba,Sao Paulo,Sao Sebastiao,Sao Paulo,Brazil,50.05,True,built-up area continues between the cores
+Molepolole,Kweneng,Gaborone,Gaborone,Botswana,50.1,False,no settlement continuity between the cores
+Layton,Utah,West Jordan,Utah,United States,50.17,False,"merging would stretch the hub to 113 km, beyond the 80 km limit"
+Bathinda,Punjab,Muktsar,Punjab,India,50.23,False,no settlement continuity between the cores
+Ajmer,Rajasthan,Beawar,Rajasthan,India,50.3,False,no settlement continuity between the cores
+Etawah,Uttar Pradesh,Mainpuri,Uttar Pradesh,India,50.31,False,no settlement continuity between the cores
+Itaperuna,Rio de Janeiro,Muriae,Minas Gerais,Brazil,50.31,False,no settlement continuity between the cores
+Alleppey,Kerala,Cochin,Kerala,India,50.33,True,built-up area continues between the cores
+San Cristobal de las Casas,Chiapas,Tuxtla,Chiapas,Mexico,50.34,True,built-up area continues between the cores
+Handan,Hebei,Xingtai,Hebei,China,50.38,False,no settlement continuity between the cores
+Suzano,Sao Paulo,Guaruja,Sao Paulo,Brazil,50.41,False,"merging would stretch the hub to 110 km, beyond the 80 km limit"
+Kaiserslautern,Rheinland Pfalz,Mannheim,Baden Wurttemberg,Germany,50.51,False,"merging would stretch the hub to 109 km, beyond the 80 km limit"
+Chhatarpur,Madhya Pradesh,Mahoba,Uttar Pradesh,India,50.51,False,no settlement continuity between the cores
+Jamalpur,Bihar,Jamui,Bihar,India,50.51,False,no settlement continuity between the cores
+Groningen,Groningen,Leeuwarden,Friesland,Netherlands,50.52,False,"merging would stretch the hub to 95 km, beyond the 80 km limit"
+Guaruja,Sao Paulo,Diadema,Sao Paulo,Brazil,50.53,False,"merging would stretch the hub to 110 km, beyond the 80 km limit"
+Konstanz,Baden Wurttemberg,Dornbirn,Vorarlberg,Germany,50.54,False,"merging would stretch the hub to 139 km, beyond the 80 km limit"
+Nantes,Pays de la Loire,Saint Nazaire,Pays de la Loire,France,50.57,True,built-up area continues between the cores
+Karimnagar,Telangana,Ramagundam,Telangana,India,50.59,False,no settlement continuity between the cores
+Goiania,Goias,Anapolis,Goias,Brazil,50.62,True,built-up area continues between the cores
+Pontevedra,Galicia,Santiago de Compostela,Galicia,Spain,50.63,True,built-up area continues between the cores
+Banda,Uttar Pradesh,Mahoba,Uttar Pradesh,India,50.64,False,no settlement continuity between the cores
+Bojonegoro,East Java,Nganjuk,East Java,Indonesia,50.64,False,no settlement continuity between the cores
+Elk Grove,California,Stockton,California,United States,50.66,False,"merging would stretch the hub to 88 km, beyond the 80 km limit"
+Tacloban,Eastern Visayas,Ormoc,Eastern Visayas,Philippines,50.72,False,no settlement continuity between the cores
+Middletown,Connecticut,Milford,Connecticut,United States,50.75,False,"merging would stretch the hub to 118 km, beyond the 80 km limit"
+Bristol,Connecticut,Milford,Connecticut,United States,50.77,False,"merging would stretch the hub to 118 km, beyond the 80 km limit"
+Rotorua,Bay of Plenty,Tauranga,Bay of Plenty,New Zealand,50.8,True,built-up area continues between the cores
+Ibague,Tolima,Armenia,Quindio,Colombia,50.87,False,no settlement continuity between the cores
+Chittaurgarh,Rajasthan,Bhilwara,Rajasthan,India,50.89,False,no settlement continuity between the cores
+Santos,Sao Paulo,Mogi das Cruzes,Sao Paulo,Brazil,50.9,False,"merging would stretch the hub to 110 km, beyond the 80 km limit"
+Souk Ahras,Souk Ahras,Guelma,Guelma,Algeria,50.91,False,no settlement continuity between the cores
+Bankura,West Bengal,Asansol,West Bengal,India,50.94,False,no settlement continuity between the cores
+Dortmund,North Rhine Westphalia,Munster,North Rhine Westphalia,Germany,50.95,False,"merging would stretch the hub to 119 km, beyond the 80 km limit"
+Lakeland,Florida,Tampa,Florida,United States,50.98,False,"merging would stretch the hub to 84 km, beyond the 80 km limit"
+Techiman,Bono East,Sunyani,Bono,Ghana,50.99,False,no settlement continuity between the cores
+Guaratingueta,Sao Paulo,Itajuba,Minas Gerais,Brazil,51.01,False,no settlement continuity between the cores
+Lausanne,Vaud,Geneva,Geneve,Switzerland,51.06,True,built-up area continues between the cores
+Gandhidham,Gujarat,Bhuj,Gujarat,India,51.09,True,built-up area continues between the cores
+Meriden,Connecticut,Bridgeport,Connecticut,United States,51.1,False,"merging would stretch the hub to 118 km, beyond the 80 km limit"
+Stratford,Connecticut,Southington,Connecticut,United States,51.29,False,"merging would stretch the hub to 118 km, beyond the 80 km limit"
+Antwerpen,Flanders,Gent,Flanders,Belgium,51.32,False,"merging would stretch the hub to 115 km, beyond the 80 km limit"
+Antwerp,Flanders,Gent,Flanders,Belgium,51.33,False,"merging would stretch the hub to 115 km, beyond the 80 km limit"
+Jhelum,Punjab,Gujrat,Punjab,Pakistan,51.4,False,"merging would stretch the hub to 118 km, beyond the 80 km limit"
+Włocławek,Kujawsko Pomorskie,Torun,Kujawsko Pomorskie,Poland,51.46,False,no settlement continuity between the cores
+Sousse,Susah,Kairouan,Kairouan,Tunisia,51.47,False,no settlement continuity between the cores
+Gopalganj,Bihar,Mothihari,Bihar,India,51.47,False,no settlement continuity between the cores
+Raiganj,West Bengal,Dinajpur,Rangpur Division,India,51.49,False,no settlement continuity between the cores
+Shaoxing,Zhejiang,Hangzhou,Zhejiang,China,51.56,False,no settlement continuity between the cores
+Sao Joao del Rei,Minas Gerais,Barbacena,Minas Gerais,Brazil,51.59,False,no settlement continuity between the cores
+Drummondville,Quebec,Trois Rivieres,Quebec,Canada,51.59,True,built-up area continues between the cores
+Eindhoven,North Brabant,Nijmegen,Gelderland,Netherlands,51.62,False,"merging would stretch the hub to 127 km, beyond the 80 km limit"
+Ogbomoso,Oyo,Ilorin,Kwara,Nigeria,51.63,False,no settlement continuity between the cores
+Czestochowa,Silesia,Bytom,Silesia,Poland,51.66,False,"merging would stretch the hub to 123 km, beyond the 80 km limit"
+Mansoura,Tlemcen,Ain Temouchent,Ain Temouchent,Algeria,51.74,False,no settlement continuity between the cores
+Jau,Sao Paulo,Bauru,Sao Paulo,Brazil,51.76,True,built-up area continues between the cores
+Lambayeque,Lambayeque,Chiclayo,Lambayeque,Peru,51.78,True,built-up area continues between the cores
+Ogden,Utah,Salt Lake City,Utah,United States,51.86,False,"merging would stretch the hub to 113 km, beyond the 80 km limit"
+Monchengladbach,North Rhine Westphalia,Aachen,North Rhine Westphalia,Germany,51.91,False,"merging would stretch the hub to 165 km, beyond the 80 km limit"
+Blois,Centre,Tours,Centre,France,51.94,True,built-up area continues between the cores
+Ujjain,Madhya Pradesh,Indore,Madhya Pradesh,India,51.97,False,no settlement continuity between the cores
+Tizi Ouzou,Tizi Ouzou,Akbou,Bejaia,Algeria,52.02,False,no settlement continuity between the cores
+Bristol,Connecticut,Danbury,Connecticut,United States,52.09,False,"merging would stretch the hub to 118 km, beyond the 80 km limit"
+Krefeld,North Rhine Westphalia,Cologne,North Rhine Westphalia,Germany,52.12,False,"merging would stretch the hub to 91 km, beyond the 80 km limit"
+Cruzeiro,Sao Paulo,Itajuba,Minas Gerais,Brazil,52.14,False,no settlement continuity between the cores
+Sheffield,England,Nottingham,England,United Kingdom,52.17,False,"merging would stretch the hub to 109 km, beyond the 80 km limit"
+Guangzhou,Guangdong,Dongguan,Guangdong,China,52.18,False,no settlement continuity between the cores
+Botshabelo,Orange Free State,Bloemfontein,Orange Free State,South Africa,52.29,False,no settlement continuity between the cores
+Praia Grande,Sao Paulo,Suzano,Sao Paulo,Brazil,52.36,False,"merging would stretch the hub to 110 km, beyond the 80 km limit"
+Qina,Qena,Luxor,Luxor,Egypt,52.42,False,no settlement continuity between the cores
+Quimper,Brittany,Brest,Brittany,France,52.45,True,built-up area continues between the cores
+Ludwigshafen Am Rhein,Rheinland Pfalz,Karlsruhe,Baden Wurttemberg,Germany,52.55,True,built-up area continues between the cores
+Kalisz,Greater Poland,Konin,Greater Poland,Poland,52.56,False,no settlement continuity between the cores
+Sandy,Utah,Layton,Utah,United States,52.62,False,"merging would stretch the hub to 113 km, beyond the 80 km limit"
+Krefeld,North Rhine Westphalia,Koln,North Rhine Westphalia,Germany,52.66,False,"merging would stretch the hub to 91 km, beyond the 80 km limit"
+Manchester,Manchester,Sheffield,England,United Kingdom,52.74,False,"merging would stretch the hub to 100 km, beyond the 80 km limit"
+Guaruja,Sao Paulo,Mogi das Cruzes,Sao Paulo,Brazil,52.75,False,"merging would stretch the hub to 110 km, beyond the 80 km limit"
+Meknes,Fes Meknes,Fes,Fes Meknes,Morocco,52.78,False,no settlement continuity between the cores
+West Hartford,Connecticut,New Haven,Connecticut,United States,52.79,False,"merging would stretch the hub to 118 km, beyond the 80 km limit"
+Itaquaquecetuba,Sao Paulo,Santos,Sao Paulo,Brazil,52.81,False,"merging would stretch the hub to 110 km, beyond the 80 km limit"
+Ado Ekiti,Ekiti,Ilesa,Osun,Nigeria,52.82,False,no settlement continuity between the cores
+Santa Cruz do Sul,Rio Grande do Sul,Lajeado,Rio Grande do Sul,Brazil,52.85,True,built-up area continues between the cores
+Subang Jaya,Selangor,Seremban,Negeri Sembilan,Malaysia,52.88,True,built-up area continues between the cores
+Jalandhar,Punjab,Ludhiana,Punjab,India,52.89,True,built-up area continues between the cores
+Freiburg,Baden Wurttemberg,Basel,Basel City,Germany,52.93,False,"merging would stretch the hub to 131 km, beyond the 80 km limit"
+Genk,Flanders,Eindhoven,North Brabant,Belgium,52.93,False,"merging would stretch the hub to 111 km, beyond the 80 km limit"
+Ibadan,Oyo,Oyo,Oyo,Nigeria,53.02,False,no settlement continuity between the cores
+Orai,Uttar Pradesh,Auraiya,Uttar Pradesh,India,53.1,False,no settlement continuity between the cores
+Roeselare,Flanders,Dunkerque,Hauts de France,Belgium,53.11,False,"merging would stretch the hub to 131 km, beyond the 80 km limit"
+Southington,Connecticut,Danbury,Connecticut,United States,53.2,False,"merging would stretch the hub to 118 km, beyond the 80 km limit"
+Irbid,Irbid,Zarqa,Zarqa,Jordan,53.2,False,no settlement continuity between the cores
+Manhuacu,Minas Gerais,Caratinga,Minas Gerais,Brazil,53.23,False,no settlement continuity between the cores
+Grudziadz,Kujawsko Pomorskie,Torun,Kujawsko Pomorskie,Poland,53.32,False,no settlement continuity between the cores
+Relizane,Relizane,Mascara,Mascara,Algeria,53.38,False,no settlement continuity between the cores
+Sarajevo,Federation of B H,Zenica,Federation of B H,Bosnia and Herzegovina,53.38,True,built-up area continues between the cores
+Janesville,Wisconsin,Madison,Wisconsin,United States,53.43,False,"merging would stretch the hub to 93 km, beyond the 80 km limit"
+Temple,Texas,Waco,Texas,United States,53.51,True,built-up area continues between the cores
+Karabuk,Karabuk,Bartin,Bartin,Turkey,53.54,False,no settlement continuity between the cores
+Kielce,Swietokrzyskie,Ostrowiec Swietokrzyski,Swietokrzyskie,Poland,53.54,False,"merging would stretch the hub to 105 km, beyond the 80 km limit"
+Pompano Beach,Florida,West Palm Beach,Florida,United States,53.57,False,"merging would stretch the hub to 106 km, beyond the 80 km limit"
+Aba,Abia,Port Harcourt,Rivers,Nigeria,53.58,False,no settlement continuity between the cores
+Awka,Anambra,Enugu,Enugu,Nigeria,53.59,False,no settlement continuity between the cores
+Tecoman,Colima,Manzanillo,Colima,Mexico,53.64,False,no settlement continuity between the cores
+Vereeniging,Gauteng,Johannesburg,Gauteng,South Africa,53.65,False,no settlement continuity between the cores
+Hamm,North Rhine Westphalia,Gelsenkirchen,North Rhine Westphalia,Germany,53.7,False,"merging would stretch the hub to 119 km, beyond the 80 km limit"
+Coral Springs,Florida,West Palm Beach,Florida,United States,53.91,False,"merging would stretch the hub to 106 km, beyond the 80 km limit"
+Southington,Connecticut,Bridgeport,Connecticut,United States,53.92,False,"merging would stretch the hub to 118 km, beyond the 80 km limit"
+Groningen,Groningen,Emmen,Drenthe,Netherlands,53.97,False,"merging would stretch the hub to 129 km, beyond the 80 km limit"
+Milford,Connecticut,New Britain,Connecticut,United States,53.99,False,"merging would stretch the hub to 118 km, beyond the 80 km limit"
+Bento Goncalves,Rio Grande do Sul,Lajeado,Rio Grande do Sul,Brazil,54.02,False,"merging would stretch the hub to 135 km, beyond the 80 km limit"
+North Lakhimpur,Assam,Jorhat,Assam,India,54.02,False,no settlement continuity between the cores
+Krusevac,Central Serbia,Nis,Central Serbia,Serbia,54.02,False,no settlement continuity between the cores
+Satara,Maharashtra,Chiplun,Maharashtra,India,54.02,False,no settlement continuity between the cores
+Davie,Florida,Boynton Beach,Florida,United States,54.04,False,"merging would stretch the hub to 106 km, beyond the 80 km limit"
+Huehuetenango,Huehuetenango,Quetzaltenango,Quetzaltenango,Guatemala,54.09,False,no settlement continuity between the cores
+Cepu,Central Java,Madiun,East Java,Indonesia,54.13,False,"merging would stretch the hub to 101 km, beyond the 80 km limit"
+Elblag,Warmia Masuria,Gdansk,Pomerania,Poland,54.14,False,no settlement continuity between the cores
+Pouso Alegre,Minas Gerais,Itajuba,Minas Gerais,Brazil,54.29,True,built-up area continues between the cores
+Normal,Illinois,Peoria,Illinois,United States,54.31,True,built-up area continues between the cores
+Krusevac,Central Serbia,Kraljevo,Central Serbia,Serbia,54.32,False,no settlement continuity between the cores
+Badajoz,Extremadura,Merida,Extremadura,Spain,54.42,True,built-up area continues between the cores
+York,England,Kingston Upon Hull,England,United Kingdom,54.45,True,built-up area continues between the cores
+Fukushima,Fukushima,Yamagata,Yamagata,Japan,54.45,False,no settlement continuity between the cores
+Volos,Thessaly,Larisa,Thessaly,Greece,54.49,False,no settlement continuity between the cores
+Andria,Apulia,Manfredonia,Apulia,Italy,54.52,False,no settlement continuity between the cores
+Madgaon,Goa,Karwar,Karnataka,India,54.52,False,no settlement continuity between the cores
+Hardoi,Uttar Pradesh,Farrukhabad,Uttar Pradesh,India,54.53,False,no settlement continuity between the cores
+New Haven,Connecticut,Hartford,Connecticut,United States,54.55,False,"merging would stretch the hub to 118 km, beyond the 80 km limit"
+Sungai Petani,Kedah,Alor Setar,Kedah,Malaysia,54.57,False,"merging would stretch the hub to 126 km, beyond the 80 km limit"
+Avare,Sao Paulo,Botucatu,Sao Paulo,Brazil,54.61,False,no settlement continuity between the cores
+Gainesville,Florida,Ocala,Florida,United States,54.65,False,no settlement continuity between the cores
+Zacatecas,Zacatecas,Fresnillo,Zacatecas,Mexico,54.67,False,no settlement continuity between the cores
+Toyama,Toyama,Kanazawa,Ishikawa,Japan,54.67,False,no settlement continuity between the cores
+Disa,Gujarat,Unjha,Gujarat,India,54.71,False,no settlement continuity between the cores
+Moreno Valley,California,Hesperia,California,United States,54.74,False,"merging would stretch the hub to 117 km, beyond the 80 km limit"
+Narbonne,Occitanie,Perpignan,Occitanie,France,54.76,True,built-up area continues between the cores
+Bathinda,Punjab,Faridkot,Punjab,India,54.77,False,no settlement continuity between the cores
+Burhanpur,Madhya Pradesh,Bhusaval,Maharashtra,India,54.77,False,no settlement continuity between the cores
+Hengelo,Overijssel,Zwolle,Overijssel,Netherlands,54.77,False,"merging would stretch the hub to 126 km, beyond the 80 km limit"
+Leme,Sao Paulo,Sao Carlos,Sao Paulo,Brazil,54.85,False,no settlement continuity between the cores
+Ipatinga,Minas Gerais,Caratinga,Minas Gerais,Brazil,54.87,False,no settlement continuity between the cores
+Bratislava,Bratislavsky Kraj,Vienna,Vienna,Slovakia,54.88,True,built-up area continues between the cores
+Blois,Centre,Orleans,Centre,France,54.99,False,"merging would stretch the hub to 111 km, beyond the 80 km limit"
+Lorena,Sao Paulo,Taubate,Sao Paulo,Brazil,55.01,False,"merging would stretch the hub to 116 km, beyond the 80 km limit"
+Cardiff,Wales,Swansea,Wales,United Kingdom,55.05,False,"merging would stretch the hub to 95 km, beyond the 80 km limit"
+Catanduva,Sao Paulo,Sao Jose do Rio Preto,Sao Paulo,Brazil,55.08,False,no settlement continuity between the cores
+Cruzeiro,Sao Paulo,Resende,Rio de Janeiro,Brazil,55.1,False,"merging would stretch the hub to 116 km, beyond the 80 km limit"
+Labuan,Labuan,Bandar Seri Begawan,Brunei Muara District,Malaysia,55.13,False,no settlement continuity between the cores
+Radom,Mazovia,Ostrowiec Swietokrzyski,Swietokrzyskie,Poland,55.17,False,no settlement continuity between the cores
+Hannover,Lower Saxony,Braunschweig,Lower Saxony,Germany,55.17,True,built-up area continues between the cores
+Tyler,Texas,Longview,Texas,United States,55.18,True,built-up area continues between the cores
+Varginha,Minas Gerais,Alfenas,Minas Gerais,Brazil,55.18,True,built-up area continues between the cores
+Palm Desert,California,Hemet,California,United States,55.19,False,"merging would stretch the hub to 115 km, beyond the 80 km limit"
+Gabrovo,Gabrovo,Stara Zagora,Stara Zagora,Bulgaria,55.21,False,no settlement continuity between the cores
+Urdaneta,Ilocos,Tarlac City,Central Luzon,Philippines,55.22,True,built-up area continues between the cores
+Assen,Drenthe,Leeuwarden,Friesland,Netherlands,55.24,False,"merging would stretch the hub to 95 km, beyond the 80 km limit"
+Arnhem,Gelderland,Utrecht,Utrecht,Netherlands,55.35,False,"merging would stretch the hub to 131 km, beyond the 80 km limit"
+Calais,Hauts de France,Saint Peters,England,France,55.38,True,built-up area continues between the cores
+Korce,Korce,Ohrid,Ohrid,Albania,55.47,False,no settlement continuity between the cores
+Layton,Utah,South Jordan,Utah,United States,55.49,False,"merging would stretch the hub to 113 km, beyond the 80 km limit"
+Jamui,Bihar,Begusarai,Bihar,India,55.53,False,no settlement continuity between the cores
+Arona,Canary Islands,La Laguna,Canary Islands,Spain,55.57,True,built-up area continues between the cores
+A Coruna,Galicia,Santiago de Compostela,Galicia,Spain,55.91,False,"merging would stretch the hub to 145 km, beyond the 80 km limit"
+Cumana,Sucre,Puerto la Cruz,Anzoategui,Venezuela,56.03,False,no settlement continuity between the cores
+Lavras,Minas Gerais,Varginha,Minas Gerais,Brazil,56.09,False,"merging would stretch the hub to 100 km, beyond the 80 km limit"
+Pitalito,Huila,Florencia,Caqueta,Colombia,56.11,False,no settlement continuity between the cores
+Duisburg,North Rhine Westphalia,Cologne,North Rhine Westphalia,Germany,56.14,False,"merging would stretch the hub to 91 km, beyond the 80 km limit"
+Raiganj,West Bengal,Katihar,Bihar,India,56.18,False,no settlement continuity between the cores
+Petah Tiqva,Central District,Haifa,Haifa,Israel,56.19,False,"merging would stretch the hub to 94 km, beyond the 80 km limit"
+Meriden,Connecticut,Danbury,Connecticut,United States,56.21,False,"merging would stretch the hub to 118 km, beyond the 80 km limit"
+La Rochelle,Nouvelle Aquitaine,Niort,Nouvelle Aquitaine,France,56.22,True,built-up area continues between the cores
+Stratford,Connecticut,Bristol,Connecticut,United States,56.3,False,"merging would stretch the hub to 118 km, beyond the 80 km limit"

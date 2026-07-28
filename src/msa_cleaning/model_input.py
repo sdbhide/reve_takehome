@@ -34,6 +34,8 @@ __all__ = [
     "MODEL_FEATURE_COLUMNS",
     "VALIDATION_ONLY_COLUMNS",
     "default_model_node_path",
+    "default_crosswalk_path",
+    "default_standardized_records_path",
     "load_model_nodes",
     "load_crosswalk",
     "load_standardized_records",
@@ -73,10 +75,38 @@ _BOOLEAN_COLUMNS = (
 )
 
 
-def default_model_node_path(variant: str = "baseline") -> Path:
+def _variant_path(
+    filename: str, variant: str, directory: Path | str | None
+) -> Path:
+    """Where a cleaning run of ``variant`` writes ``filename``.
+
+    ``directory`` names the cleaning run's processed directory; it defaults to
+    the repository's own, which is what a plain ``run_cleaning.py`` produces.
+    Passing it is what lets a modelling run consume a cleaning run that lives
+    somewhere else, without any caller reassigning a module-level default.
+    """
     suffix = "" if variant == "baseline" else f"__{variant}"
-    stem, _, extension = MODEL_NODE_FILENAME.rpartition(".")
-    return DEFAULT_PROCESSED_DIR / f"{stem}{suffix}.{extension}"
+    stem, _, extension = filename.rpartition(".")
+    root = Path(directory) if directory is not None else DEFAULT_PROCESSED_DIR
+    return root / f"{stem}{suffix}.{extension}"
+
+
+def default_model_node_path(
+    variant: str = "baseline", directory: Path | str | None = None
+) -> Path:
+    return _variant_path(MODEL_NODE_FILENAME, variant, directory)
+
+
+def default_crosswalk_path(
+    variant: str = "baseline", directory: Path | str | None = None
+) -> Path:
+    return _variant_path("source_to_node_crosswalk.csv", variant, directory)
+
+
+def default_standardized_records_path(
+    variant: str = "baseline", directory: Path | str | None = None
+) -> Path:
+    return _variant_path("standardized_records.csv", variant, directory)
 
 
 def _read_csv(path: Path) -> pd.DataFrame:
@@ -108,10 +138,16 @@ def _as_bool(values: pd.Series) -> pd.Series:
 
 
 def load_model_nodes(
-    path: Path | str | None = None, variant: str = "baseline"
+    path: Path | str | None = None,
+    variant: str = "baseline",
+    directory: Path | str | None = None,
 ) -> pd.DataFrame:
     """Load the cleaned settlement nodes with modelling-ready dtypes."""
-    resolved = Path(path) if path is not None else default_model_node_path(variant)
+    resolved = (
+        Path(path)
+        if path is not None
+        else default_model_node_path(variant, directory)
+    )
     if not resolved.exists():
         raise FileNotFoundError(
             f"{resolved} not found - run `python run_cleaning.py` first."
@@ -131,17 +167,25 @@ def load_model_nodes(
 
 
 def load_crosswalk(
-    path: Path | str | None = None, variant: str = "baseline"
+    path: Path | str | None = None,
+    variant: str = "baseline",
+    directory: Path | str | None = None,
 ) -> pd.DataFrame:
     """Load the source-record to model-node crosswalk."""
-    if path is None:
-        suffix = "" if variant == "baseline" else f"__{variant}"
-        path = DEFAULT_PROCESSED_DIR / f"source_to_node_crosswalk{suffix}.csv"
-    return _read_csv(Path(path))
+    resolved = (
+        Path(path) if path is not None else default_crosswalk_path(variant, directory)
+    )
+    if not resolved.exists():
+        raise FileNotFoundError(
+            f"{resolved} not found - run `python run_cleaning.py` first."
+        )
+    return _read_csv(resolved)
 
 
 def load_standardized_records(
-    path: Path | str | None = None, variant: str = "baseline"
+    path: Path | str | None = None,
+    variant: str = "baseline",
+    directory: Path | str | None = None,
 ) -> pd.DataFrame:
     """Load every source record with its raw values and cleaning flags.
 
@@ -149,10 +193,11 @@ def load_standardized_records(
     per *source* record - including the aliases that were merged away - so the
     raw city, coordinates and population of each original row are needed too.
     """
-    if path is None:
-        suffix = "" if variant == "baseline" else f"__{variant}"
-        path = DEFAULT_PROCESSED_DIR / f"standardized_records{suffix}.csv"
-    resolved = Path(path)
+    resolved = (
+        Path(path)
+        if path is not None
+        else default_standardized_records_path(variant, directory)
+    )
     if not resolved.exists():
         raise FileNotFoundError(
             f"{resolved} not found - run `python run_cleaning.py` first."

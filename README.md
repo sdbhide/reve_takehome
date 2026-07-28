@@ -31,10 +31,11 @@ pip install -r requirements.txt
 
 python run_cleaning.py                  # cleaned dataset + governance reports
 python run_modelling.py                 # generates the metros, writes the CSV
-python -m pytest tests -q               # 66 behavioural tests
+python -m pytest tests -q               # 75 behavioural tests
 
 python run_cleaning.py --all-variants   # the five cleaning sensitivity sets
-python run_modelling.py --tune          # parameter sweep + selection report
+python run_modelling.py --tune          # assignment sweep + selection report
+python run_modelling.py --sensitivity   # one parameter at a time, all stages
 ```
 
 About ten seconds per phase on the supplied sample. Only `pandas` and `numpy`
@@ -47,26 +48,42 @@ implemented in-repo.
 
 | | |
 |---|---:|
-| Metros generated | 2,420 |
-| ...of them polycentric | 452 |
+| Metros generated | 2,421 |
+| ...of them polycentric | 451 |
 | ...of them spanning a national border | 90 |
-| US metros | 214 |
-| Settlements placed in a metro | 19,524 (76.9%) |
-| Settlements left non-metro | 5,861 |
-| Share of world population in a metro | 95.2% |
-| Longest spoke-to-core distance | 105 km |
+| ...of them a single settlement | 1,240 (51%) |
+| Settlements placed in a metro | 19,523 (76.9%) |
+| Settlements left non-metro | 5,862 |
+| Share of represented population in a metro | 96.9% |
+| Longest spoke-to-hub-centre distance | 105 km |
+
+"Represented population" is the population the cleaning phase permits to be
+summed — an administrative region total that already contains its own cities is
+a member of a cluster but is not added to it. One rule
+([`population.py`](src/msa_modelling/population.py)) governs every population
+figure in the pipeline, so the cluster totals and the world share cannot drift
+apart.
 
 Against the higher-confidence US benchmark the cleaning phase produced
-(6,025 records):
+(6,025 records), split by census region so that the records used to choose
+parameters are not the records used to report on them:
 
-| Measure | Value |
-|---|---:|
-| Metro / non-metro agreement | 85.1% |
-| ...recall of traditional metro records | 0.843 |
-| ...recall of traditional non-metro records | 0.876 |
-| Pairwise F1 (clustering) | 0.845 |
-| Adjusted Rand index | 0.840 |
-| Official MSAs reproduced as a single cluster | 237 of 289 |
+| Measure | All | Calibration | Held out (West) |
+|---|---:|---:|---:|
+| Benchmark records | 6,025 | 4,939 | 1,086 |
+| Metro / non-metro agreement | 85.1% | 84.2% | 89.1% |
+| ...recall of traditional metro records | 0.843 | 0.834 | 0.880 |
+| ...recall of traditional non-metro records | 0.876 | 0.865 | 0.928 |
+| Conditional pairwise F1 | 0.845 | 0.852 | 0.770 |
+| Conditional adjusted Rand index | 0.840 | 0.846 | 0.753 |
+| Official MSAs reproduced as a single cluster | 237 of 289 | | |
+
+The four `conditional_*` metrics are computed **only over records that both
+schemes call metropolitan** — 63% of the benchmark. Every metro/non-metro
+disagreement is dropped before they are calculated, so they answer "when both
+schemes place a city somewhere, do they group the same cities together?" and
+not "is the pipeline 84% right". They are named for that reason, and
+`conditional_share_of_benchmark` travels with them.
 
 Sample of the delivered file:
 
@@ -232,19 +249,35 @@ city's population as a share of its strongest neighbour's, so an isolated hamlet
 scores 1.0 — in nobody's shadow — and an additive term would hand it the same
 credit as Tokyo. As a multiplier it leaves size to carry the score and only
 demotes cities standing next to something much larger, which is what the
-blueprint asks for.
+blueprint asks for. The radius over which that comparison is made is its own
+parameter: how far a larger city's dominance reaches is a different question
+from how far its population counts as local mass, even though both default to
+50 miles.
 
 **Stage 3 — polycentric hubs.** Cores merge when they are within 15 miles, or
-within 35 miles *with* built-up area continuing between them. Merging is
+within 35 miles *with* built-up area continuing between them. That continuity
+evidence has to be population the model is allowed to count — a regional total
+sitting between two cities is not a town between them, and must not be able to
+weld two metropolitan systems together on its own. In this sample exactly one
+merge turned on that distinction: Siliguri and Darjiling, 39 km apart across
+the Himalayan foothills, were joined by the `Sikkim` record — 610,577 people
+whose population the cleaning phase holds back precisely because it cannot tell
+whether it is a regional total or a city-region. They are now separate metros.
+Merging is
 transitive, so proximity alone chains a dense corridor into one hub: an early
 run produced a "Cologne-Koln-Amsterdam MSA" of 44 cores spanning three
 countries. A hub is now capped at 50 miles core-to-core, which keeps
 Dallas–Fort Worth (67 km) and San Jose–San Francisco–Oakland (67 km) whole while
-refusing the Rhine–Randstad chain.
+refusing the Rhine–Randstad chain. One midpoint probe is thin evidence for a
+corridor; the span cap is what keeps the consequences of that bounded.
 
 **Stages 4 and 5 — assignment, or non-metro.** Each city joins the hub with the
 greatest `CoreMass / Distance²` within 65 miles, provided the pull clears a
-minimum. The spoke's own population is deliberately absent from that expression:
+minimum. Distance is measured to the hub's population-weighted **centre**,
+which for a polycentric hub is a point between the cores and may be no
+settlement at all — the recorded field is called `Distance_To_Hub_Centre_Km`
+rather than `Distance_To_Core_Km` so it cannot be read as the distance to a
+city. The spoke's own population is deliberately absent from that expression:
 it is constant across every candidate hub so it cannot change the winner, and
 including it would score every unknown-population settlement at zero — the
 1,478 records the cleaning phase kept precisely so they could still be placed.
@@ -255,49 +288,194 @@ proximity.
 population, joined with hyphens and suffixed "MSA"; only cities the cleaning
 phase marked `Eligible_For_Metro_Label` may appear. Two candidates within 8 km
 are one place under two names — Cologne and Köln, St Paul and Saint Paul — and
-only the larger is named. Where two clusters would still collide, the leading
-city's region disambiguates, so every label in the delivered file identifies
-exactly one cluster.
+only the larger is named. That rule is distance alone, which is its weakness:
+two genuinely distinct municipalities 8 km apart lose one of their names. It is
+kept because the alternative evidence (name similarity) fails on exactly the
+case it exists for — "Cologne" and "Köln" share no characters. Where two
+clusters would still collide, the leading city's region disambiguates, so every
+label in the delivered file identifies exactly one cluster.
 
 **Stage 7 — evaluation.** Structural metrics apply to all 215 countries and need
 no benchmark. Benchmark agreement is measured only on the US higher-confidence
 subset, and as a *clustering* comparison rather than a string match: generated
 labels are new strings, so what is compared is whether the two schemes agree, for
-each pair of benchmark cities, on belonging together.
+each pair of benchmark cities, on belonging together. Every benchmark figure is
+reported three times — whole subset, calibration regions, held-out region — and
+the clustering metrics carry the `conditional_` prefix and their coverage.
+
+### Singleton metros: half the output, and what they are
+
+The median generated metro contains one settlement, and 1,240 of 2,421 metros
+are a single node. That is a finding to explain, not a number to bury, and
+"one-node metro" turns out to mean three different things.
+`data/reports/modelling_singleton_metros.csv` reports what surrounds each one:
+
+| | Metros | What it means |
+|---|---:|---|
+| Isolated — no other settlement within 65 miles | 366 | A genuine regional centre with nothing near it *in this sample*. |
+| Surrounded entirely by other metros | 403 | Dense regions where every neighbour is itself a core: the Pearl River Delta (Dongguan, Zhongshan) and the Yangtze delta. The hub-span cap is deliberately keeping these apart. |
+| Has non-metro neighbours | 471 | The assignment threshold is what left them alone. These are the ones a different operating point would change. |
+
+A singleton means **no other represented node passed the assignment rule** — not
+that no urban population surrounds the city. Dongguan is a singleton with 50
+million people within 50 miles.
 
 ### Tuning, and one metric that lies
 
 `python run_modelling.py --tune` sweeps the maximum assignment distance against
 the minimum attraction and ranks runs by the **mean of the two benchmark
-recalls** — not by pairwise F1.
+recalls on the calibration regions** — not by pairwise F1, and not on the
+held-out region.
 
 F1 is computed only over records that *both* schemes call metropolitan, so it
 improves as the model gives up on assigning cities at all. The sweep's highest
-F1 (0.968) comes from a configuration that leaves 62% of the world non-metro and
-agrees with the benchmark on barely half of all records. Balanced recall cannot
-be gamed that way, because shrinking the metro side costs metro recall directly.
-The chosen operating point — 65 miles, attraction 150 — scores 0.859 balanced
-recall with F1 0.845.
+conditional F1 comes from a configuration that leaves most of the world
+non-metro and agrees with the benchmark on barely half of all records. Balanced
+recall cannot be gamed that way, because shrinking the metro side costs metro
+recall directly.
+
+The held-out West is reported beside every sweep row and ranks nothing. That is
+the point of splitting it: a number that selects parameters cannot also be
+evidence that the parameters generalise.
+
+The held-out result splits in two, and both halves are informative:
+
+- **Metro/non-metro classification transfers, and improves** — 89.1% against
+  84.2% on the calibration regions. Western settlement is sparser, so deciding
+  whether a town belongs to any metro at all is an easier call there.
+- **Clustering quality drops** — conditional F1 0.770 against 0.852,
+  conditional ARI 0.753 against 0.846. Where the West does have metropolitan
+  areas they are large and sprawling, and the model splits them: Riverside–San
+  Bernardino–Ontario alone becomes five clusters. The parameters were not chosen
+  on that geography and it shows.
+
+That is what a holdout is for. Neither number proves transfer to Europe or Asia,
+where no benchmark exists at all.
+
+**The sweep does not identify a single answer, and the report says so.** The top
+of `data/reports/modelling_tuning_results.csv`:
+
+| max miles | min attraction | In a metro | Calibration balanced recall | Held out |
+|---:|---:|---:|---:|---:|
+| 65 | 200 | 73.1% | 0.8500 | 0.897 |
+| 65 | 150 | 76.9% | 0.8497 | 0.904 |
+| 55 | 150 | 75.9% | 0.8494 | 0.897 |
+| 55 | 200 | 72.3% | 0.8493 | 0.889 |
+
+Four configurations sit within 0.0007 of each other on the selection criterion
+while differing by nearly five percentage points of coverage. A 0.0007 gap on
+6,025 noisy records is not a signal, so ranking alone cannot choose between
+them. The operating point kept is **65 miles / attraction 150** — the higher
+coverage of the two indistinguishable leaders — because the downstream
+application is unknown, and a metro assignment carrying an explicit confidence
+score is more recoverable than a `Non-Metro` label that discards the
+relationship entirely. Anyone who would rather be conservative should set
+`min_attraction=200`; the benchmark cannot tell them they are wrong.
+
+### Sensitivity, not optimality
+
+`python run_modelling.py --sensitivity` moves one parameter at a time across all
+three stages — anchor formation, hub formation, assignment — with everything
+else at the chosen operating point. It is not a search: a full grid over these
+seven parameters would be thousands of runs and would invite reading the winner
+as the truth. It answers a narrower question — does the result move smoothly
+when a parameter is nudged, or is the model sitting on a cliff edge?
+
+From `data/reports/modelling_sensitivity_results.csv`:
+
+| Parameter moved | Metros | In a metro | Calibration balanced recall | Held out |
+|---|---:|---:|---:|---:|
+| *(operating point)* | 2,421 | 76.9% | 0.850 | 0.904 |
+| `anchor_score_threshold` 0.30 → 0.40 | 2,476 → 2,378 | 77.8% → 76.3% | 0.850 → 0.850 | 0.905 → 0.908 |
+| `min_core_population` 25k → 100k | 2,874 → 1,834 | 80.3% → 72.2% | 0.855 → 0.831 | 0.876 → 0.884 |
+| `core_merge_miles` 25 → 45 | 2,507 → 2,361 | 76.9% → 76.9% | 0.851 → 0.847 | 0.906 → 0.902 |
+| `max_hub_span_miles` 35 → 65 | 2,478 → 2,400 | 77.0% → 77.0% | 0.851 → 0.852 | 0.913 → 0.900 |
+| `max_assignment_miles` 45 → 75 | 2,421 | 73.4% → 77.6% | 0.845 → 0.843 | 0.888 → 0.909 |
+| `min_attraction` 100 → 300 | 2,421 | 81.4% → 67.4% | 0.827 → 0.835 | 0.884 → 0.884 |
+
+Read honestly, that table says: **the benchmark barely distinguishes these
+configurations** (calibration balanced recall moves between 0.827 and 0.855
+across every variant tried) while the *output* changes a great deal — 1,834 to
+2,874 metros, 67% to 81% of settlements placed. The parameters are therefore
+not identified by the benchmark. They are a judgement about what a metropolitan
+area should be, informed by the benchmark and constrained to avoid visible
+pathologies. Anyone who needs a different granularity should change
+`min_attraction` and `min_core_population` first; those are the two levers that
+actually move the answer.
+
+The same table also shows the F1 trap directly: conditional F1 *rises* to 0.879
+at `min_attraction=300`, the configuration that abandons a third of the world.
 
 The benchmark itself is *higher confidence, not ground truth*. It cannot detect
 a wrong MSA match inside the correct state, so disagreement is a prompt to look
 at a case, not proof the model is wrong.
 
-### Known limitations
+---
+
+## What this is, and what it is not
+
+The solution is a **deterministic geospatial clustering and allocation
+algorithm with calibrated, interpretable parameters** — not a supervised model.
+That is a deliberate choice, not a shortcut: there is no reliable global target
+to learn. The supplied `Traditional MSA` column covers one country, contains 915
+label errors the cleaning phase flagged, and encodes one agency's definition for
+its own purposes. Fitting to it would produce a US-shaped model with no
+defensible behaviour anywhere else.
+
+**What the model measures:** settlement population; surrounding population
+concentration; great-circle proximity; prominence relative to the strongest
+nearby settlement; modelled attraction `CoreMass / Distance²`; and the
+confidence of each assignment under those rules.
+
+**What it does not measure — at all:** commuting flows; travel time; road, rail
+or transport connectivity; employment exchange; national-border friction or
+labour-mobility law; mountains, water and other barriers that make straight-line
+distance misleading; official administrative definitions; or consistent urban
+boundaries across countries.
+
+So the result should be described as an approximation of metropolitan
+*settlement systems* from population and geography. The 90 cross-border metros
+represent demographic and geographic continuity, **not** proven labour-market
+integration — whether that is the right treatment depends entirely on the
+downstream application, and the model is border-agnostic by design because the
+assignment asked for it.
+
+### Where it fails
 
 1. **Coverage bounds the labels.** Paris, France is not in the supplied sample,
    so the Île-de-France cluster is named after the largest French city that is
    (`Cergy Pontoise-Saint Quentin en Yvelines-Boulogne Billancourt MSA`). The
    labels describe the sample, not the world.
-2. **Some official MSAs are split or absorbed.** Riverside–San Bernardino–
+2. **Population definitions are not comparable across countries.** Municipal,
+   urban-area and district populations mean different things, so the same real
+   city can anchor in one country and be a spoke in another. Countries with
+   narrow city boundaries and many small municipalities are systematically
+   disadvantaged by hub mass being the *sum of core populations* rather than the
+   catchment that justified the core.
+3. **Some official MSAs are split or absorbed.** Riverside–San Bernardino–
    Ontario becomes five clusters — that official area extends far into the
    desert — and Allentown is absorbed into Philadelphia at 80 km. Both are
    visible in `data/reports/modelling_per_traditional_msa.csv`.
-3. **Dense corridors are a judgement call.** Manchester, Liverpool and Leeds end
+4. **Dense corridors are a judgement call.** Manchester, Liverpool and Leeds end
    up in one hub. There is no benchmark outside the US to adjudicate that, and
    the hub-span cap is the lever if a reviewer disagrees.
-4. **The model inherits the cleaning phase's open items**, including 1,413
+5. **Elongated polycentric metros are scored from one point.** Attraction uses
+   the hub's population-weighted centre, so a settlement close to an outer core
+   is measured on a longer distance than it would actually travel and may be
+   left non-metro. Assigning to the nearest constituent core instead would fix
+   this and is not implemented; it is a known, bounded cost of a simpler model.
+6. **Straight-line distance ignores terrain.** A 60-km hop across a mountain
+   range or a bay scores identically to 60 km of motorway.
+7. **Half the metros are singletons**, for the three distinct reasons broken out
+   above — and one of them (471 metros with non-metro neighbours) is a
+   consequence of the assignment threshold rather than of geography.
+8. **The model inherits the cleaning phase's open items**, including 1,413
    records still marked `Pending_Review`.
+
+Nothing in this list is fatal on its own. They are stated because the
+alternative — presenting the fixed thresholds, the straight-line distances and
+the single hub centre as though they were universal truths — would be the actual
+defect.
 
 ---
 
@@ -322,11 +500,12 @@ src/msa_cleaning/
 src/msa_modelling/
     config.py         every tunable parameter, in miles where the blueprint is
     spatial.py        vectorised neighbourhood sums and nearest-hub search
+    population.py     the one rule for which population may be summed
     stages/           one module per blueprint stage, 2 through 7
     pipeline.py       orchestration
     output.py         the delivered seven-column CSV
 
-tests/                66 behavioural tests across both phases
+tests/                75 behavioural tests across both phases
 data/raw/             the immutable source file
 data/processed/       cleaned datasets
 data/output/          the deliverable and the generated metro table
@@ -340,7 +519,12 @@ data/reports/         diagnostics, decision log, QA and modelling reports
 | 3 Merge related cores | `stage3_hubs.py` | Polycentric hubs, merge decisions with reasons |
 | 4/5 Assign or leave non-metro | `stage4_assignment.py` | `Metro_ID`, classification, confidence |
 | 6 Generate labels | `stage6_labels.py` | `Your MSA` labels, cluster summaries |
-| 7 Evaluate | `stage7_evaluate.py` | Structural metrics, benchmark agreement |
+| 7 Evaluate | `stage7_evaluate.py` | Structural metrics, singleton diagnostics, split benchmark agreement |
+
+A modelling run is described entirely by its `ModellingConfig`: point
+`processed_dir` at any cleaning run and the nodes, crosswalk and source records
+are resolved from it together, so a run over a non-default cleaning output needs
+no module-level default reassigned anywhere.
 
 Each stage module maps one-to-one onto a roadmap stage:
 

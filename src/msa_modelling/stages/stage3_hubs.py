@@ -12,13 +12,16 @@ across empty country from being welded together.
 
 from __future__ import annotations
 
+import hashlib
+
 import numpy as np
 import pandas as pd
 
 from msa_cleaning.geo import haversine_km, neighbour_pairs
 
 from ..config import ModellingConfig
-from ..spatial import any_settlement_near
+from ..population import counted_population
+from ..spatial import any_settlement_near, mean_longitude, midpoint
 
 
 def _group_span_km(
@@ -37,6 +40,20 @@ def _group_span_km(
             longitudes[index[right]],
         ).max()
     )
+
+
+def _hub_key(nodes: pd.DataFrame, members: list[int]) -> str:
+    """An identifier derived from which cores a hub is made of.
+
+    ``Metro_ID`` is a rank: hubs are numbered by size, so one metro gaining
+    population renumbers every metro below it and two runs cannot be compared
+    row by row.  The hub key is a hash of the sorted node IDs of the constituent
+    cores instead, so it stays the same across parameter changes, cleaning
+    variants and source updates *as long as the core composition does* - which
+    is exactly the condition under which comparing two runs means anything.
+    """
+    composition = "|".join(sorted(str(nodes.at[position, "Model_Node_ID"]) for position in members))
+    return "HUB-" + hashlib.sha1(composition.encode("utf-8")).hexdigest()[:12]
 
 
 class _DisjointSet:
@@ -66,6 +83,11 @@ def run(
     latitudes = out["Latitude_Clean"].to_numpy(dtype=float)
     longitudes = out["Longitude_Clean"].to_numpy(dtype=float)
     populations = out["Population_Clean"].fillna(0.0).to_numpy(dtype=float)
+    # Evidence of urban continuity has to come from population the model is
+    # allowed to count.  An administrative region total or a population already
+    # counted under another name is not a town between two cities, and must not
+    # be able to weld two metropolitan systems together on its own.
+    continuity_population = counted_population(out).to_numpy(dtype=float)
 
     dsu = _DisjointSet()
     for position in cores:
@@ -94,14 +116,15 @@ def run(
             if distance <= config.core_merge_close_km:
                 merged, reason = True, "cores within the close-merge distance"
             else:
-                midpoint_lat = (latitudes[a] + latitudes[b]) / 2.0
-                midpoint_lon = (longitudes[a] + longitudes[b]) / 2.0
+                midpoint_lat, midpoint_lon = midpoint(
+                    latitudes[a], longitudes[a], latitudes[b], longitudes[b]
+                )
                 merged = any_settlement_near(
                     midpoint_lat,
                     midpoint_lon,
                     latitudes,
                     longitudes,
-                    populations,
+                    continuity_population,
                     config.continuity_probe_km,
                     config.continuity_min_population,
                 )
@@ -159,16 +182,17 @@ def run(
         weight_total = weights.sum()
         if weight_total > 0:
             centre_lat = float((latitudes[members] * weights).sum() / weight_total)
-            centre_lon = float((longitudes[members] * weights).sum() / weight_total)
+            centre_lon = mean_longitude(longitudes[members], weights=weights)
         else:  # pragma: no cover - a hub always has population in practice
             centre_lat = float(latitudes[members].mean())
-            centre_lon = float(longitudes[members].mean())
+            centre_lon = mean_longitude(longitudes[members])
         primary = max(members, key=lambda position: populations[position])
         for position in members:
             hub_of_core[position] = hub_id
         hub_rows.append(
             {
                 "Metro_ID": hub_id,
+                "Hub_Key": _hub_key(out, members),
                 "Core_Count": len(members),
                 "Core_Mass": mass,
                 "Centre_Latitude": centre_lat,
@@ -186,6 +210,7 @@ def run(
         hub_rows,
         columns=[
             "Metro_ID",
+            "Hub_Key",
             "Core_Count",
             "Core_Mass",
             "Centre_Latitude",

@@ -58,6 +58,14 @@ WORLD = [
 
     # --- an administrative region total, which must never anchor ----------
     ("state of testland", "testland", "australia", -20.0, 145.0, 5_000_000, ""),
+
+    # --- two cores 28 miles apart with nothing between them but a regional
+    #     total. That total is not a town: it is population already counted
+    #     under the cities it contains, so it must neither bridge the two cores
+    #     nor be added into whichever cluster it lands in ------------------
+    ("zeta city", "wyoming", "united states", 20.0137, 20.0431, 400_000, ""),
+    ("eta city", "wyoming", "united states", 20.4237, 20.0388, 350_000, ""),
+    ("state of zetaland", "wyoming", "united states", 20.2187, 20.0409, 800_000, ""),
 ]
 
 
@@ -76,26 +84,17 @@ def modelled(tmp_path_factory):
         processed_dir=root / "processed",
         report_dir=root / "reports",
     )
-    cleaned = run_cleaning(cleaning)
+    run_cleaning(cleaning)
 
+    # A modelling run is fully described by its own config: pointing it at the
+    # cleaning run's processed directory resolves nodes, crosswalk and source
+    # records together, with no module-level default reassigned anywhere.
     modelling = ModellingConfig(
-        model_node_path=cleaned.written["msa_model_nodes.csv"],
-        crosswalk_path=cleaned.written["source_to_node_crosswalk.csv"],
+        processed_dir=cleaning.processed_dir,
         output_dir=root / "output",
         report_dir=root / "reports",
     )
-    # The standardized-records loader resolves against the cleaning output
-    # directory, so point the default processed dir at this run.
-    import msa_cleaning.config as cleaning_config
-    import msa_cleaning.model_input as model_input
-
-    original = cleaning_config.DEFAULT_PROCESSED_DIR
-    model_input.DEFAULT_PROCESSED_DIR = cleaning.processed_dir
-    try:
-        result = run_modelling(modelling)
-    finally:
-        model_input.DEFAULT_PROCESSED_DIR = original
-    return result
+    return run_modelling(modelling)
 
 
 def node(result, city: str) -> pd.Series:
@@ -117,6 +116,30 @@ def test_a_suburb_is_demoted_by_its_stronger_neighbour(modelled):
     assert suburb["Regional_Prominence"] < 0.2      # dwarfed by alpha city
     assert suburb["Anchor_Shadow_Factor"] < 1.0     # and discounted for it
     assert not suburb["Is_Metro_Core"]
+
+
+def test_the_prominence_radius_actually_changes_the_shadow_comparison(modelled):
+    """Every parameter in the run manifest has to do something.
+
+    Prominence is measured over its own radius, not the local-mass one. Alpha
+    Suburb sits 10 km from Alpha City (600,000) and 7 km from Beta City
+    (300,000): which of the two casts the shadow depends entirely on how far the
+    shadow is taken to reach, and the answer moves when the radius does.
+    """
+    from msa_modelling.stages import stage2_cores
+
+    wide = stage2_cores.run(modelled.nodes, modelled.config)
+    narrow = stage2_cores.run(
+        modelled.nodes, modelled.config.with_overrides(prominence_radius_miles=5.0)
+    )
+    suburb = modelled.nodes["City_Match"].to_numpy() == "alpha suburb"
+
+    assert float(wide.loc[suburb, "Strongest_Neighbour_Population"].iloc[0]) == 600_000
+    assert float(narrow.loc[suburb, "Strongest_Neighbour_Population"].iloc[0]) == 300_000
+    assert (
+        float(narrow.loc[suburb, "Regional_Prominence"].iloc[0])
+        > float(wide.loc[suburb, "Regional_Prominence"].iloc[0])
+    )
 
 
 def test_an_isolated_small_town_is_not_a_core(modelled):
@@ -159,6 +182,41 @@ def test_a_chain_of_cores_does_not_become_one_giant_hub(modelled):
     assert (rejected["reason"].str.contains("stretch the hub")).any()
 
 
+def test_an_excluded_population_cannot_bridge_two_cores(modelled):
+    """Continuity evidence must come from population the model may count.
+
+    Zeta and Eta are 46 km apart with nothing between them but a regional
+    total - population already counted under the cities it contains. Treating
+    that as a town would weld two independent metropolitan systems together.
+    """
+    zeta, eta = node(modelled, "zeta city"), node(modelled, "eta city")
+    assert zeta["Is_Metro_Core"] and eta["Is_Metro_Core"]
+    assert zeta["Metro_ID"] != eta["Metro_ID"]
+
+    decision = modelled.merge_decisions.loc[
+        modelled.merge_decisions["left_city"].isin(["Zeta City", "Eta City"])
+    ]
+    assert len(decision) == 1
+    assert not decision.iloc[0]["merged"]
+    assert "no settlement continuity" in decision.iloc[0]["reason"]
+
+
+def test_an_excluded_population_never_reaches_a_cluster_total(modelled):
+    """The 800,000 of a regional total must not enter any population figure."""
+    zetaland = node(modelled, "state of zetaland")
+    assert not zetaland["Eligible_For_Local_Mass"]
+    assert zetaland["Metro_Classification"] == "Metro_Spoke"  # still placed
+
+    hub = modelled.hubs.loc[modelled.hubs["Metro_ID"] == zetaland["Metro_ID"]].iloc[0]
+    assert hub["Member_Count"] == 2, "the record is a member of the cluster"
+    assert hub["Cluster_Population"] == pytest.approx(400_000), "but not of its total"
+
+    metrics = modelled.evaluation["metrics"]
+    counted = metrics["counted_population_modelled"]
+    assert counted < sum(row[5] for row in WORLD)
+    assert metrics["counted_population_in_a_metro"] <= counted
+
+
 # ---------------------------------------------------------------- Stage 4/5
 def test_spokes_join_the_core_that_pulls_hardest(modelled):
     alpha = node(modelled, "alpha city")
@@ -166,7 +224,7 @@ def test_spokes_join_the_core_that_pulls_hardest(modelled):
         spoke = node(modelled, name)
         assert spoke["Metro_Classification"] == "Metro_Spoke"
         assert spoke["Metro_ID"] == alpha["Metro_ID"]
-        assert spoke["Distance_To_Core_Km"] > 0
+        assert spoke["Distance_To_Hub_Centre_Km"] > 0
         assert 0.0 < spoke["Assignment_Confidence"] <= 1.0
 
 
@@ -229,6 +287,51 @@ def test_pairwise_scores_penalise_a_split_partition():
     assert scores["ari"] < scores["precision"]
 
 
+def test_clustering_metrics_are_labelled_conditional_and_carry_their_coverage(modelled):
+    """An F1 computed on part of the benchmark must not read as a whole score."""
+    metrics = modelled.evaluation["metrics"]
+    for name in metrics:
+        assert not name.startswith("pairwise_"), (
+            f"{name} is computed only where both schemes say metropolitan and "
+            "has to say so in its name"
+        )
+    assert "conditional_pairwise_f1" in metrics
+    assert "conditional_adjusted_rand_index" in metrics
+
+    covered = metrics["conditional_share_of_benchmark"]
+    assert 0.0 <= covered <= 1.0
+    assert metrics["conditional_clustering_records"] <= metrics["benchmark_records"]
+
+
+def test_benchmark_metrics_are_reported_per_split(modelled):
+    """Parameters were chosen on one region set; the other is reported apart."""
+    benchmark = modelled.evaluation["benchmark"]
+    assert set(benchmark["split"]) == {"all", "calibration", "evaluation"}
+
+    totals = benchmark.loc[benchmark["metric"] == "benchmark_records"]
+    by_split = dict(zip(totals["split"], totals["value"]))
+    assert by_split["calibration"] + by_split["evaluation"] == by_split["all"]
+
+
+def test_singleton_metros_are_reported_with_their_surroundings(modelled):
+    """A one-node metro is a finding to explain, not a number to hide."""
+    metrics = modelled.evaluation["metrics"]
+    singletons = modelled.evaluation["singletons"]
+
+    assert metrics["singleton_metros"] == len(singletons)
+    assert (
+        metrics["singleton_metros_isolated"]
+        + metrics["singleton_metros_among_other_metros"]
+        + metrics["singleton_metros_with_non_metro_neighbours"]
+        == metrics["singleton_metros"]
+    ), "every singleton falls into exactly one of the three explanations"
+
+    eta = singletons.loc[singletons["Metro_Label"] == "Eta City MSA"]
+    assert len(eta) == 1
+    # Eta stands alone because Zeta is its own metro, not because it is remote.
+    assert eta.iloc[0]["Nearby_Nodes_In_Other_Metros"] > 0
+
+
 def test_evaluation_reports_both_metric_families(modelled):
     metrics = modelled.evaluation["metrics"]
     for name in (
@@ -236,10 +339,62 @@ def test_evaluation_reports_both_metric_families(modelled):
         "share_of_nodes_in_a_metro",
         "max_spoke_distance_km",
         "metro_classification_agreement",
-        "pairwise_f1",
-        "adjusted_rand_index",
+        "conditional_pairwise_f1",
+        "conditional_adjusted_rand_index",
     ):
         assert name in metrics
+
+
+# --------------------------------------------------- geometry and identity
+def test_hub_keys_describe_composition_not_rank(modelled):
+    """Metro_ID is a rank and moves; the hub key follows the cores themselves.
+
+    Feeding the same world in a different row order can renumber metros of
+    equal size.  The keys are derived from which cores a hub contains, so they
+    are the identifier that survives comparing two runs.
+    """
+    from msa_modelling.stages import stage3_hubs
+
+    forward = stage3_hubs.run(modelled.nodes, modelled.config)[1]
+    reversed_rows = stage3_hubs.run(
+        modelled.nodes.iloc[::-1].reset_index(drop=True), modelled.config
+    )[1]
+
+    assert forward["Hub_Key"].is_unique
+    assert set(forward["Hub_Key"]) == set(reversed_rows["Hub_Key"])
+
+
+def test_longitude_means_survive_the_date_line():
+    from msa_modelling.spatial import mean_longitude, midpoint
+
+    # Two cities either side of 180 are 4 degrees apart, not 356.
+    assert mean_longitude(np.array([179.0, -177.0])) == pytest.approx(-179.0)
+    assert midpoint(10.0, 179.0, 12.0, -177.0) == pytest.approx((11.0, -179.0))
+    # Anything not straddling the line keeps the plain arithmetic answer.
+    assert mean_longitude(np.array([10.0, 20.0])) == pytest.approx(15.0)
+
+
+def test_neighbourhood_queries_reach_across_the_date_line():
+    """The grid's longitude columns wrap; 179.9 and -179.9 are 22 km apart."""
+    from msa_modelling.spatial import neighbourhood_sums, strongest_neighbour
+
+    latitudes = np.array([0.0, 0.0])
+    longitudes = np.array([179.9, -179.9])
+    populations = np.array([1_000.0, 5_000.0])
+    contributes = np.array([True, True])
+
+    sums = neighbourhood_sums(
+        latitudes, longitudes, populations, contributes,
+        radius_km=80.0, band_radii_km=(80.0,), decay_km=25.0,
+    )
+    assert sums["band_sums"][0][0] == pytest.approx(6_000.0)
+    assert sums["neighbour_count"][0] == 2
+
+    largest = strongest_neighbour(
+        latitudes, longitudes, populations, contributes, radius_km=80.0
+    )
+    assert largest[0] == pytest.approx(5_000.0)
+    assert largest[1] == pytest.approx(1_000.0)
 
 
 # ------------------------------------------------------- delivered CSV

@@ -20,17 +20,51 @@ import numpy as np
 from msa_cleaning.geo import KM_PER_DEGREE_LAT, haversine_km
 
 
+def wrap_longitude(values):
+    """Fold a longitude back into [-180, 180)."""
+    return ((np.asarray(values, dtype=float) + 180.0) % 360.0) - 180.0
+
+
+def mean_longitude(longitudes: np.ndarray, weights: np.ndarray | None = None) -> float:
+    """Weighted mean longitude that survives the International Date Line.
+
+    An arithmetic mean of 179 and -179 is 0 - the wrong side of the planet. When
+    the points straddle the Date Line the eastern ones are shifted by 360 before
+    averaging and the answer folded back.  Points that do not straddle it get
+    the plain arithmetic mean, unchanged to the last bit.
+    """
+    values = np.asarray(longitudes, dtype=float)
+    if values.size == 0:  # pragma: no cover - callers always pass members
+        return 0.0
+    if float(values.max() - values.min()) > 180.0:
+        values = np.where(values < 0.0, values + 360.0, values)
+        return float(wrap_longitude(np.average(values, weights=weights)))
+    return float(np.average(values, weights=weights))
+
+
+def midpoint(
+    lat_a: float, lon_a: float, lat_b: float, lon_b: float
+) -> tuple[float, float]:
+    """Midpoint of two points, Date Line included."""
+    return (lat_a + lat_b) / 2.0, mean_longitude(np.array([lon_a, lon_b]))
+
+
 def _grid(latitudes: np.ndarray, longitudes: np.ndarray, cell_degrees: float):
+    """Bucket points into a lat/lon grid.
+
+    Longitude cells are numbered from -180 eastwards so that the column index
+    is cyclic: column 0 and the last column are neighbours across the Date Line,
+    and a lookup can reach across it with a modulo.
+    """
+    columns = max(int(math.ceil(360.0 / cell_degrees)), 1)
     buckets: dict[tuple[int, int], list[int]] = defaultdict(list)
     finite = np.isfinite(latitudes) & np.isfinite(longitudes)
     for position in np.flatnonzero(finite):
+        column = int((wrap_longitude(longitudes[position]) + 180.0) // cell_degrees)
         buckets[
-            (
-                int(latitudes[position] // cell_degrees),
-                int(longitudes[position] // cell_degrees),
-            )
+            (int(latitudes[position] // cell_degrees), min(column, columns - 1))
         ].append(int(position))
-    return {cell: np.asarray(members) for cell, members in buckets.items()}
+    return {cell: np.asarray(members) for cell, members in buckets.items()}, columns
 
 
 def _longitude_window(lat_cell: int, cell_degrees: float, cap: int = 90) -> int:
@@ -44,6 +78,53 @@ def _longitude_window(lat_cell: int, cell_degrees: float, cap: int = 90) -> int:
     )
     span = 1.0 / max(math.cos(math.radians(min(band_lat, 89.5))), 1e-3)
     return min(int(math.ceil(span)), cap)
+
+
+def _neighbour_blocks(
+    latitudes: np.ndarray,
+    longitudes: np.ndarray,
+    contributes: np.ndarray,
+    radius_km: float,
+):
+    """Yield ``(members, contributing, distances)`` per populated grid cell.
+
+    ``members`` are the points in one cell, ``contributing`` the points in the
+    surrounding cells that are allowed to be counted, and ``distances`` the
+    full block between them.  Both neighbourhood queries below are the same
+    scan with a different reduction applied to that block.
+    """
+    cell_degrees = max(radius_km / KM_PER_DEGREE_LAT, 1e-6)
+    cells, columns = _grid(latitudes, longitudes, cell_degrees)
+
+    for (lat_cell, lon_cell), members in cells.items():
+        window = _longitude_window(lat_cell, cell_degrees)
+        # Past halfway round the globe the wrapped window would visit a column
+        # twice and count it twice; at that width, scan every column once.
+        offsets = (
+            range(-window, window + 1)
+            if 2 * window + 1 < columns
+            else range(columns)
+        )
+        candidates = [
+            cells[cell]
+            for dlat in (-1, 0, 1)
+            for dlon in offsets
+            if (cell := (lat_cell + dlat, (lon_cell + dlon) % columns)) in cells
+        ]
+        if not candidates:  # pragma: no cover - a cell always contains itself
+            continue
+        neighbours = np.concatenate(candidates)
+        contributing = neighbours[contributes[neighbours]]
+        if contributing.size == 0:
+            continue
+
+        distances = haversine_km(
+            latitudes[members][:, None],
+            longitudes[members][:, None],
+            latitudes[contributing][None, :],
+            longitudes[contributing][None, :],
+        )
+        yield members, contributing, distances
 
 
 def neighbourhood_sums(
@@ -62,39 +143,18 @@ def neighbourhood_sums(
     Every point receives an answer, including the ones that do not contribute.
 
     Returns ``band_sums`` (one array per band), ``decay_sum`` implementing
-    ``sum_j pop_j * exp(-d_ij / s)``, ``neighbour_count`` and ``max_neighbour``
-    (largest contributing population within ``radius_km``, self excluded).
+    ``sum_j pop_j * exp(-d_ij / s)`` and ``neighbour_count``.  The largest
+    neighbouring population is *not* returned here: prominence is a separate
+    question asked over its own radius, so it has its own query below.
     """
     count = latitudes.size
-    cell_degrees = max(radius_km / KM_PER_DEGREE_LAT, 1e-6)
-    cells = _grid(latitudes, longitudes, cell_degrees)
-
     band_sums = [np.zeros(count) for _ in band_radii_km]
     decay_sum = np.zeros(count)
     neighbour_count = np.zeros(count, dtype=int)
-    max_neighbour = np.zeros(count)
 
-    for (lat_cell, lon_cell), members in cells.items():
-        window = _longitude_window(lat_cell, cell_degrees)
-        candidates = [
-            cells[(lat_cell + dlat, lon_cell + dlon)]
-            for dlat in (-1, 0, 1)
-            for dlon in range(-window, window + 1)
-            if (lat_cell + dlat, lon_cell + dlon) in cells
-        ]
-        if not candidates:
-            continue
-        neighbours = np.concatenate(candidates)
-        contributing = neighbours[contributes[neighbours]]
-        if contributing.size == 0:
-            continue
-
-        distances = haversine_km(
-            latitudes[members][:, None],
-            longitudes[members][:, None],
-            latitudes[contributing][None, :],
-            longitudes[contributing][None, :],
-        )
+    for members, contributing, distances in _neighbour_blocks(
+        latitudes, longitudes, contributes, radius_km
+    ):
         within = distances <= radius_km
         populations = weights[contributing][None, :]
 
@@ -107,17 +167,39 @@ def neighbourhood_sums(
         decay_sum[members] = decay.sum(axis=1)
         neighbour_count[members] = within.sum(axis=1)
 
-        # Largest neighbour excluding the point itself.
-        not_self = members[:, None] != contributing[None, :]
-        others = np.where(within & not_self, populations, 0.0)
-        max_neighbour[members] = others.max(axis=1) if others.size else 0.0
-
     return {
         "band_sums": band_sums,
         "decay_sum": decay_sum,
         "neighbour_count": neighbour_count,
-        "max_neighbour": max_neighbour,
     }
+
+
+def strongest_neighbour(
+    latitudes: np.ndarray,
+    longitudes: np.ndarray,
+    weights: np.ndarray,
+    contributes: np.ndarray,
+    radius_km: float,
+) -> np.ndarray:
+    """Largest contributing population within ``radius_km``, self excluded.
+
+    Separate from :func:`neighbourhood_sums` because it answers a different
+    question.  Local mass asks *how much population surrounds this settlement*,
+    and the radius that suits it is the one beyond which the decay term stops
+    mattering.  Prominence asks *is this settlement standing in something
+    else's shadow*, and how far a shadow reaches is not the same distance.
+    Sharing one radius between the two would be a modelling choice; it should be
+    one a reviewer can change, not one the code makes silently.
+    """
+    largest = np.zeros(latitudes.size)
+    for members, contributing, distances in _neighbour_blocks(
+        latitudes, longitudes, contributes, radius_km
+    ):
+        within = distances <= radius_km
+        not_self = members[:, None] != contributing[None, :]
+        others = np.where(within & not_self, weights[contributing][None, :], 0.0)
+        largest[members] = others.max(axis=1) if others.size else 0.0
+    return largest
 
 
 def strongest_targets(
