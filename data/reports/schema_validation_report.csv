@@ -1,0 +1,8 @@
+column,present,expected,non_null_values,distinct_values,resolved_type
+city,True,True,25408,22332,string
+state,True,True,25389,2151,string
+country,True,True,25410,219,string
+latitude,True,True,25410,24750,float64
+longitude,True,True,25410,24876,float64
+population,True,True,25410,19301,Int64 (unknown-preserving)
+msa,True,True,7027,411,string (validation only)

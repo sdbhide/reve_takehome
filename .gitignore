@@ -1,0 +1,37 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+
+# Cleaning outputs are fully reproducible with `python run_cleaning.py`, so only
+# the deliverable itself and the small governance artefacts are tracked.
+data/processed/*
+data/reports/*
+
+!data/processed/msa_model_nodes.csv
+!data/processed/alias_table.csv
+!data/processed/country_canonical_map.csv
+!data/processed/country_coverage_profile.csv
+!data/processed/duplicate_candidates.csv
+!data/processed/exact_coordinate_duplicates.csv
+!data/processed/exceptions_blocked_records.csv
+!data/processed/exceptions_unusable_geography.csv
+
+!data/reports/*.md
+!data/reports/*.json
+!data/reports/cleaning_decision_log.csv
+!data/reports/cleaning_rule_registry.csv
+!data/reports/data_dictionary.csv
+!data/reports/qa_checks.csv
+!data/reports/eligibility_summary.csv
+!data/reports/population_quality_report.csv
+!data/reports/coordinate_quality_report.csv
+!data/reports/schema_validation_report.csv
+!data/reports/field_completeness_global.csv
+!data/reports/traditional_msa_status_summary.csv
+
+# Sensitivity-variant outputs are regenerated with --all-variants.
+data/processed/*__*.csv
+data/reports/*__*

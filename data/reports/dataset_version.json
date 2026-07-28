@@ -1,0 +1,23 @@
+{
+  "source_filename": "RevelioLabs_LocationSample_Nov22.csv",
+  "source_path": "/home/user/reve_takehome/data/raw/RevelioLabs_LocationSample_Nov22.csv",
+  "size_bytes": 1758902,
+  "modified_utc": "2026-07-28T03:30:03+00:00",
+  "sha256": "bb53e41046a7d322565d211aed5b9c5769022aebdb38148c6bfb9716ac7ca0aa",
+  "read_at_utc": "2026-07-28T04:03:47+00:00",
+  "row_count": 25410,
+  "column_count": 8,
+  "columns": [
+    "Unnamed: 0",
+    "city",
+    "state",
+    "country",
+    "latitude",
+    "longitude",
+    "population",
+    "msa"
+  ],
+  "source_index_column": "Unnamed: 0",
+  "source_index_usable": true,
+  "cleaning_variant": "baseline"
+}

@@ -1,0 +1,9 @@
+population_status,records,share
+Valid_Positive,24033,0.9458
+Zero_Reported,1351,0.0532
+Suspected_Administrative_Total,26,0.001
+Population_Zero,1351,0.0532
+Population_Unknown,1351,0.0532
+Population_Extreme,917,0.0361
+Population_Possible_Administrative_Total,26,0.001
+Population_Eligible_For_Model,24033,0.9458

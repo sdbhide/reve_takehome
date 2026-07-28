@@ -1,0 +1,220 @@
+Country_Raw,Country_Canonical,records,alias_applied,spellings_for_canonical
+afghanistan,afghanistan,8,False,1
+aland islands,aland islands,1,False,1
+albania,albania,9,False,1
+algeria,algeria,52,False,1
+american samoa,american samoa,1,False,1
+andorra,andorra,1,False,1
+angola,angola,8,False,1
+anguilla,anguilla,1,False,1
+antarctica,antarctica,1,False,1
+antigua and barbuda,antigua and barbuda,1,False,1
+argentina,argentina,190,False,1
+armenia,armenia,7,False,1
+aruba,aruba,1,False,1
+australia,australia,1006,False,1
+austria,austria,126,False,1
+azerbaijan,azerbaijan,3,False,1
+bahamas,bahamas,2,False,1
+bahrain,bahrain,2,False,1
+bangladesh,bangladesh,31,False,1
+barbados,barbados,2,False,1
+belarus,belarus,6,False,1
+belgium,belgium,447,False,1
+belize,belize,3,False,1
+benin,benin,5,False,1
+bhutan,bhutan,1,False,1
+bolivia,bolivia,10,False,1
+bonaire saint eustatius and saba,bonaire saint eustatius and saba,1,False,1
+bosnia and herzegovina,bosnia and herzegovina,9,False,1
+botswana,botswana,11,False,1
+brazil,brazil,952,False,1
+brunei,brunei,3,False,1
+bulgaria,bulgaria,24,False,1
+burkina faso,burkina faso,5,False,1
+burundi,burundi,2,False,1
+cabo verde,cabo verde,4,False,1
+cambodia,cambodia,2,False,1
+cameroon,cameroon,14,False,1
+canada,canada,616,False,1
+cayman islands,cayman islands,1,False,1
+central african republic,central african republic,2,False,1
+chad,chad,2,False,1
+chile,chile,120,False,1
+china,china,223,False,1
+christmas island,christmas island,1,False,1
+colombia,colombia,173,False,1
+comoros,comoros,1,False,1
+congo,congo,4,False,2
+republic of the congo,congo,2,True,2
+costa rica,costa rica,20,False,1
+croatia,croatia,29,False,1
+cuba,cuba,15,False,1
+curacao,curacao,1,False,1
+cyprus,cyprus,8,False,1
+czechia,czechia,103,False,2
+czech republic,czechia,2,True,2
+democratic republic of the congo,democratic republic of the congo,11,False,1
+denmark,denmark,241,False,1
+djibouti,djibouti,1,False,1
+dominica,dominica,2,False,1
+dominican republic,dominican republic,21,False,1
+ecuador,ecuador,45,False,1
+egypt,egypt,38,False,1
+el salvador,el salvador,11,False,1
+equatorial guinea,equatorial guinea,2,False,1
+eritrea,eritrea,1,False,1
+estonia,estonia,8,False,1
+eswatini,eswatini,1,False,2
+swaziland,eswatini,1,True,2
+ethiopia,ethiopia,14,False,1
+faroe islands,faroe islands,1,False,1
+fiji,fiji,3,False,1
+finland,finland,95,False,1
+france,france,2341,False,1
+french guiana,french guiana,6,False,1
+french polynesia,french polynesia,2,False,1
+gabon,gabon,3,False,1
+gambia,gambia,3,False,1
+georgia,georgia,7,False,1
+germany,germany,979,False,1
+ghana,ghana,18,False,1
+greece,greece,86,False,1
+greenland,greenland,3,False,1
+guadeloupe,guadeloupe,8,False,1
+guam,guam,4,False,1
+guatemala,guatemala,23,False,1
+guernsey,guernsey,3,False,1
+guinea,guinea,4,False,1
+guinea bissau,guinea bissau,1,False,1
+guyana,guyana,1,False,1
+haiti,haiti,11,False,1
+honduras,honduras,10,False,1
+hungary,hungary,53,False,1
+iceland,iceland,6,False,1
+india,india,868,False,1
+indonesia,indonesia,279,False,1
+iran,iran,40,False,1
+iraq,iraq,12,False,1
+ireland,ireland,109,False,1
+isle of man,isle of man,3,False,1
+israel,israel,71,False,1
+italy,italy,1114,False,1
+ivory coast,ivory coast,11,False,1
+jamaica,jamaica,8,False,1
+japan,japan,55,False,1
+jersey,jersey,1,False,1
+jordan,jordan,11,False,1
+kazakhstan,kazakhstan,17,False,1
+kenya,kenya,35,False,1
+kosovo,kosovo,6,False,1
+kuwait,kuwait,6,False,1
+kyrgyzstan,kyrgyzstan,2,False,1
+laos,laos,2,False,1
+latvia,latvia,8,False,1
+lebanon,lebanon,23,False,1
+lesotho,lesotho,2,False,1
+liberia,liberia,3,False,1
+libya,libya,3,False,1
+liechtenstein,liechtenstein,7,False,1
+lithuania,lithuania,8,False,1
+luxembourg,luxembourg,17,False,1
+madagascar,madagascar,7,False,1
+malawi,malawi,6,False,1
+malaysia,malaysia,117,False,1
+maldives,maldives,1,False,1
+mali,mali,6,False,1
+malta,malta,21,False,1
+marshall islands,marshall islands,1,False,1
+martinique,martinique,8,False,1
+mauritania,mauritania,2,False,1
+mauritius,mauritius,24,False,1
+mayotte,mayotte,1,False,1
+mexico,mexico,323,False,1
+micronesia,micronesia,1,False,1
+moldova,moldova,5,False,1
+monaco,monaco,1,False,1
+mongolia,mongolia,1,False,1
+montenegro,montenegro,1,False,1
+morocco,morocco,33,False,1
+mozambique,mozambique,9,False,1
+myanmar,myanmar,5,False,1
+namibia,namibia,12,False,1
+nepal,nepal,16,False,1
+netherlands,netherlands,965,False,1
+new caledonia,new caledonia,2,False,1
+new zealand,new zealand,97,False,1
+nicaragua,nicaragua,12,False,1
+niger,niger,1,False,1
+nigeria,nigeria,99,False,1
+north korea,north korea,1,False,1
+north macedonia,north macedonia,11,False,2
+macedonia,north macedonia,1,True,2
+northern mariana islands,northern mariana islands,1,False,1
+norway,norway,146,False,1
+oman,oman,12,False,1
+pakistan,pakistan,95,False,1
+palau,palau,1,False,1
+palestinian territory,palestinian territory,8,False,1
+panama,panama,8,False,1
+papua new guinea,papua new guinea,7,False,1
+paraguay,paraguay,23,False,1
+peru,peru,104,False,1
+philippines,philippines,144,False,1
+poland,poland,252,False,1
+portugal,portugal,219,False,1
+puerto rico,puerto rico,46,False,1
+qatar,qatar,4,False,1
+reunion,reunion,14,False,1
+romania,romania,55,False,1
+russia,russia,82,False,1
+rwanda,rwanda,5,False,1
+saint kitts and nevis,saint kitts and nevis,1,False,1
+saint pierre and miquelon,saint pierre and miquelon,1,False,1
+samoa,samoa,1,False,1
+saudi arabia,saudi arabia,38,False,1
+senegal,senegal,11,False,1
+serbia,serbia,37,False,1
+sierra leone,sierra leone,6,False,1
+singapore,singapore,3,False,1
+slovakia,slovakia,31,False,1
+slovenia,slovenia,14,False,1
+solomon islands,solomon islands,1,False,1
+somalia,somalia,4,False,1
+south africa,south africa,204,False,1
+south korea,south korea,31,False,1
+south sudan,south sudan,2,False,1
+spain,spain,682,False,1
+sri lanka,sri lanka,52,False,1
+sudan,sudan,7,False,1
+suriname,suriname,2,False,1
+svalbard and jan mayen,svalbard and jan mayen,1,False,1
+sweden,sweden,353,False,1
+switzerland,switzerland,396,False,1
+syria,syria,7,False,1
+taiwan,taiwan,9,False,1
+tajikistan,tajikistan,2,False,1
+tanzania,tanzania,23,False,1
+thailand,thailand,57,False,1
+togo,togo,2,False,1
+tonga,tonga,1,False,1
+trinidad and tobago,trinidad and tobago,9,False,1
+tunisia,tunisia,41,False,1
+turkey,turkey,191,False,1
+turkmenistan,turkmenistan,1,False,1
+uganda,uganda,25,False,1
+ukraine,ukraine,37,False,1
+united arab emirates,united arab emirates,10,False,1
+united kingdom,united kingdom,1398,False,1
+united states,united states,7484,False,1
+uruguay,uruguay,21,False,1
+u s virgin islands,us virgin islands,1,True,1
+uzbekistan,uzbekistan,5,False,1
+vanuatu,vanuatu,1,False,1
+vatican,vatican,1,False,1
+venezuela,venezuela,50,False,1
+vietnam,vietnam,28,False,1
+western sahara,western sahara,1,False,1
+yemen,yemen,10,False,1
+zambia,zambia,18,False,1
+zimbabwe,zimbabwe,19,False,1
