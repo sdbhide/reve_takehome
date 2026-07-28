@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 from ..config import ModellingConfig
-from ..spatial import neighbourhood_sums
+from ..spatial import neighbourhood_sums, strongest_neighbour
 
 
 def run(nodes: pd.DataFrame, config: ModellingConfig) -> pd.DataFrame:
@@ -44,7 +44,16 @@ def run(nodes: pd.DataFrame, config: ModellingConfig) -> pd.DataFrame:
     # ---------------------------------------------------- regional prominence
     # 1.0 means nothing nearby is larger; 0.1 means a neighbour is ten times
     # this city's size, which makes it a secondary centre rather than an anchor.
-    strongest = aggregates["max_neighbour"]
+    # The shadow radius is its own parameter: how far a larger city's dominance
+    # reaches is a different question from how far its population counts as
+    # local mass, even though both default to 50 miles here.
+    strongest = strongest_neighbour(
+        latitudes,
+        longitudes,
+        weights=populations,
+        contributes=contributes,
+        radius_km=config.prominence_radius_km,
+    )
     own = np.where(contributes, populations, 0.0)
     out["Strongest_Neighbour_Population"] = strongest
     out["Regional_Prominence"] = np.where(

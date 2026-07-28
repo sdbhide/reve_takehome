@@ -98,6 +98,8 @@ The resulting anchors may include nearby primary and secondary centers. These wi
 
     where $CoreMass_c$ is the merged mass of hub $c$ from Stage 3 and $f$ is a distance-decay function; inverse square, $Distance^2$, is the natural starting point.
 
+*   Distance is measured to the hub's **population-weighted centre**, and the recorded field is named `Distance_To_Hub_Centre_Km` for that reason. For a single-core hub the centre is the core. For a polycentric hub it is a point between the cores that may be no settlement at all, so the field must not be read as the distance to a city.
+
 *   Assign the city to the core with the maximum attraction.
 
 *   **The spoke's own population is deliberately absent from this expression.** For a given city it is constant across every candidate core, so it cannot change which core wins - but including it would make the score zero for every settlement whose population is unknown. Cleaning keeps those records precisely so they can still be placed geographically: 25,385 nodes are assignment-eligible while only 23,913 carry usable population. All of them must receive a metro or non-metro result.
@@ -124,6 +126,8 @@ The resulting anchors may include nearby primary and secondary centers. These wi
 *   Treat that subset as higher confidence, not ground truth. It has been screened for non-US labels and for labels naming a state the record is not in, but it cannot detect a wrong match inside the correct state, a stale MSA definition, or an incorrect non-metro label.
 *   Add a small set of **manually reviewed case studies** - a few large polycentric metros, a few isolated small cities, and a few known cross-border pairs - and inspect them directly.
 *   Report structural metrics that do not depend on the benchmark at all: cluster count and size distribution, share of population assigned versus non-metro, maximum spoke distance, and the stability of the results across the cleaning sensitivity variants.
+*   **Name each metric for the records it actually covers.** Pairwise precision, recall, F1 and the Adjusted Rand Index can only be computed where both schemes place a record in *some* metro, which drops every metro/non-metro disagreement before scoring. They are reported as `conditional_*` alongside `conditional_share_of_benchmark`, the fraction of the benchmark they were computed on.
+*   **Separate the records that choose parameters from the records that test them.** The benchmark is split by US census region: the calibration regions rank tuning runs, the held-out region (West) is reported but never ranks anything. The split is geographic rather than random because settlements of one metropolitan area would otherwise land on both sides of it, and a held-out suburb whose core was tuned on is not held out.
 
 **Hyperparameter tuning.** The parameters that actually exist in Stages 2 to 5:
 
@@ -138,3 +142,76 @@ The resulting anchors may include nearby primary and secondary centers. These wi
 Country-relative percentiles should only be used where `Country_Relative_Statistics_Eligible` is true (56 of 215 countries in the current sample); elsewhere the absolute thresholds carry the decision.
 
 **Stability.** Rerun the chosen parameters against the cleaning sensitivity variants. A metro structure that changes materially between `baseline`, `strict_population` and `inclusive_population` is a signal that a cleaning assumption needs review rather than that the model needs more tuning.
+
+---
+
+## 6. What This Method Is
+
+> A deterministic geospatial clustering and allocation algorithm with calibrated, interpretable parameters.
+
+It is not a supervised model, and forcing it into that framing would misrepresent it. There is no reliable global target to learn: the supplied `Traditional MSA` column is noisy, covers one country, and encodes a definition that country's statistical agency chose for its own purposes. Fitting to it would produce a US-shaped model with no defensible behaviour anywhere else.
+
+What the deterministic approach buys, and why it is the right trade here:
+
+*   **Every result is traceable.** A cluster exists because specific settlements cleared specific thresholds; any assignment can be explained by a population, a distance and a rule.
+*   **It transfers without retraining.** The same parameters run over all 215 countries in the sample; nothing about the method assumes US geography or US data density.
+*   **It is robust to a noisy benchmark.** The benchmark informs parameter choice and is then reported honestly. It never becomes the target.
+*   **Non-metro is a real output.** A settlement can fail to join anything, which is a positive result rather than a residual category.
+
+The cost is equally explicit: the parameters encode judgement rather than estimation, and a different reviewer could reasonably choose different ones. Section 9 is about making that visible rather than hiding it.
+
+## 7. What the Model Measures - and What It Does Not
+
+**Measured, directly, from the supplied dimensions:**
+
+*   settlement population, as reported and after cleaning;
+*   surrounding population concentration, in distance bands and distance-decayed;
+*   great-circle proximity between settlements;
+*   relative prominence against the strongest nearby settlement;
+*   modelled metropolitan attraction, $CoreMass / Distance^2$;
+*   the confidence of each assignment under the stated rules.
+
+**Not measured, and not inferable from what was supplied:**
+
+*   observed commuting flows, or any flow at all;
+*   travel time, road or rail access, or transport connectivity;
+*   employment exchange or any economic relationship;
+*   national-border friction, visa regimes or labour-mobility law;
+*   mountains, water and other geographic barriers that make straight-line distance misleading;
+*   official administrative or statistical metropolitan definitions;
+*   consistent urban-boundary definitions across countries.
+
+The honest statement of the result is therefore:
+
+> The model approximates metropolitan settlement systems from population concentration and geographic proximity. It does not observe commuting, and cross-border clusters represent demographic and geographic continuity rather than proven labour-market integration.
+
+## 8. Known Failure Modes
+
+These are the situations where the output should be treated with suspicion. None of them are hypothetical; each is visible in the current run.
+
+| Failure mode | What happens | Where to look |
+|---|---|---|
+| **Missing settlement coverage** | A city absent from the sample cannot anchor, be assigned, or appear in a label. Paris is not in the sample, so the Île-de-France cluster is named after the largest French city that is. | `README` limitations |
+| **Inconsistent population definitions** | Municipal, urban-area, district and regional populations are not directly comparable, so the same real city can be an anchor in one country and a spoke in another. | `Boundary_Definition_Warning`, `Administrative_Unit_Class` |
+| **Dense urban corridors** | Merging is transitive, so proximity alone chains a corridor into one hub. The hub-span cap prevents the extreme case and forces an arbitrary cut somewhere. | `modelling_core_merge_decisions.csv` |
+| **Elongated polycentric metros** | Attraction is measured to one hub centre, so a settlement near an outer core is scored on a longer distance than it would travel. | `Distance_To_Hub_Centre_Km` |
+| **Cross-border clusters** | Geographic continuity is not labour-market integration; a border may be effectively closed. | `Is_Cross_Border` in `generated_metros.csv` |
+| **Geographic barriers** | Haversine distance ignores mountains, water and the absence of a road. | everywhere; not detectable in-model |
+| **Sparse countries** | Missing small settlements make an urban centre look more isolated than it is, and it becomes a singleton. | `modelling_singleton_metros.csv` |
+| **Singleton metros** | A one-node metro can mean isolation, a broad municipal boundary, thin coverage, or a strict assignment threshold - four different things. The singleton report separates them by what surrounds each one. | `modelling_singleton_metros.csv` |
+| **Benchmark noise** | Agreement with `Traditional MSA` is a sanity check. The benchmark cannot detect a wrong match inside the correct state, and disagreement is sometimes the model being right. | `modelling_per_traditional_msa.csv` |
+
+## 9. Parameter Selection as Sensitivity Analysis
+
+The chosen values are an operating point, not an optimum, and the submission should say so:
+
+> Parameters were selected by examining nearby alternatives and choosing a point that avoided obvious pathologies while balancing metropolitan and non-metropolitan behaviour on a screened US reference subset.
+
+The calibration evidence that supports the current values:
+
+*   a broad (50-mile) core catchment made 21,166 of 25,385 settlements metropolitan anchors; the tight 15-mile band is what makes the catchment floor mean anything;
+*   unrestricted transitive merging produced a 44-core hub spanning three countries, which is what the hub-span cap exists to refuse;
+*   maximising conditional pairwise F1 selects a model that leaves 62% of the world non-metro - the metric improves as the model gives up, so it cannot be the selection criterion;
+*   balanced recall on the calibration regions is the criterion instead, because shrinking the metropolitan side costs metro recall directly.
+
+`run_modelling.py --sensitivity` moves one parameter at a time across all three stages - anchor formation, hub formation and assignment - and reports metros generated, singleton metros, coverage, held-out recall and the conditional clustering metrics for each. The table describes behaviour near the operating point; it deliberately does not nominate a winner.

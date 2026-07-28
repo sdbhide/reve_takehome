@@ -17,6 +17,7 @@ import pandas as pd
 from msa_cleaning.geo import haversine_km
 
 from ..config import ModellingConfig
+from ..population import COUNTED_POPULATION, with_counted_population
 from .stage4_assignment import CLASSIFICATION_NON_METRO
 
 
@@ -96,19 +97,17 @@ def _cluster_labels(nodes: pd.DataFrame, config: ModellingConfig) -> dict[str, s
 
 
 def _cluster_summary(nodes: pd.DataFrame) -> pd.DataFrame:
-    members = nodes.loc[nodes["Metro_ID"].notna()].copy()
     # Only mass-eligible population counts. A nested borough or an
     # administrative region total keeps its cleaned value but must not be added
-    # back into the cluster total through the side door.
-    members["Counted_Population"] = members["Population_Clean"].where(
-        members["Eligible_For_Local_Mass"], 0.0
-    )
+    # back into the cluster total through the side door.  The same rule governs
+    # the evaluation stage's population share - see ``msa_modelling.population``.
+    members = with_counted_population(nodes.loc[nodes["Metro_ID"].notna()])
     grouped = members.groupby("Metro_ID")
     summary = pd.DataFrame(
         {
             "Member_Count": grouped.size(),
-            "Cluster_Population": grouped["Counted_Population"].sum(),
-            "Max_Spoke_Distance_Km": grouped["Distance_To_Core_Km"].max().round(2),
+            "Cluster_Population": grouped[COUNTED_POPULATION].sum(),
+            "Max_Spoke_Distance_Km": grouped["Distance_To_Hub_Centre_Km"].max().round(2),
             "Mean_Assignment_Confidence": grouped["Assignment_Confidence"]
             .mean()
             .round(4),

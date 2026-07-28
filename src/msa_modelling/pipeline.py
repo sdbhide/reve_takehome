@@ -66,9 +66,15 @@ class ModellingResult:
             "",
             "US benchmark (higher confidence, not ground truth)",
             f"  metro/non-metro agreement : "
-            f"{metrics.get('metro_classification_agreement', 0):.1%}",
-            f"  pairwise F1               : {metrics.get('pairwise_f1', 0):.3f}",
-            f"  adjusted Rand index       : {metrics.get('adjusted_rand_index', 0):.3f}",
+            f"{metrics.get('metro_classification_agreement', 0):.1%}"
+            f"  (calibration {metrics.get('calibration_metro_classification_agreement', 0):.1%},"
+            f" held out {metrics.get('evaluation_metro_classification_agreement', 0):.1%})",
+            f"  conditional pairwise F1   : "
+            f"{metrics.get('conditional_pairwise_f1', 0):.3f}"
+            f"  (over {metrics.get('conditional_share_of_benchmark', 0):.0%} of"
+            f" benchmark records - both schemes metropolitan)",
+            f"  conditional Rand index    : "
+            f"{metrics.get('conditional_adjusted_rand_index', 0):.3f}",
             "",
             f"Delivered CSV          : {self.final_path}",
             f"Duration               : {self.duration_seconds:.1f}s",
@@ -81,9 +87,21 @@ def run_modelling(config: ModellingConfig | None = None) -> ModellingResult:
     config = config or ModellingConfig()
     started = time.perf_counter()
 
-    nodes = load_model_nodes(config.model_node_path, variant=config.cleaning_variant)
-    crosswalk = load_crosswalk(config.crosswalk_path, variant=config.cleaning_variant)
-    records = load_standardized_records(variant=config.cleaning_variant)
+    nodes = load_model_nodes(
+        config.model_node_path,
+        variant=config.cleaning_variant,
+        directory=config.processed_dir,
+    )
+    crosswalk = load_crosswalk(
+        config.crosswalk_path,
+        variant=config.cleaning_variant,
+        directory=config.processed_dir,
+    )
+    records = load_standardized_records(
+        config.standardized_records_path,
+        variant=config.cleaning_variant,
+        directory=config.processed_dir,
+    )
 
     nodes = stage2_cores.run(nodes, config)
     nodes, hubs, merge_decisions = stage3_hubs.run(nodes, config)
@@ -135,6 +153,7 @@ def _write(
         "modelling_structural_metrics.csv": evaluation["structural"],
         "modelling_benchmark_metrics.csv": evaluation["benchmark"],
         "modelling_per_traditional_msa.csv": evaluation["per_msa"],
+        "modelling_singleton_metros.csv": evaluation["singletons"],
         "modelling_core_merge_decisions.csv": merge_decisions,
     }
     for filename, frame in reports.items():
@@ -149,6 +168,9 @@ def _write(
                 "run_label": config.run_label,
                 "cleaning_variant": config.cleaning_variant,
                 "parameters": config.tunable_parameters(),
+                # Not a model parameter - it decides which benchmark records
+                # were allowed to influence the ones above.
+                "benchmark_holdout_regions": list(config.benchmark_holdout_regions),
                 "metrics": evaluation["metrics"],
             },
             indent=2,
@@ -183,7 +205,7 @@ def _node_export(nodes: pd.DataFrame) -> pd.DataFrame:
         "Metro_ID",
         "Metro_Label",
         "Metro_Classification",
-        "Distance_To_Core_Km",
+        "Distance_To_Hub_Centre_Km",
         "Core_Attraction",
         "Assignment_Confidence",
         "Traditional_MSA_Raw",
@@ -214,6 +236,7 @@ def _markdown_report(
     for row in evaluation["structural"].itertuples():
         lines.append(f"| {row.metric} | {_format(row.value)} |")
 
+    held_out = ", ".join(config.benchmark_holdout_regions)
     lines += [
         "",
         "## US benchmark agreement",
@@ -222,11 +245,18 @@ def _markdown_report(
         "generated labels are new strings - so agreement is measured as a "
         "clustering comparison rather than a string match.",
         "",
-        "| Metric | Value |",
-        "|---|---:|",
+        f"`calibration` is the census regions the parameters were chosen on; "
+        f"`evaluation` is the held-out region ({held_out}), which no parameter "
+        "choice was allowed to see.  The four `conditional_*` clustering metrics "
+        "are computed only over records that *both* schemes call metropolitan - "
+        "`conditional_share_of_benchmark` says how much of the subset that is, "
+        "and every metro/non-metro disagreement is outside them.",
+        "",
+        "| Split | Metric | Value |",
+        "|---|---|---:|",
     ]
     for row in evaluation["benchmark"].itertuples():
-        lines.append(f"| {row.metric} | {_format(row.value)} |")
+        lines.append(f"| {row.split} | {row.metric} | {_format(row.value)} |")
 
     largest = hubs.nlargest(15, "Cluster_Population") if len(hubs) else hubs
     if len(largest):
@@ -253,7 +283,33 @@ def _markdown_report(
     ]
     for name, value in config.tunable_parameters().items():
         lines.append(f"| {name} | {_format(value)} |")
+
+    lines += SCOPE_NOTE
     return "\n".join(lines) + "\n"
+
+
+#: Travels with every generated report, because a table of metrics separated
+#: from its scope is exactly how a population-and-distance model gets read as a
+#: commuting model.
+SCOPE_NOTE = [
+    "",
+    "## What these numbers describe",
+    "",
+    "This is a deterministic geospatial clustering and allocation algorithm. It "
+    "measures settlement population, surrounding population concentration, "
+    "great-circle proximity, prominence against the strongest nearby "
+    "settlement, and modelled attraction `CoreMass / Distance^2`.",
+    "",
+    "It does **not** measure commuting flows, travel time, transport "
+    "connectivity, employment exchange, border friction, geographic barriers, "
+    "official administrative definitions, or consistent urban boundaries across "
+    "countries. Cross-border clusters are demographic and geographic "
+    "continuity, not proven labour-market integration.",
+    "",
+    "Parameter values are an operating point chosen by examining nearby "
+    "alternatives, not an optimum: see `modelling_sensitivity_results.csv`. The "
+    "US benchmark is higher confidence, not ground truth.",
+]
 
 
 def _format(value) -> str:

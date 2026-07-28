@@ -38,6 +38,18 @@ data/output/*
 !data/output/msa_assignments.csv
 !data/output/generated_metros.csv
 
+# The evaluation evidence is small and is what the write-up cites, so it is
+# tracked rather than regenerated: structural and benchmark metrics, the
+# per-official-MSA breakdown, the singleton diagnostics, the merge decisions,
+# and the two parameter sweeps.
+!data/reports/modelling_structural_metrics.csv
+!data/reports/modelling_benchmark_metrics.csv
+!data/reports/modelling_per_traditional_msa.csv
+!data/reports/modelling_singleton_metros.csv
+!data/reports/modelling_core_merge_decisions.csv
+!data/reports/modelling_sensitivity_results.csv
+!data/reports/modelling_tuning_results.csv
+
 # Sensitivity-variant and tuning-sweep outputs are regenerated on demand.
 data/processed/*__*.csv
 data/reports/*__*

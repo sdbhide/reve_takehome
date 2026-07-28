@@ -57,7 +57,7 @@ Broons,Brittany,48.31721,-2.26054,2542,,Non-Metro: Broons
 Le Bois Plage en Re,Nouvelle Aquitaine,46.18622,-1.39238,2401,,Non-Metro: Le Bois Plage en Re
 Hank,North Brabant,51.735,4.89722,4323,,Amsterdam-The Hague-Utrecht MSA
 Palomar,Valencia,38.85395,-0.5025,520,,Valencia-Castello de la Plana MSA
-Kalimpong,West Bengal,27.07059,88.47529,43000,,Siliguri-Darjiling-Jalpaiguri MSA
+Kalimpong,West Bengal,27.07059,88.47529,43000,,Siliguri-Jalpaiguri MSA
 Normal,Alabama,34.789,-86.5719,0,Huntsville AL MSA,Huntsville-Decatur-Madison MSA
 Varennes Sur Seine,Ile de France,48.37304,2.92571,3494,,Cergy Pontoise-Saint Quentin en Yvelines-Boulogne Billancourt MSA
 Wilnsdorf,North Rhine Westphalia,50.81667,8.1,21505,,Essen-Dortmund-Dusseldorf MSA
@@ -2795,7 +2795,7 @@ Funchal,Madeira,32.66568,-16.92547,100847,,Funchal MSA
 Camaguey,Camaguey,21.38083,-77.91694,347562,,Camaguey MSA
 Old Saybrook,Connecticut,41.29177,-72.3762,10627,Hartford-West Hartford-East Hartford CT MSA,Springfield-Hartford-Waterbury MSA
 Saratov,Saratovskaya Oblast,51.54056,46.00861,863725,,Saratov MSA
-Siliguri,West Bengal,26.71004,88.42851,515574,,Siliguri-Darjiling-Jalpaiguri MSA
+Siliguri,West Bengal,26.71004,88.42851,515574,,Siliguri-Jalpaiguri MSA
 Mandaluyong City,Metro Manila,14.5832,121.0409,425758,,Quezon City-Manila-Taguig City MSA
 Selbyville,Delaware,38.46039,-75.22074,2397,DE NONMETROPOLITAN AREA,Non-Metro: Selbyville
 Jaffna,Northern,9.6647,80.0167,88138,,Jaffna MSA
@@ -6522,7 +6522,7 @@ Nizhnevartovsk,Khanty Mansia,60.9344,76.5531,244937,,Nizhnevartovsk MSA
 Grand Falls Windsor,Newfoundland and Labrador,48.93324,-55.66492,12076,,Non-Metro: Grand Falls Windsor
 Immingham,England,53.6142,-0.21579,10750,,Kingston Upon Hull-York-Grimsby MSA
 Suhl,Thuringia,50.60911,10.69401,43509,,Non-Metro: Suhl
-Darjiling,West Bengal,27.03333,88.26667,123797,,Siliguri-Darjiling-Jalpaiguri MSA
+Darjiling,West Bengal,27.03333,88.26667,123797,,Darjiling MSA
 Dhaulpur,Rajasthan,26.69286,77.87968,102462,,Agra-Firozabad-Bharatpur MSA
 Tournan en Brie,Ile de France,48.74146,2.772,8309,,Cergy Pontoise-Saint Quentin en Yvelines-Boulogne Billancourt MSA
 Charlevoix,Michigan,45.31806,-85.2584,2540,MI NONMETROPOLITAN AREA,Non-Metro: Charlevoix
@@ -11000,7 +11000,7 @@ Førde,Vestland,61.45217,5.85717,8510,,Non-Metro: Førde
 Ra Ananna,Central,32.1833,34.8667,74000,,Jerusalem-Tel Aviv Yafo-Petah Tiqva MSA
 Knysna,Western Cape,-34.03627,23.04713,68659,,Knysna MSA
 Epinal,Grand Est,48.18324,6.45304,39518,,Non-Metro: Epinal
-Jalpaiguri,West Bengal,26.51667,88.73333,107832,,Siliguri-Darjiling-Jalpaiguri MSA
+Jalpaiguri,West Bengal,26.51667,88.73333,107832,,Siliguri-Jalpaiguri MSA
 Tiruvannamalai,Tamil Nadu,12.22662,79.07461,138243,,Tiruvannamalai MSA
 Nagaur,Rajasthan,27.20201,73.73394,96847,,Nagaur MSA
 I Negol,Bursa,40.07806,29.51333,133959,,Bursa MSA
@@ -20035,7 +20035,7 @@ Vryheid,Kwazulu Natal,-27.76952,30.79165,150012,,Vryheid MSA
 The Colony,Texas,33.08901,-96.88639,41779,Dallas-Fort Worth-Arlington TX MSA,Dallas-Fort Worth-Arlington MSA
 Nanning,Guangxi,22.81667,108.31667,3839800,,Nanning MSA
 Huntington Beach,California,33.6603,-117.99923,201899,Los Angeles-Long Beach-Santa Ana CA MSA,Los Angeles MSA
-Shiliguri,West Bengal,26.72,88.42,294546,,Siliguri-Darjiling-Jalpaiguri MSA
+Shiliguri,West Bengal,26.72,88.42,294546,,Siliguri-Jalpaiguri MSA
 Larkspur,Colorado,39.2286,-104.8872,194,Denver-Aurora CO MSA,Denver-Aurora-Lakewood MSA
 Taunton,England,51.01494,-3.10293,64621,,Bristol-Cardiff-Newport MSA
 Hazleton,Pennsylvania,40.95842,-75.97465,24825,Scranton--Wilkes-Barre PA MSA,Non-Metro: Hazleton
@@ -21611,7 +21611,7 @@ Ilkeston,England,52.97055,-1.30951,38587,,Birstall-Birmingham-Coventry MSA
 Biskra,Biskra,34.85038,5.72805,307987,,Biskra MSA
 Seaside,Oregon,45.99316,-123.92264,6540,Salinas CA MSA,Non-Metro: Seaside
 Gilgit,Gilgit Baltistan,35.91869,74.31245,10414,,Non-Metro: Gilgit
-Darjeeling,West Bengal,27.0417,88.2631,118805,,Siliguri-Darjiling-Jalpaiguri MSA
+Darjeeling,West Bengal,27.0417,88.2631,118805,,Darjiling MSA
 Saint Cyr Sur Mer,Provence Alpes Cote D Azur,43.18048,5.7012,12185,,Marseille-Toulon-Aix en Provence MSA
 Raismes,Hauts de France,50.38333,3.48333,13719,,Gent-Lille-Bruges MSA
 Columbiana,Alabama,33.17817,-86.60721,4168,Birmingham-Hoover AL MSA,Birmingham-Hoover-Alabaster MSA
@@ -23134,7 +23134,7 @@ Santander de Quilichao,Cauca,3.00945,-76.48494,40798,,Cali MSA
 Puri,Odisha,19.79825,85.82494,170841,,Bhubaneshwar-Puri MSA
 Mongagua,Sao Paulo,-24.09306,-46.62083,45930,,Guarulhos-Sao Bernardo do Campo-Maua MSA
 Arendonk,Flanders,51.32267,5.08289,12247,,Brussels-Antwerp-Charleroi MSA
-Gangtok,Sikkim,27.32574,88.61216,30700,,Siliguri-Darjiling-Jalpaiguri MSA
+Gangtok,Sikkim,27.32574,88.61216,30700,,Non-Metro: Gangtok
 Jingzhou,Hubei,30.35028,112.19028,1052282,,Jingzhou MSA
 Emporia,Virginia,36.68598,-77.54248,5496,VA NONMETROPOLITAN AREA,Non-Metro: Emporia
 Kerikeri,Northland,-35.22676,173.94739,8050,,Non-Metro: Kerikeri

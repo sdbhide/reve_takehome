@@ -30,8 +30,13 @@ class ModellingConfig:
     """All tunables for one modelling run."""
 
     # ------------------------------------------------------------------ paths
-    model_node_path: Path | None = None        # defaults to the cleaning output
+    #: The cleaning run to consume.  ``processed_dir`` names the directory a
+    #: cleaning run wrote to; the three per-file paths override it individually.
+    #: Leaving all four unset consumes the repository's own cleaning output.
+    processed_dir: Path | None = None
+    model_node_path: Path | None = None
     crosswalk_path: Path | None = None
+    standardized_records_path: Path | None = None
     output_dir: Path = DEFAULT_OUTPUT_DIR
     report_dir: Path = DEFAULT_REPORT_DIR
     cleaning_variant: str = "baseline"
@@ -116,6 +121,11 @@ class ModellingConfig:
     # ----------------------------------------------------- Stage 7: evaluation
     #: Metros below this size are listed separately in the evaluation report.
     small_metro_population: int = 50_000
+    #: US census regions held out of parameter selection, so the reported
+    #: benchmark figures include a subset the parameters were not chosen on.
+    #: The split is geographic and fixed rather than random: a random split
+    #: would put suburbs of the same metro on both sides and leak the answer.
+    benchmark_holdout_regions: tuple[str, ...] = ("West",)
 
     # ------------------------------------------------------------------ API
     @property
