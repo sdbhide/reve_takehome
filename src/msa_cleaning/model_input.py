@@ -116,8 +116,12 @@ def _read_csv(path: Path) -> pd.DataFrame:
     called "NA" or "Nan" - into a missing value on the way into the model.
     Only genuinely empty fields are treated as missing here; numeric and boolean
     columns are converted explicitly by the callers below.
+
+    ``low_memory=False`` types each column from the whole file rather than
+    chunk by chunk, which is what the free-text columns need to come back as
+    one dtype instead of raising a mixed-type warning.
     """
-    return pd.read_csv(path, keep_default_na=False, na_values=[""])
+    return pd.read_csv(path, keep_default_na=False, na_values=[""], low_memory=False)
 
 
 def _as_bool(values: pd.Series) -> pd.Series:
