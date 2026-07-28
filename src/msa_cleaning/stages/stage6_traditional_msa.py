@@ -1,9 +1,15 @@
 """Stage 6 - isolate and prepare the Traditional MSA field.
 
 The supplied ``msa`` column is a US-specific, noisy benchmark.  It is preserved
-verbatim, normalised into a comparable label, and given a validation-trust status
-- but it never touches identity, geography, population or duplicate decisions
-(Roadmap 4.6).  The pipeline enforces that quarantine in Stage 9.
+verbatim, normalised into a comparable label, and given a validation-confidence
+status - but it never touches identity, geography, population or duplicate
+decisions (Roadmap 4.6).  The pipeline enforces that quarantine in Stage 9.
+
+The retained subset is *higher confidence*, not ground truth.  Matching the
+record's state against the state codes carried in the label removes obvious
+name-match errors; it cannot detect a wrong match inside the right state, a
+stale MSA definition, or an incorrect non-metro label.  The model should not be
+tuned against this subset alone.
 """
 
 from __future__ import annotations
@@ -19,8 +25,8 @@ from ..normalize import is_blank
 from ..reference import BENCHMARK_COUNTRY, US_STATE_ABBREVIATIONS
 from ..registry import DecisionLog
 
-STATUS_TRUSTED_METRO = "Trusted_Metro_Label"
-STATUS_TRUSTED_NON_METRO = "Trusted_Non_Metro_Label"
+STATUS_TRUSTED_METRO = "Higher_Confidence_Metro_Label"
+STATUS_TRUSTED_NON_METRO = "Higher_Confidence_Non_Metro_Label"
 STATUS_MISSING = "Missing_Label"
 STATUS_NAME_MATCH_ERROR = "Suspected_Name_Match_Error"
 STATUS_GEOGRAPHIC_MISMATCH = "Suspected_Geographic_Mismatch"
@@ -105,7 +111,7 @@ def run(
     ]
     artifacts.output("traditional_msa_validation.csv", out[validation_columns])
     artifacts.output(
-        "us_benchmark_subset.csv",
+        "us_higher_confidence_benchmark.csv",
         out.loc[out["Traditional_MSA_Validation_Eligible"], validation_columns],
     )
     artifacts.report(
@@ -143,9 +149,10 @@ def run(
             "codes do not include the record's own state."
         ),
         rationale=(
-            "The state codes embedded in the supplied label are compared with the "
-            "record's state. These records stay in the dataset but leave the "
-            "trusted benchmark subset."
+            "The state codes embedded in the supplied label are compared with "
+            "the record's state. These records stay in the dataset but leave "
+            "the benchmark subset. The check is one-sided: passing it raises "
+            "confidence but does not prove the MSA assignment is correct."
         ),
         rows_affected=int(mismatch.sum()),
     )

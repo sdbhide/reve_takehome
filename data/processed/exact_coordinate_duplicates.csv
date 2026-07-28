@@ -1,4 +1,4 @@
-Source_Record_ID,City_Display,State_Display,Country_Display,Latitude_Numeric,Longitude_Numeric,Coordinate_Decimal_Places,Coordinate_Precision_Status,Coordinate_Key,Population_Raw,Population_Status,Exact_Coordinate_Duplicate,Possible_Region_Centroid,Possible_Country_Mismatch
+Source_Record_ID,City_Display,State_Display,Country_Display,Latitude_Numeric,Longitude_Numeric,Coordinate_Decimal_Places,Coordinate_Precision_Status,Coordinate_Key,Population_Raw,Population_Status,Exact_Coordinate_Duplicate,Possible_Region_Centroid,Country_Centroid_Plausibility_Flag
 SRC-0016118,Temperley,Buenos Aires,Argentina,-34.7667,-58.3833,4,High,-34.766700|-58.383300,121451,Valid_Positive,True,False,False
 SRC-0017114,Llavallol,Buenos Aires,Argentina,-34.7667,-58.3833,4,High,-34.766700|-58.383300,0,Zero_Reported,True,False,False
 SRC-0019189,Serdang,Selangor,Malaysia,3.0333,101.7167,4,High,3.033300|101.716700,0,Zero_Reported,True,False,False

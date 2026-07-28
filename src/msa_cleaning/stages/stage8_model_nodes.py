@@ -14,6 +14,11 @@ import pandas as pd
 
 from ..config import CleaningConfig
 from ..io_utils import Artifacts
+from ..reference import (
+    ADMIN_CLASS_CITY_REGION,
+    ADMIN_CLASS_PURE_REGION,
+    ADMIN_CLASS_UNRESOLVED,
+)
 from ..registry import QUALITY_FLAGS, RULES_BY_FLAG, DecisionLog, worst_severity
 
 MODEL_NODE_COLUMNS: tuple[str, ...] = (
@@ -42,6 +47,9 @@ MODEL_NODE_COLUMNS: tuple[str, ...] = (
     "Population_Raw",
     "Population_Clean",
     "Population_Status",
+    "Population_Overlap_Status",
+    "Administrative_Unit_Class",
+    "Boundary_Definition_Warning",
     "Population_Eligible_For_Model",
     "Population_Double_Count_Risk",
     # eligibility
@@ -52,12 +60,13 @@ MODEL_NODE_COLUMNS: tuple[str, ...] = (
     "Eligible_For_Validation",
     "Eligible_For_Final_Output",
     # country context
-    "Country_Coverage_Tier",
+    "Country_Sample_Support_Tier",
     "Country_Relative_Statistics_Eligible",
     # quality
     "Entity_Relationship",
     "Overall_Data_Quality_Status",
     "Manual_Review_Required",
+    "Review_Disposition",
     "Quality_Flag_Count",
     "Cleaning_Action_Summary",
     # validation only - never a model feature
@@ -71,6 +80,14 @@ COORDINATE_CENTROID = "Valid_Suspected_Centroid"
 COORDINATE_PLACEHOLDER = "Placeholder_Zero_Zero"
 COORDINATE_INVALID = "Invalid"
 COORDINATE_MISSING = "Missing"
+
+#: Review dispositions (Roadmap Stage 9: a check passes only when its criterion
+#: was actually met, so detection and classification are distinguished from
+#: resolution).
+DISPOSITION_NOT_REQUIRED = "Not_Required"
+DISPOSITION_AUTO_RESOLVED = "Auto_Resolved"
+DISPOSITION_ACCEPTED = "Accepted_For_Baseline"
+DISPOSITION_PENDING = "Pending_Review"
 
 EXCLUSION_ALIAS = "Alias_Mapped_To_Primary_Node"
 EXCLUSION_BLOCKING = "Blocked_Missing_City_Or_Country"
@@ -132,6 +149,8 @@ def run(
                 "State_Display",
                 "Country_Display",
                 "Population_Status",
+                "Population_Overlap_Status",
+                "Administrative_Unit_Class",
                 "Entity_Relationship",
                 "Coordinate_Precision_Status",
             ],
@@ -194,7 +213,40 @@ def _quality_summary(frame: pd.DataFrame) -> pd.DataFrame:
         | out["Traditional_MSA_Suspected_Error"].to_numpy()
         | out["Placeholder_City_Name"].to_numpy()
     )
+    out["Review_Disposition"] = _review_disposition(out)
     return out
+
+
+def _review_disposition(frame: pd.DataFrame) -> np.ndarray:
+    """What actually happened to each flagged record.
+
+    A passing QA gate should mean the roadmap criterion was met, so "detected"
+    and "classified" are not allowed to masquerade as "resolved".  Every record
+    that raised a flag ends in one of these states, and the ones that still need
+    a human say so.
+    """
+    disposition = np.full(len(frame), DISPOSITION_NOT_REQUIRED, dtype=object)
+
+    # Decided by an evidence-backed rule: merged away, or containment declared.
+    resolved = (
+        frame["Alias_Record"].to_numpy()
+        | np.isin(
+            frame["Entity_Relationship"].to_numpy(),
+            ["Exact_Duplicate", "Alias_Of_Same_Settlement", "Parent_Child_Geography"],
+        )
+        | (frame["Population_Overlap_Status"].to_numpy() == "Independent_Populations")
+    )
+    # Flagged, but accepted under a documented default rather than a human call.
+    accepted = (
+        frame["Population_Extreme"].to_numpy()
+        | frame["Low_Coordinate_Precision"].to_numpy()
+        | frame["Population_Unknown"].to_numpy()
+        | frame["Missing_Administrative_Region"].to_numpy()
+    )
+    disposition[accepted] = DISPOSITION_ACCEPTED
+    disposition[resolved] = DISPOSITION_AUTO_RESOLVED
+    disposition[frame["Manual_Review_Required"].to_numpy()] = DISPOSITION_PENDING
+    return disposition
 
 
 def _eligibility(frame: pd.DataFrame, config: CleaningConfig) -> pd.DataFrame:
@@ -202,19 +254,31 @@ def _eligibility(frame: pd.DataFrame, config: CleaningConfig) -> pd.DataFrame:
     coordinate_ok = out["Coordinate_Eligible_For_Model"].to_numpy()
     primary = out["Primary_Model_Node"].to_numpy()
     valid_population = out["Population_Clean"].notna().to_numpy()
-    admin_total = out["Population_Possible_Administrative_Total"].to_numpy()
+    unit_class = out["Administrative_Unit_Class"].to_numpy()
+    pure_region = unit_class == ADMIN_CLASS_PURE_REGION
+    city_region = unit_class == ADMIN_CLASS_CITY_REGION
+    unresolved_unit = unit_class == ADMIN_CLASS_UNRESOLVED
     double_count = out["Population_Double_Count_Risk"].to_numpy()
     centroid = out["Possible_Region_Centroid"].to_numpy()
     nested = out["Nested_Geography"].to_numpy()
 
+    # Administrative form decides mass, not merely "looks administrative": a
+    # declared metro-relevant city-region keeps its population because it is the
+    # only record representing that metro.
     population_ok = valid_population.copy()
-    if not config.allow_admin_total_mass:
-        population_ok &= ~admin_total
+    if not config.allow_pure_region_total_mass:
+        population_ok &= ~pure_region
+    if not config.allow_city_region_mass:
+        population_ok &= ~city_region
+    if not config.allow_unresolved_unit_mass:
+        population_ok &= ~unresolved_unit
     if config.suppress_unresolved_overlap_mass:
         population_ok &= ~double_count
     out["Population_Eligible_For_Model"] = population_ok
 
-    anchor = primary & coordinate_ok & ~centroid
+    # A rounded coordinate lowers confidence but must not, on its own, delete a
+    # declared city-region from anchor detection.
+    anchor = primary & coordinate_ok & ~(centroid & ~city_region)
     anchor &= population_ok | (
         config.allow_unknown_population_anchors & ~valid_population
     )
@@ -228,9 +292,10 @@ def _eligibility(frame: pd.DataFrame, config: CleaningConfig) -> pd.DataFrame:
         primary
         & coordinate_ok
         & population_ok
-        & ~admin_total
+        & ~pure_region
+        & ~unresolved_unit
         & ~nested
-        & ~centroid
+        & ~(centroid & ~city_region)
         & ~out["Placeholder_City_Name"].to_numpy()
     )
     out["Eligible_For_Validation"] = (
@@ -331,8 +396,12 @@ def _review_queue(frame: pd.DataFrame, config: CleaningConfig) -> pd.DataFrame:
         "Population_Raw",
         "Population_Status",
         "Entity_Relationship",
+        "Population_Overlap_Status",
+        "Administrative_Unit_Class",
+        "Administrative_Unit_Rationale",
         "Coordinate_Quality_Status",
         "Overall_Data_Quality_Status",
+        "Review_Disposition",
         "Cleaning_Action_Summary",
     ]
     queue = frame.loc[frame["Manual_Review_Required"], columns].copy()

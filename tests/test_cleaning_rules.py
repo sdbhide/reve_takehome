@@ -97,6 +97,7 @@ def test_country_spelling_variants_canonicalise(records):
 # ------------------------------------------------------------------- Stage 3
 def test_administrative_total_is_detected_and_barred_from_mass(records):
     admin = row(records, "sao paulo", State_Match="sao paulo")
+    assert admin["Administrative_Unit_Class"] == "Pure_Administrative_Region_Total"
     assert admin["Population_Possible_Administrative_Total"]
     assert admin["Population_Status"] == "Suspected_Administrative_Total"
     assert not admin["Eligible_For_Local_Mass"]
@@ -184,7 +185,9 @@ def test_label_state_mismatch_is_flagged(records):
 def test_non_metro_labels_stay_distinct_from_missing(records):
     kanab = row(records, "kanab")
     assert kanab["Traditional_MSA_Non_Metro"]
-    assert kanab["Traditional_MSA_Validation_Status"] == "Trusted_Non_Metro_Label"
+    assert kanab["Traditional_MSA_Validation_Status"] == (
+        "Higher_Confidence_Non_Metro_Label"
+    )
     assert kanab["Eligible_For_Validation"]
 
 

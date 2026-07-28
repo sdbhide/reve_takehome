@@ -43,7 +43,7 @@ def main() -> int:
     print("Blueprint Stage 6 - labelling")
     print(f"  label candidates          : {len(label_candidates(nodes)):,}")
     print("Blueprint Stage 7 - validation")
-    print(f"  trusted US benchmark rows : {len(validation_subset(nodes)):,}")
+    print(f"  higher-confidence rows    : {len(validation_subset(nodes)):,}")
     print()
 
     features = model_features(nodes)

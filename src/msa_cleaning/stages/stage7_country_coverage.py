@@ -1,9 +1,15 @@
-"""Stage 7 - assess country-level coverage and comparability.
+"""Stage 7 - assess country-level sample support and comparability.
 
 A country represented by 7,484 settlements and one represented by 3 are not
-statistically equivalent.  This stage measures the support behind each country so
-the modelling phase knows where country-relative thresholds can be trusted.  The
-tier describes *data coverage*, never the country's actual urbanisation.
+statistically equivalent.  This stage measures how much *sample* each country
+provides, so the modelling phase knows where country-relative thresholds are
+stable.
+
+The tier is deliberately named "sample support" rather than "coverage": it
+counts records, and cannot say how completely the source represents a country's
+real settlement system.  That would need an external denominator and belongs to
+a later enrichment layer.  Weak sample support lowers confidence; it never
+implies a country is rural or poorly urbanised.
 """
 
 from __future__ import annotations
@@ -62,7 +68,7 @@ def run(
         profile["model_eligible_records"], profile["records"]
     )
 
-    profile["Country_Coverage_Tier"] = [
+    profile["Country_Sample_Support_Tier"] = [
         _tier(int(records), config) for records in profile["records"]
     ]
     profile["Country_Sparse_Sample"] = (
@@ -81,7 +87,7 @@ def run(
     profile = profile.sort_values("records", ascending=False)
 
     country_columns = [
-        "Country_Coverage_Tier",
+        "Country_Sample_Support_Tier",
         "Country_Sparse_Sample",
         "Country_High_Zero_Population_Rate",
         "Country_Low_Coordinate_Precision",
@@ -92,7 +98,7 @@ def run(
     for column in country_columns:
         out[column] = joined[column].to_numpy()
 
-    artifacts.output("country_coverage_profile.csv", profile)
+    artifacts.output("country_sample_support_profile.csv", profile)
     artifacts.report(
         "countries_requiring_special_validation.csv",
         profile.loc[
@@ -102,7 +108,7 @@ def run(
             [
                 "country",
                 "records",
-                "Country_Coverage_Tier",
+                "Country_Sample_Support_Tier",
                 "unknown_population_share",
                 "low_precision_share",
                 "model_eligible_share",
@@ -144,7 +150,7 @@ def _share(numerator: pd.Series, denominator: pd.Series) -> pd.Series:
 
 
 def _tier(records: int, config: CleaningConfig) -> str:
-    for name, minimum in config.coverage_tiers:
+    for name, minimum in config.sample_support_tiers:
         if records >= minimum:
             return name
     return TIER_INSUFFICIENT

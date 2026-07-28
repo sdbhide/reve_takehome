@@ -158,6 +158,11 @@ ADMINISTRATIVE_NAME_SUFFIXES: tuple[str, ...] = (
 #: as London itself.  This registry is deliberately short: it covers only cases
 #: large enough to distort a metropolitan core (Roadmap 5, "Required
 #: manual-review priority").
+#:
+#: **The declared direction is authoritative.** Containment is a geographic fact
+#: and must not be re-derived from population size: boundary definitions, census
+#: years and municipal-versus-urban-area figures routinely make a constituent
+#: district report a larger number than its parent.
 PARENT_CHILD_SETTLEMENTS: dict[tuple[str, str], tuple[str, ...]] = {
     ("united states", "new york"): (
         "brooklyn",
@@ -181,6 +186,56 @@ PARENT_CHILD_SETTLEMENTS: dict[tuple[str, str], tuple[str, ...]] = {
     ("japan", "tokyo"): ("shinjuku", "shibuya", "chiyoda", "minato", "toshima"),
     ("china", "shanghai"): ("pudong",),
     ("australia", "sydney"): ("parramatta",),
+}
+
+# ------------------------------------------------- administrative unit types
+#: Classification vocabulary for records that look like administrative units
+#: rather than settlements (Roadmap Stage 3).  A broad municipal population is
+#: not automatically disqualifying: a consolidated municipality or capital
+#: district can be the only representation of a major metropolitan anchor.
+ADMIN_CLASS_NONE = "Not_Administrative"
+ADMIN_CLASS_PURE_REGION = "Pure_Administrative_Region_Total"
+ADMIN_CLASS_CITY_REGION = "Metro_Relevant_City_Region"
+ADMIN_CLASS_UNRESOLVED = "Unresolved_Geographic_Unit"
+
+#: Declared decisions for high-impact records where the automatic evidence is
+#: not conclusive, keyed by ``(country_match, city_match)``.  Overrides apply
+#: only to records the heuristics already flagged as administratively
+#: suspicious, so they cannot reclassify an ordinary city.  Deliberately short:
+#: this registry exists for cases that would visibly distort the model, not to
+#: encode every country's administrative system.
+ADMINISTRATIVE_UNIT_OVERRIDES: dict[tuple[str, str], tuple[str, str]] = {
+    ("vietnam", "hanoi"): (
+        ADMIN_CLASS_CITY_REGION,
+        "Capital municipality. The supplied coordinate is a rounded form of the "
+        "city centre (about 11 km away), and Hanoi is Vietnam's principal "
+        "metropolitan anchor; the sample contains no separate city record.",
+    ),
+    ("panama", "panama city"): (
+        ADMIN_CLASS_CITY_REGION,
+        "Capital district, coordinate within a few kilometres of the city "
+        "centre, and the only large settlement in Panama's sample.",
+    ),
+    ("canada", "quebec"): (
+        ADMIN_CLASS_PURE_REGION,
+        "Province of Quebec. The coordinate is the territorial centroid, some "
+        "575 km north of Quebec City, with no settlement structure around it.",
+    ),
+    ("brazil", "sao paulo"): (
+        ADMIN_CLASS_PURE_REGION,
+        "State of Sao Paulo. The coordinate lies about 450 km inland from the "
+        "city; admitting 41.2 M of state population here would fabricate a "
+        "metropolitan core in farmland.",
+    ),
+    ("brazil", "rio de janeiro"): (
+        ADMIN_CLASS_PURE_REGION,
+        "State of Rio de Janeiro; the coordinate is about 110 km from the city.",
+    ),
+    ("argentina", "buenos aires"): (
+        ADMIN_CLASS_PURE_REGION,
+        "Buenos Aires province. The city itself is present separately as "
+        "'buenos aires' in region 'buenos aires f d'.",
+    ),
 }
 
 # ------------------------------------------- Stage 6 validation layer only

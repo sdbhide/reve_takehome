@@ -1,22 +1,26 @@
-check_id,group,description,passed,severity,detail
-QA-STRUCT-01,structural,Every source record has a documented destination.,True,blocking,25410 of 25410 records routed.
-QA-STRUCT-02,structural,Model node identifiers are unique and complete.,True,blocking,25385 node ids.
-QA-STRUCT-03,structural,Model node table exposes every required field.,True,blocking,all present.
-QA-STRUCT-04,structural,No undocumented column enters the model node table.,True,high,extra: []
-QA-STRUCT-05,structural,Every alias points at an existing source record.,True,blocking,25 aliases checked.
-QA-GEO-01,geographic,No model-eligible node has invalid coordinates.,True,blocking,25385 assignable nodes checked.
-QA-GEO-02,geographic,Every exact coordinate duplicate has a relationship classification.,True,high,"6 co-located records, 6 classified."
-QA-GEO-03,geographic,Suspected administrative centroids are flagged and barred from anchoring.,True,high,"24 centroid-like nodes, 0 still anchor-eligible."
-QA-POP-01,population,No negative population enters the model.,True,blocking,smallest modelled population = 1
-QA-POP-02,population,Every record carries an explicit population status.,True,blocking,5 distinct statuses.
-QA-POP-03,population,No unknown population contributes to local mass.,True,blocking,0 violations.
-QA-POP-04,population,No knowingly duplicated population contributes to local mass.,True,high,0 overlapping nodes still contributing.
-QA-POP-05,population,Extreme populations are surfaced for review.,True,medium,"917 extreme records, 50 already queued for review."
-QA-ENT-01,entity,"High-population duplicate candidates are classified, not left open.",True,high,113 high-population candidates.
-QA-ENT-02,entity,Aliases never create separate population mass.,True,blocking,25 aliases checked.
-QA-ENT-03,entity,Nested geographies do not contribute population mass.,True,high,28 nested records.
-QA-MSA-01,traditional_msa,Traditional MSA is absent from the declared model feature set.,True,blocking,"feature columns: City_Display, State_Display, Country_Display, Latitude_Clean, Longitude_Clean, Population_Clean"
-QA-MSA-02,traditional_msa,Non-US MSA values are excluded from benchmarking.,True,blocking,86 non-US labelled records.
-QA-MSA-03,traditional_msa,Explicit non-metro labels remain distinguishable from missing labels.,True,medium,"1782 non-metro labels, 18383 missing labels."
-QA-INT-01,international,Every country has a coverage assessment.,True,high,215 canonical countries profiled.
-QA-INT-02,international,No country was dropped for weak coverage.,True,medium,215 countries retained.
+check_id,group,description,passed,status,severity,detail
+QA-STRUCT-01,structural,Every source record has a documented destination.,True,pass,blocking,25410 of 25410 records routed.
+QA-STRUCT-02,structural,Model node identifiers are unique and complete.,True,pass,blocking,25385 node ids.
+QA-STRUCT-03,structural,Model node table exposes every required field.,True,pass,blocking,all present.
+QA-STRUCT-04,structural,No undocumented column enters the model node table.,True,pass,high,extra: []
+QA-STRUCT-05,structural,Every alias points at an existing source record.,True,pass,blocking,25 aliases checked.
+QA-GEO-01,geographic,No model-eligible node has invalid coordinates.,True,pass,blocking,25385 assignable nodes checked.
+QA-GEO-02,geographic,Every exact coordinate duplicate group is classified and dispositioned.,True,pass_with_exceptions,high,"6 co-located records: 0 merged, 6 retained as independent, 6 pending review."
+QA-GEO-03,geographic,Undeclared administrative centroids are barred from anchoring.,True,pass,high,"24 centroid-like nodes, 2 of them declared city-regions that may anchor, 0 undeclared and still anchor-eligible."
+QA-POP-01,population,No negative population enters the model.,True,pass,blocking,smallest modelled population = 1
+QA-POP-02,population,Every record carries an explicit population status.,True,pass,blocking,5 distinct statuses.
+QA-POP-03,population,No unknown population contributes to local mass.,True,pass,blocking,0 violations.
+QA-POP-04,population,No knowingly duplicated population contributes to local mass.,True,pass,high,0 overlapping nodes still contributing.
+QA-POP-05,population,Every high-impact extreme population carries a review disposition.,True,pass_with_exceptions,high,"411 extremes at or above 250,000; 0 without a disposition, 40 awaiting a human decision."
+QA-ENT-01,entity,"High-population duplicate candidates are classified, and resolution is reported separately from classification.",True,pass_with_exceptions,high,"108 high-population candidates, 14 resolved or accepted, 94 still ambiguous."
+QA-ENT-02,entity,Aliases never create separate population mass.,True,pass,blocking,25 aliases checked.
+QA-ENT-04,entity,Records found to hold independent populations keep their mass.,True,pass,blocking,"30 independent-population records, 0 wrongly suppressed."
+QA-ENT-03,entity,Nested geographies do not contribute population mass.,True,pass,high,25 nested records.
+QA-ADM-01,entity,A pure administrative region total can neither anchor nor carry mass.,True,pass,blocking,19 pure region totals.
+QA-ADM-02,entity,A reviewed metro-relevant city-region is not removed from every modelling role.,True,pass,high,"2 declared city-regions, 2 still anchor-eligible."
+QA-ADM-03,entity,"Unresolved geographic units are held back and queued, not silently kept.",True,pass_with_exceptions,medium,4 unresolved units awaiting review.
+QA-MSA-01,traditional_msa,Traditional MSA is absent from the declared model feature set.,True,pass,blocking,"feature columns: City_Display, State_Display, Country_Display, Latitude_Clean, Longitude_Clean, Population_Clean"
+QA-MSA-02,traditional_msa,Non-US MSA values are excluded from benchmarking.,True,pass,blocking,86 non-US labelled records.
+QA-MSA-03,traditional_msa,Explicit non-metro labels remain distinguishable from missing labels.,True,pass,medium,"1782 non-metro labels, 18383 missing labels."
+QA-INT-01,international,Every country has a sample-support assessment.,True,pass,high,215 canonical countries profiled.
+QA-INT-02,international,No country present in the source is missing from the model nodes.,True,pass,high,"215 source countries, 215 in the model node table."

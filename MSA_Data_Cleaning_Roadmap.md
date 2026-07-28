@@ -150,6 +150,25 @@ Two nearby records should not be merged merely because their names are similar. 
 
 A merge should require strong evidence that the records refer to the same settlement or represent duplicate measurements of the same population.
 
+### 4.7.1 Identity ambiguity does not prove population overlap
+
+Whether two records are the same entity and whether their populations overlap are separate questions, and they must be decided separately.
+
+Two records can be impossible to tell apart by name and still describe two independent populations. Kansas City, Missouri and Kansas City, Kansas are distinct municipalities of one polycentric metropolitan area; both populations belong in local mass, and suppressing either weakens exactly the structure the model exists to find. The same applies to Bristol, Virginia and Bristol, Tennessee, to cross-border twin cities, and to distinct municipalities inside one continuous urban area.
+
+Conversely, two records with obviously different names can describe one population, as a borough does inside its parent city.
+
+**Records in different administrative jurisdictions should be treated as holding independent populations** unless there is positive evidence of overlap. Population should lose its eligibility only for:
+
+- verified duplicate settlement identity;
+- verified alias identity;
+- declared parent-child geographic containment;
+- administrative-unit containment;
+- geography showing that two labels cover the same ground;
+- or a manually approved overlap decision.
+
+Where the region labels of two same-named records describe the same ground under different spellings, the overlap is real and one authoritative population should be kept. Where the regions cover genuinely different ground, both populations stand.
+
 ### 4.8 Make every transformation auditable
 
 Every modification should be explainable through a rule, flag, or documented review decision. The cleaned dataset should be reproducible from the raw file and the cleaning-rule registry.
@@ -451,6 +470,20 @@ Apply the same default treatment as a zero-reported population.
 
 Retain the record but prevent double-counting until its geographic relationship is resolved.
 
+#### Administrative-unit taxonomy
+
+"Looks administrative" is not one category. A broad municipal population definition is not disqualifying on its own: a consolidated municipality, city-prefecture, capital district or metropolitan municipality can be the only record representing a major metropolitan anchor, and treating it like a state total makes an important international metro disappear from anchor detection.
+
+Records that trip the administrative heuristics should be sorted into:
+
+**`Pure_Administrative_Region_Total`** - a state, province, region, county or governorate that is not a settlement node. It cannot anchor and contributes no local mass, but remains in the final output.
+
+**`Metro_Relevant_City_Region`** - a consolidated municipality or city-region whose population is broad but which still represents a major urban centre. It remains a candidate anchor and may contribute mass, carrying a boundary-definition warning and reduced confidence, and it should be exercised in the sensitivity variants.
+
+**`Unresolved_Geographic_Unit`** - evidence is mixed. Manual review is required; the conservative baseline holds its population back and an inclusive variant admits it. No permanent conclusion is drawn without stronger evidence.
+
+Name patterns and coordinate rounding should generate review candidates, not final classifications. Useful combined evidence includes name-pattern matches, whether the city repeats its region name, coordinate precision, the settlement structure around the coordinate, and a short declared registry for high-impact cases. That registry should stay transparent and limited to cases that would visibly distort the model, rather than attempting to encode every country's administrative system.
+
 ### Population imputation policy
 
 Population imputation should not be part of the first cleaning pass.
@@ -511,6 +544,7 @@ Ensure that each settlement is located accurately enough for distance-based mode
   - or an administrative headquarters rather than the settlement.
 - Identify high-population settlements with suspiciously shared or rounded coordinates.
 - Where reliable geographic boundary data is later available, test whether coordinates fall inside the claimed country and administrative region.
+- Until then, any country-level screen based on distance from a country's own centroid is a weak plausibility check, not boundary validation. It must be named as such, and a result of zero flagged records must never be read as proof that country assignments are geographically correct.
 - Preserve the original coordinates even when corrected coordinates are introduced.
 
 ### Coordinate corrections
@@ -528,7 +562,7 @@ Do not move a city merely because its coordinate looks inconvenient for the mode
 - `Exact_Coordinate_Duplicate`
 - `Low_Coordinate_Precision`
 - `Possible_Region_Centroid`
-- `Possible_Country_Mismatch`
+- `Country_Centroid_Plausibility_Flag`
 - `Possible_Region_Mismatch`
 - `Coordinate_Eligible_For_Model`
 
@@ -701,8 +735,10 @@ Preserve the supplied US MSA information for benchmarking without allowing it to
 
 ### Recommended validation statuses
 
-- `Trusted_Metro_Label`
-- `Trusted_Non_Metro_Label`
+Matching a record's state against the state codes carried in its label removes obvious name-match errors, but it cannot detect a wrong match inside the correct state, a stale MSA definition, or an incorrect non-metro label. The retained subset is therefore *higher confidence*, not ground truth, and the model must not be tuned against it alone. A small set of manually reviewed case studies and structural geographic metrics should sit alongside it.
+
+- `Higher_Confidence_Metro_Label`
+- `Higher_Confidence_Non_Metro_Label`
 - `Missing_Label`
 - `Suspected_Name_Match_Error`
 - `Suspected_Geographic_Mismatch`
@@ -780,17 +816,17 @@ For each country, calculate a descriptive coverage profile containing:
 - share of records eligible for modelling;
 - and likely settlement coverage.
 
-### Country data-quality tiers
+### Country sample-support tiers
 
-Assign a descriptive quality tier such as:
+The tiers below count records. They measure whether country-relative statistics are numerically supportable; they do not measure how completely the source represents a country's real settlement system, which would require an external denominator. They should therefore be named for sample support rather than coverage until such a denominator exists.
 
-- `High_Coverage`
-- `Moderate_Coverage`
-- `Limited_Coverage`
-- `Sparse_Coverage`
+- `High_Sample_Support`
+- `Moderate_Sample_Support`
+- `Limited_Sample_Support`
+- `Sparse_Sample_Support`
 - `Insufficient_For_Country_Relative_Statistics`
 
-The tier should reflect data support, not the country’s actual level of urbanization.
+The tier reflects data support, not the country's actual level of urbanization. Weak sample support lowers confidence; it never implies that a country is rural or poorly urbanized.
 
 ### Modelling implications to record
 
@@ -802,7 +838,7 @@ The tier should reflect data support, not the country’s actual level of urbani
 
 ### Recommended quality flags
 
-- `Country_Coverage_Tier`
+- `Country_Sample_Support_Tier`
 - `Country_Sparse_Sample`
 - `Country_High_Zero_Population_Rate`
 - `Country_Low_Coordinate_Precision`
@@ -971,6 +1007,24 @@ Confirm that the cleaned data is fit for baseline modelling.
 - Country-relative statistics eligibility is documented.
 - No country is removed merely because its coverage is weak.
 
+### Review dispositions
+
+A check should pass only when its stated criterion is genuinely met. Detection and classification are not resolution: a duplicate candidate labelled `Ambiguous_Relationship` has been *classified*, not *resolved*, and a QA report that counts it as resolved overstates the state of the data.
+
+Every flagged record should therefore carry an explicit disposition:
+
+- `Not_Required` - nothing was flagged.
+- `Auto_Resolved` - an evidence-backed rule decided the case (merged as an alias, containment declared, populations shown to be independent).
+- `Accepted_For_Baseline` - flagged and knowingly accepted under a documented default rather than a human decision.
+- `Pending_Review` - still needs a person.
+
+Acceptance checks should distinguish `pass`, `pass with documented exceptions`, and `fail`, so that open semantic risk stays visible even when no blocking structural gate fails. Passing all structural gates does not make an output an approved model input; it makes it an interpretable baseline with a known list of open questions.
+
+Two checks in particular must be written carefully:
+
+- **Country retention** must compare the pre-cleaning record layer with the model-node layer. Comparing a count with itself proves nothing.
+- **Extreme populations** must require every high-impact extreme to carry a disposition, not merely to appear somewhere in a review table.
+
 ### Recommended acceptance criteria
 
 The data is ready for baseline modelling when:
@@ -1040,13 +1094,16 @@ The following defaults are recommended for the first model version.
 | Issue | Recommended first-version decision |
 |---|---|
 | Zero population | Treat as unknown; retain for assignment; exclude from anchor and population-mass calculations |
+| Same name, different jurisdictions | Retain both populations; identity ambiguity alone is not evidence of overlap |
+| Same name, region labels covering the same ground | Keep one authoritative population; flag the rest for review |
+| Broad municipal population (city-region) | Retain as an anchor candidate with a boundary-definition warning; test in sensitivity variants |
 | Missing state or region | Retain and flag; do not impute without a reliable source |
 | Invalid coordinates | Retain in exception layer; exclude from geographic modelling |
 | Exact duplicate | Merge only when identity is clear; preserve source crosswalk |
 | Same coordinate, different names | Review; do not automatically merge |
 | Similar names nearby | Generate as duplicate candidates; require stronger evidence to merge |
 | Parent city and borough records | Flag as nested-geography risk; prevent double-counting until resolved |
-| Administrative-region population | Exclude from population mass until verified as a settlement-level value |
+| Pure administrative-region population | Exclude from population mass until verified as a settlement-level value |
 | Country-relative cleaning thresholds | Use only where country coverage is sufficient |
 | Traditional MSA | Preserve for validation only |
 | Non-US Traditional MSA | Mark invalid for benchmarking; do not use in modelling |
