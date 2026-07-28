@@ -13,7 +13,7 @@ data/reports/*
 !data/processed/msa_model_nodes.csv
 !data/processed/alias_table.csv
 !data/processed/country_canonical_map.csv
-!data/processed/country_coverage_profile.csv
+!data/processed/country_sample_support_profile.csv
 !data/processed/duplicate_candidates.csv
 !data/processed/exact_coordinate_duplicates.csv
 !data/processed/exceptions_blocked_records.csv

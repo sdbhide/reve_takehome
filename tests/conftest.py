@@ -53,6 +53,52 @@ SAMPLE_ROWS = [
     ("none", "piedmont", "italy", 44.93645, 7.54015, 7507, ""),
     # A city field genuinely used as a placeholder.
     ("unknown", "rangpur", "bangladesh", 25.8511, 88.2413, 0, ""),
+
+    # --- polycentric metros: same name, genuinely different jurisdictions ---
+    # Both populations must survive; this is the structure the model exists to
+    # find, and suppressing either one weakens it.
+    ("kansas city", "missouri", "united states", 39.09973, -94.57857, 475378, ""),
+    ("kansas city", "kansas", "united states", 39.11417, -94.62746, 151306, ""),
+    ("bristol", "virginia", "united states", 36.59649, -82.18847, 17141, ""),
+    ("bristol", "tennessee", "united states", 36.59511, -82.18874, 26666, ""),
+    # Filler so the four regions above have a measurable geographic footprint -
+    # the rule compares region extents, so a region needs more than one point.
+    ("st louis", "missouri", "united states", 38.62700, -90.19940, 300576, ""),
+    ("columbia", "missouri", "united states", 38.95171, -92.33407, 108500, ""),
+    ("joplin", "missouri", "united states", 37.08422, -94.51330, 50150, ""),
+    ("wichita", "kansas", "united states", 37.69224, -97.33754, 389938, ""),
+    ("topeka", "kansas", "united states", 39.04833, -95.67804, 126587, ""),
+    ("salina", "kansas", "united states", 38.84028, -97.61142, 46889, ""),
+    ("richmond", "virginia", "united states", 37.55376, -77.46026, 204214, ""),
+    ("norfolk", "virginia", "united states", 36.84681, -76.28522, 242742, ""),
+    ("roanoke", "virginia", "united states", 37.27097, -79.94143, 99143, ""),
+    ("nashville", "tennessee", "united states", 36.16589, -86.78444, 670820, ""),
+    ("memphis", "tennessee", "united states", 35.14953, -90.04898, 633104, ""),
+    ("knoxville", "tennessee", "united states", 35.96064, -83.92074, 187603, ""),
+
+    # --- administrative unit taxonomy -------------------------------------
+    # Declared metro-relevant city-region: rounded coordinate, broad municipal
+    # population, but the only record representing the metro.
+    ("hanoi", "hanoi", "vietnam", 21.0, 105.75, 7067000, ""),
+    ("bac ninh", "bac ninh", "vietnam", 21.18611, 106.07639, 50877, ""),
+    # Pure administrative region total, by explicit naming.
+    ("state of queensland", "queensland", "australia", -20.0, 145.0, 5052800, ""),
+    # Unresolved geographic unit: administratively suspicious, but with real
+    # settlement structure around it.
+    ("balikesir", "balikesir", "turkey", 39.75, 28.0, 1162761, ""),
+    ("susurluk", "balikesir", "turkey", 39.91361, 28.15833, 34000, ""),
+    ("bigadic", "balikesir", "turkey", 39.39250, 28.13056, 25000, ""),
+
+    # --- one city filed under two spellings of its own region --------------
+    # Region labels differ, but they cover the same ground, so the smaller
+    # population must not be added on top of the larger one.
+    ("santiago", "santiago metropolitan", "chile", -33.45694, -70.64827, 4837295, ""),
+    ("santiago", "region metropolitana", "chile", -33.45000, -70.66670, 7007000, ""),
+
+    # --- parent / child where the child reports the larger population ------
+    # Population size must not decide containment; the registry does.
+    ("shanghai", "shanghai", "china", 31.22222, 121.45806, 4000000, ""),
+    ("pudong", "shanghai", "china", 31.22167, 121.53333, 5187200, ""),
 ]
 
 

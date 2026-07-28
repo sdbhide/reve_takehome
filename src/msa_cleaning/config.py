@@ -81,8 +81,15 @@ class CleaningConfig:
     population_min_country_n_for_stats: int = 30
     #: Modified z-score (MAD based, log10 population) above which a record is extreme.
     population_modified_z_threshold: float = 3.5
-    #: A record must be at least this large before administrative-total heuristics fire.
+    #: A record must be at least this large before administrative-unit heuristics fire.
     admin_total_min_population: int = 250_000
+    #: Radius used to measure the settlement structure supporting a suspected
+    #: administrative unit.  A unit with no neighbouring population at all is a
+    #: territorial centroid; one embedded in a larger mass is an ordinary city.
+    admin_structure_km: float = 50.0
+    #: A flagged record whose neighbours already carry this multiple of its own
+    #: population is embedded in a metro and is not an administrative total.
+    admin_embedded_population_ratio: float = 1.0
 
     # -------------------------------------------------- Stage 4: coordinates
     #: <= this many decimals on either axis counts as low precision (~11 km at 1 dp).
@@ -109,6 +116,16 @@ class CleaningConfig:
     similar_name_ratio: float = 0.88
     #: Minimum similarity before two region spellings count as the same region.
     region_similarity_ratio: float = 0.85
+    #: Two regions count as covering the same ground when their centroids are
+    #: within max(floor, factor x (radiusA + radiusB)).  This is what separates
+    #: "Kansas City MO / Kansas City KS" - two jurisdictions 369 km apart - from
+    #: "Santiago Metropolitan / Region Metropolitana", one region spelt twice.
+    region_coextent_floor_km: float = 40.0
+    region_coextent_proximity_factor: float = 0.6
+    #: A region this much smaller than another, sitting inside it, is a nested
+    #: administrative level rather than a separate jurisdiction (Manchester
+    #: inside England).
+    region_nesting_size_factor: float = 0.35
     #: Populations may differ by at most this factor for an automatic alias merge.
     alias_population_ratio: float = 3.0
     #: Radius searched around a suspected administrative total for nested records.
@@ -120,14 +137,17 @@ class CleaningConfig:
     #: Population above which a duplicate candidate is escalated for manual review.
     manual_review_population: int = 250_000
 
-    # -------------------------------------------- Stage 7: country coverage
-    coverage_tiers: tuple[tuple[str, int], ...] = (
-        ("High_Coverage", 500),
-        ("Moderate_Coverage", 100),
-        ("Limited_Coverage", 30),
-        ("Sparse_Coverage", 5),
+    # ---------------------------------------- Stage 7: country sample support
+    #: These tiers measure how much *sample* a country provides for country-
+    #: relative statistics.  They are not coverage of the real settlement
+    #: system, which would need an external denominator (Roadmap Priority 2).
+    sample_support_tiers: tuple[tuple[str, int], ...] = (
+        ("High_Sample_Support", 500),
+        ("Moderate_Sample_Support", 100),
+        ("Limited_Sample_Support", 30),
+        ("Sparse_Sample_Support", 5),
     )
-    #: Minimum model-eligible records before country-relative statistics are trusted.
+    #: Minimum model-eligible records before country-relative statistics are stable.
     country_relative_stats_min_records: int = 30
     #: Share of zero/unknown populations above which a country is flagged.
     country_high_zero_population_rate: float = 0.30
@@ -135,7 +155,9 @@ class CleaningConfig:
     country_low_precision_rate: float = 0.30
 
     # ---------------------------------------------------- Stage 8: variants
-    #: Suppress population mass for unresolved same-name overlaps.
+    #: Suppress population mass where the geography says two records cover the
+    #: same ground but identity is unresolved.  This never applies to records
+    #: whose populations were found to be independent.
     suppress_unresolved_overlap_mass: bool = True
     #: Merge only Exact_Duplicate relationships (conservative entity variant).
     merge_relationships: tuple[str, ...] = (
@@ -146,8 +168,12 @@ class CleaningConfig:
     allow_unknown_population_anchors: bool = False
     #: Require high coordinate precision for anchor eligibility.
     require_precise_coordinates_for_anchors: bool = False
-    #: Allow suspected administrative totals to contribute population mass.
-    allow_admin_total_mass: bool = False
+    #: Allow a pure administrative region total to contribute population mass.
+    allow_pure_region_total_mass: bool = False
+    #: Allow a declared metro-relevant city-region to anchor and carry mass.
+    allow_city_region_mass: bool = True
+    #: Allow an unresolved geographic unit to anchor and carry mass.
+    allow_unresolved_unit_mass: bool = False
 
     # ----------------------------------------------------------- Stage 9: QA
     #: Fail the run (non-zero exit) when a blocking acceptance gate fails.
@@ -164,17 +190,23 @@ class CleaningConfig:
             )
         overrides: dict = {"variant": variant}
         if variant == "strict_population":
-            # Only credible, non-overlapping populations may drive the model.
+            # Only credible, non-overlapping populations may drive the model;
+            # even declared city-regions are held back for their broad
+            # boundary definition.
             overrides.update(
                 suppress_unresolved_overlap_mass=True,
-                allow_admin_total_mass=False,
+                allow_pure_region_total_mass=False,
+                allow_city_region_mass=False,
+                allow_unresolved_unit_mass=False,
                 require_precise_coordinates_for_anchors=True,
             )
         elif variant == "inclusive_population":
             # Keep uncertain population records in the mass calculation.
             overrides.update(
                 suppress_unresolved_overlap_mass=False,
-                allow_admin_total_mass=True,
+                allow_pure_region_total_mass=True,
+                allow_city_region_mass=True,
+                allow_unresolved_unit_mass=True,
                 allow_unknown_population_anchors=True,
             )
         elif variant == "conservative_entity":

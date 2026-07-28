@@ -68,6 +68,7 @@ _BOOLEAN_COLUMNS = (
     "Eligible_For_Final_Output",
     "Country_Relative_Statistics_Eligible",
     "Manual_Review_Required",
+    "Boundary_Definition_Warning",
 )
 
 
@@ -164,7 +165,12 @@ def label_candidates(nodes: pd.DataFrame) -> pd.DataFrame:
 
 
 def validation_subset(nodes: pd.DataFrame) -> pd.DataFrame:
-    """Trusted US benchmark rows for Blueprint Stage 7."""
+    """Higher-confidence US benchmark rows for Blueprint Stage 7.
+
+    Screened for non-US labels and for labels naming a state the record is not
+    in.  It is not ground truth: a wrong match inside the correct state passes
+    the screen, so the model should not be tuned against this subset alone.
+    """
     return nodes.loc[nodes["Eligible_For_Validation"]].copy()
 
 

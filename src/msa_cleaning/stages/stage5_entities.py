@@ -19,7 +19,11 @@ from ..config import CleaningConfig
 from ..geo import haversine_km, neighbour_pairs
 from ..io_utils import Artifacts
 from ..normalize import name_similarity
-from ..reference import PARENT_CHILD_SETTLEMENTS
+from ..reference import (
+    ADMIN_CLASS_PURE_REGION,
+    ADMIN_CLASS_UNRESOLVED,
+    PARENT_CHILD_SETTLEMENTS,
+)
 from ..registry import DecisionLog
 
 REL_EXACT = "Exact_Duplicate"
@@ -47,6 +51,26 @@ RELATIONSHIP_PRECEDENCE: tuple[str, ...] = (
 
 REVIEW_RELATIONSHIPS = frozenset(
     {REL_AMBIGUOUS, REL_CO_LOCATED, REL_PARENT_CHILD, REL_NESTED_ADMIN}
+)
+
+#: Population overlap is a *separate* question from entity identity.  Two
+#: records can be impossible to tell apart by name and still describe two
+#: independent populations (Kansas City MO and Kansas City KS), and two records
+#: with obviously different names can describe one population (a borough inside
+#: its parent city).  Only the first three statuses ever cost a record its
+#: population-mass eligibility.
+OVERLAP_DUPLICATE = "Duplicate_Population"
+OVERLAP_NESTED = "Nested_Population"
+OVERLAP_UNRESOLVED = "Unresolved_Overlap"
+OVERLAP_INDEPENDENT = "Independent_Populations"
+OVERLAP_NOT_APPLICABLE = "Not_Applicable"
+
+OVERLAP_PRECEDENCE: tuple[str, ...] = (
+    OVERLAP_DUPLICATE,
+    OVERLAP_NESTED,
+    OVERLAP_UNRESOLVED,
+    OVERLAP_INDEPENDENT,
+    OVERLAP_NOT_APPLICABLE,
 )
 
 
@@ -84,6 +108,7 @@ class _Side:
     country: str
     population: float
     admin_total: bool
+    admin_class: str
 
 
 def run(
@@ -94,9 +119,10 @@ def run(
 ) -> pd.DataFrame:
     out = frame.reset_index(drop=True).copy()
     sides = _build_sides(out)
+    footprints = _region_footprints(out)
 
     candidates = _generate_candidates(out, config)
-    pairs = _classify(candidates, sides, config)
+    pairs = _classify(candidates, sides, footprints, config)
 
     out = _apply_merges(out, pairs, config, log)
     out = _apply_overlaps(out, pairs, sides, config, log)
@@ -104,6 +130,63 @@ def run(
 
     _write_artifacts(out, pairs, artifacts, config)
     return out
+
+
+def _region_footprints(frame: pd.DataFrame) -> dict[tuple[str, str], tuple[float, float, float]]:
+    """Centre and 90th-percentile radius of every administrative region."""
+    footprints: dict[tuple[str, str], tuple[float, float, float]] = {}
+    usable = frame.loc[
+        frame["Coordinate_Eligible_For_Model"] & (frame["State_Match_Core"] != "")
+    ]
+    for key, group in usable.groupby(["Country_Match", "State_Match_Core"]):
+        latitudes = group["Latitude_Clean"].to_numpy(dtype=float)
+        longitudes = group["Longitude_Clean"].to_numpy(dtype=float)
+        centre_lat = float(np.median(latitudes))
+        centre_lon = float(np.median(longitudes))
+        radius = (
+            float(np.percentile(haversine_km(centre_lat, centre_lon, latitudes, longitudes), 90))
+            if len(group) > 1
+            else 0.0
+        )
+        footprints[(str(key[0]), str(key[1]))] = (centre_lat, centre_lon, radius)
+    return footprints
+
+
+def _regions_cover_same_ground(
+    a: _Side,
+    b: _Side,
+    footprints: dict[tuple[str, str], tuple[float, float, float]],
+    config: CleaningConfig,
+) -> bool:
+    """Whether two region labels describe the same piece of the map.
+
+    This is the test that separates two same-named cities in two jurisdictions
+    from one city filed under two spellings of its region.  Kansas City MO and
+    Kansas City KS sit in regions whose centres are 369 km apart with radii of
+    roughly 285 km each - clearly different ground.  Santiago's two records sit
+    in regions 16 km apart with radii under 40 km - the same ground, spelt
+    twice.  A much smaller region inside a much larger one (Manchester within
+    England) is a nested administrative level, also the same ground.
+    """
+    if a.country != b.country:
+        return False
+    if not a.region or not b.region or a.region == b.region:
+        return True
+    left = footprints.get((a.country, a.region))
+    right = footprints.get((b.country, b.region))
+    if left is None or right is None:
+        return True  # no geometry to contradict overlap
+    separation = float(haversine_km(left[0], left[1], right[0], right[1]))
+    radius_a, radius_b = left[2], right[2]
+    proximity = separation <= max(
+        config.region_coextent_floor_km,
+        config.region_coextent_proximity_factor * (radius_a + radius_b),
+    )
+    nested = (
+        min(radius_a, radius_b) <= config.region_nesting_size_factor * max(radius_a, radius_b)
+        and separation <= max(radius_a, radius_b)
+    )
+    return proximity or nested
 
 
 # ------------------------------------------------------------------- candidates
@@ -119,14 +202,16 @@ def _build_sides(frame: pd.DataFrame) -> list[_Side]:
             country=country,
             population=population,
             admin_total=bool(admin_total),
+            admin_class=str(admin_class),
         )
-        for compact, core, region, country, population, admin_total in zip(
+        for compact, core, region, country, population, admin_total, admin_class in zip(
             frame["City_Match_Compact"],
             frame["City_Match_Core"],
             frame["State_Match_Core"],
             frame["Country_Match"],
             populations,
             frame["Population_Possible_Administrative_Total"],
+            frame["Administrative_Unit_Class"],
         )
     ]
 
@@ -211,10 +296,24 @@ def _generate_candidates(
                 )
                 if distance <= config.parent_child_km:
                     add(parent_position, child_position, "parent_child_registry", distance)
+                    # The registry declares which record contains which; that
+                    # direction is authoritative and must survive to Stage 8.
+                    key = (
+                        min(parent_position, child_position),
+                        max(parent_position, child_position),
+                    )
+                    candidates[key]["parent_position"] = int(parent_position)
+                    candidates[key]["child_position"] = int(child_position)
+                    candidates[key]["relationship_source"] = (
+                        f"PARENT_CHILD_SETTLEMENTS[{country!r}, {parent!r}]"
+                    )
 
-    # 6. records nested inside a suspected administrative total
+    # 6. records nested inside an administrative unit that is not a settlement
     admin_positions = np.flatnonzero(
-        frame["Population_Possible_Administrative_Total"].to_numpy()
+        np.isin(
+            frame["Administrative_Unit_Class"].to_numpy(),
+            [ADMIN_CLASS_PURE_REGION, ADMIN_CLASS_UNRESOLVED],
+        )
     )
     for admin_position in admin_positions:
         same_country = np.flatnonzero(countries == countries[admin_position])
@@ -247,8 +346,28 @@ def _generate_candidates(
 def _classify(
     candidates: dict[tuple[int, int], dict],
     sides: list[_Side],
+    footprints: dict[tuple[str, str], tuple[float, float, float]],
     config: CleaningConfig,
 ) -> pd.DataFrame:
+    columns = [
+        "left_position",
+        "right_position",
+        "candidate_sources",
+        "distance_km",
+        "name_similarity",
+        "same_compact_name",
+        "same_region",
+        "regions_cover_same_ground",
+        "left_population",
+        "right_population",
+        "parent_position",
+        "child_position",
+        "relationship_source",
+        "Entity_Relationship",
+        "Population_Overlap_Status",
+        "classification_rationale",
+        "overlap_rationale",
+    ]
     rows = []
     for (left, right), meta in candidates.items():
         a, b = sides[left], sides[right]
@@ -257,9 +376,11 @@ def _classify(
             distance = float("nan")
         sources = ",".join(sorted(meta["sources"]))
         similarity = name_similarity(a.core, b.core)
+        same_ground = _regions_cover_same_ground(a, b, footprints, config)
         relationship, rationale = _relationship(
-            a, b, distance, sources, similarity, config
+            a, b, distance, sources, similarity, same_ground, config
         )
+        overlap, overlap_rationale = _overlap_status(a, b, relationship, same_ground)
         rows.append(
             {
                 "left_position": left,
@@ -271,33 +392,71 @@ def _classify(
                 "name_similarity": round(similarity, 4),
                 "same_compact_name": bool(a.compact and a.compact == b.compact),
                 "same_region": _same_region(a, b, config.region_similarity_ratio),
+                "regions_cover_same_ground": same_ground,
                 "left_population": a.population,
                 "right_population": b.population,
+                "parent_position": meta.get("parent_position"),
+                "child_position": meta.get("child_position"),
+                "relationship_source": meta.get("relationship_source", ""),
                 "Entity_Relationship": relationship,
+                "Population_Overlap_Status": overlap,
                 "classification_rationale": rationale,
+                "overlap_rationale": overlap_rationale,
             }
         )
-    pairs = pd.DataFrame(rows)
-    if pairs.empty:
-        pairs = pd.DataFrame(
-            columns=[
-                "left_position",
-                "right_position",
-                "candidate_sources",
-                "distance_km",
-                "name_similarity",
-                "same_compact_name",
-                "same_region",
-                "left_population",
-                "right_population",
-                "Entity_Relationship",
-                "classification_rationale",
-            ]
-        )
+    pairs = pd.DataFrame(rows, columns=columns)
     pairs["merge_decision"] = pairs["Entity_Relationship"].isin(
         config.merge_relationships
     )
     return pairs
+
+
+def _overlap_status(
+    a: _Side, b: _Side, relationship: str, same_ground: bool
+) -> tuple[str, str]:
+    """Decide whether two records' populations actually overlap.
+
+    Identity ambiguity is not evidence of population overlap.  Two records may
+    be impossible to tell apart by name and still count two independent
+    populations, which is the normal case for same-named cities in different
+    jurisdictions - exactly the polycentric structure the model exists to find.
+    """
+    if relationship in {REL_EXACT, REL_ALIAS, REL_ALT_LANGUAGE}:
+        return (
+            OVERLAP_DUPLICATE,
+            "Records resolved to one settlement; a single authoritative "
+            "population is kept.",
+        )
+    if relationship in {REL_PARENT_CHILD, REL_NESTED_ADMIN}:
+        return (
+            OVERLAP_NESTED,
+            "One record's population is contained inside the other's geography.",
+        )
+    if relationship == REL_AMBIGUOUS:
+        if same_ground:
+            return (
+                OVERLAP_UNRESOLVED,
+                "Both records describe the same ground under different labels, "
+                "so their populations probably overlap; identity is unresolved.",
+            )
+        return (
+            OVERLAP_INDEPENDENT,
+            "Same or similar name, but the two administrative regions cover "
+            "different ground, so both populations are counted.",
+        )
+    if relationship == REL_CO_LOCATED:
+        return (
+            OVERLAP_INDEPENDENT,
+            "Distinct settlements sharing a rounded coordinate; two valid "
+            "municipalities may share one urban area.",
+        )
+    if relationship == REL_ADJACENT and a.compact and a.compact == b.compact:
+        return (
+            OVERLAP_INDEPENDENT,
+            "Same name in regions that cover different ground - distinct "
+            "neighbouring municipalities, both counted.",
+        )
+    return (OVERLAP_NOT_APPLICABLE, "")
 
 
 def _same_region(a: _Side, b: _Side, ratio: float = 0.85) -> bool:
@@ -335,6 +494,7 @@ def _relationship(
     distance: float,
     sources: str,
     similarity: float,
+    same_ground: bool,
     config: CleaningConfig,
 ) -> tuple[str, str]:
     same_country = a.country == b.country
@@ -342,17 +502,17 @@ def _relationship(
     same_region = _same_region(a, b, config.region_similarity_ratio)
     finite = distance == distance
 
-    if (a.admin_total or b.admin_total) and same_country and finite:
-        if distance <= config.admin_nested_km:
-            return (
-                REL_NESTED_ADMIN,
-                "One side is a suspected administrative total containing the other.",
-            )
     if "parent_child_registry" in sources:
         return (
             REL_PARENT_CHILD,
             "Declared parent settlement / constituent district relationship.",
         )
+    if (a.admin_total or b.admin_total) and same_country and finite:
+        if distance <= config.admin_nested_km:
+            return (
+                REL_NESTED_ADMIN,
+                "One side is an administrative unit containing the other.",
+            )
     if same_name and same_country and same_region and finite and distance <= config.exact_duplicate_km:
         return (
             REL_EXACT,
@@ -364,8 +524,17 @@ def _relationship(
                 REL_ALIAS,
                 "Equivalent name in the same region with consistent population.",
             )
+        if not same_region and not same_ground:
+            # Same name, genuinely different jurisdictions: Kansas City MO and
+            # Kansas City KS, Bristol VA and Bristol TN. Distinct municipalities
+            # of a polycentric urban area, and both belong in local mass.
+            return (
+                REL_ADJACENT,
+                "Identical name but the two regions cover different ground; "
+                "treated as distinct neighbouring municipalities.",
+            )
         reason = (
-            "different administrative region"
+            "the two region labels cover the same ground"
             if not same_region
             else "populations differ by more than the alias ratio"
         )
@@ -475,10 +644,11 @@ def _apply_overlaps(
         dtype=float, na_value=-1.0
     )
 
-    # 1. Unresolved same-name overlaps: keep one authoritative population.
+    # 1. Unresolved overlaps: two records covering the same ground under
+    #    different labels. Only these lose mass, and only the non-authoritative
+    #    member. Pairs classified Independent_Populations never reach here.
     unresolved = pairs.loc[
-        (pairs["Entity_Relationship"] == REL_AMBIGUOUS)
-        & pairs["same_compact_name"]
+        (pairs["Population_Overlap_Status"] == OVERLAP_UNRESOLVED)
         & (pairs["left_population"] > 0)
         & (pairs["right_population"] > 0)
     ]
@@ -496,12 +666,18 @@ def _apply_overlaps(
                 out.loc[position, "Population_Status"] = "Suspected_Duplicate_Count"
                 suppressed += 1
 
-    # 2. Parent / child settlements: the child population sits inside the parent.
+    # 2. Parent / child settlements. The registry declares which record contains
+    #    which; that direction is authoritative, because a constituent district
+    #    can report a larger number than its parent when the two figures come
+    #    from different boundary definitions or census years.
     nested_children = 0
-    for _, row in pairs.loc[pairs["Entity_Relationship"] == REL_PARENT_CHILD].iterrows():
-        left, right = int(row["left_position"]), int(row["right_position"])
-        child = left if population[left] < population[right] else right
-        parent = right if child == left else left
+    parent_child = pairs.loc[pairs["Entity_Relationship"] == REL_PARENT_CHILD]
+    for _, row in parent_child.iterrows():
+        declared_child = row.get("child_position")
+        declared_parent = row.get("parent_position")
+        if pd.isna(declared_child) or pd.isna(declared_parent):
+            continue
+        child, parent = int(declared_child), int(declared_parent)
         out.loc[child, "Population_Double_Count_Risk"] = True
         out.loc[child, "Population_Possible_Nested_Geography"] = True
         out.loc[child, "Population_Status"] = "Suspected_Nested_Count"
@@ -533,16 +709,19 @@ def _apply_overlaps(
         stage=5,
         rule_id="S5.09",
         decision=(
-            f"{suppressed} record(s) lost population-mass eligibility to unresolved "
-            f"same-name overlap, {nested_children} to parent/child nesting and "
-            f"{len(admin_positions)} to administrative containment."
+            f"{suppressed} record(s) lost population-mass eligibility to an "
+            f"unresolved overlap, {nested_children} to declared parent/child "
+            f"nesting and {len(admin_positions)} to administrative containment; "
+            f"{int((out['Population_Overlap_Status'] == OVERLAP_INDEPENDENT).sum()) if 'Population_Overlap_Status' in out else 0} "
+            "record(s) were confirmed to hold independent populations."
         ),
         rationale=(
-            "Roadmap 5 population-aggregation policy: overlapping populations are "
-            "never summed. One authoritative record keeps the population and the "
-            "rest stay in the dataset as assignable nodes."
+            "Identity ambiguity is not evidence of population overlap. Mass is "
+            "suppressed only where the geography says two records cover the same "
+            "ground, or where containment is declared; same-named cities in "
+            "regions that cover different ground both keep their population."
             if config.suppress_unresolved_overlap_mass
-            else "Variant setting keeps overlapping populations in local mass."
+            else "Variant setting keeps unresolved overlapping populations in mass."
         ),
         rows_affected=int(out["Population_Double_Count_Risk"].sum()),
     )
@@ -570,6 +749,23 @@ def _summarise_relationships(frame: pd.DataFrame, pairs: pd.DataFrame) -> pd.Dat
 
     out["Entity_Relationship"] = np.asarray(RELATIONSHIP_PRECEDENCE, dtype=object)[best]
     relationship = out["Entity_Relationship"].to_numpy()
+
+    overlap_rank = {name: index for index, name in enumerate(OVERLAP_PRECEDENCE)}
+    best_overlap = np.full(len(out), len(OVERLAP_PRECEDENCE) - 1, dtype=int)
+    if not pairs.empty:
+        positions = np.concatenate(
+            [
+                pairs["left_position"].to_numpy(dtype=int),
+                pairs["right_position"].to_numpy(dtype=int),
+            ]
+        )
+        overlap_ranks = np.tile(
+            pairs["Population_Overlap_Status"].map(overlap_rank).to_numpy(dtype=int), 2
+        )
+        np.minimum.at(best_overlap, positions, overlap_ranks)
+    out["Population_Overlap_Status"] = np.asarray(OVERLAP_PRECEDENCE, dtype=object)[
+        best_overlap
+    ]
     out["Duplicate_Candidate"] = candidate
     for name in RELATIONSHIP_PRECEDENCE[:-1]:
         out[name] = relationship == name
@@ -620,6 +816,7 @@ def _write_artifacts(
                 "Country_Display",
                 "Duplicate_Group_ID",
                 "Entity_Relationship",
+                "Population_Overlap_Status",
                 "Duplicate_Candidate",
                 "Primary_Model_Node",
                 "Alias_Record",
@@ -664,6 +861,7 @@ def _write_artifacts(
                 "Population_Raw",
                 "Population_Status",
                 "Entity_Relationship",
+                "Population_Overlap_Status",
                 "Duplicate_Group_ID",
             ],
         ],

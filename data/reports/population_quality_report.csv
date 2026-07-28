@@ -1,9 +1,11 @@
 population_status,records,share
-Valid_Positive,24033,0.9458
+Valid_Positive,24036,0.9459
 Zero_Reported,1351,0.0532
-Suspected_Administrative_Total,26,0.001
+Suspected_Administrative_Total,23,0.0009
 Population_Zero,1351,0.0532
 Population_Unknown,1351,0.0532
 Population_Extreme,917,0.0361
-Population_Possible_Administrative_Total,26,0.001
-Population_Eligible_For_Model,24033,0.9458
+Administrative_Unit_Candidate,26,0.001
+Population_Possible_Administrative_Total,23,0.0009
+Boundary_Definition_Warning,2,0.0001
+Population_Eligible_For_Model,24036,0.9459

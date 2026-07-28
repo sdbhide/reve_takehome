@@ -12,9 +12,16 @@ import numpy as np
 import pandas as pd
 
 from ..config import CleaningConfig
-from ..geo import distance_to_grid_degrees
+from ..geo import distance_to_grid_degrees, haversine_km
 from ..io_utils import Artifacts
 from ..normalize import decimal_places
+from ..reference import (
+    ADMIN_CLASS_CITY_REGION,
+    ADMIN_CLASS_NONE,
+    ADMIN_CLASS_PURE_REGION,
+    ADMIN_CLASS_UNRESOLVED,
+    ADMINISTRATIVE_UNIT_OVERRIDES,
+)
 from ..registry import DecisionLog
 
 STATUS_VALID = "Valid_Positive"
@@ -46,24 +53,30 @@ def run(
     out["Population_Zero"] = zero
     out["Population_Unknown"] = zero | missing | invalid
 
-    # ------------------------------------------ suspected administrative totals
+    # -------------------------------------------- administrative unit taxonomy
     on_round_grid = _on_round_grid(out, config)
     coarse = _coarse_coordinates(out, config)
     large = population.fillna(0).to_numpy() >= config.admin_total_min_population
-    # Either the name says "administrative unit", or the record sits on a round
-    # coordinate grid node while also repeating its region name or carrying a
-    # rounded coordinate - the signature of a regional centroid.
-    admin_total = out["Administrative_Name_Pattern"].to_numpy() & large
-    admin_total |= (
-        on_round_grid
-        & large
-        & (out["Region_Repeats_City"].to_numpy() | coarse)
-    )
-    admin_total &= valid
-    status[admin_total] = STATUS_ADMIN
+    # Name evidence, or a record sitting on a round coordinate grid node while
+    # also repeating its region name or carrying a rounded coordinate, only
+    # makes a record a *candidate*: the classification below decides what it is.
+    candidate = out["Administrative_Name_Pattern"].to_numpy() & large
+    candidate |= on_round_grid & large & (out["Region_Repeats_City"].to_numpy() | coarse)
+    candidate &= valid
 
-    out["Population_Possible_Administrative_Total"] = admin_total
+    unit_class, rationale = _classify_administrative_units(out, candidate, config)
+    out["Administrative_Unit_Class"] = unit_class
+    out["Administrative_Unit_Rationale"] = rationale
+    out["Administrative_Unit_Candidate"] = candidate
+    out["Boundary_Definition_Warning"] = unit_class == ADMIN_CLASS_CITY_REGION
     out["Population_On_Round_Grid"] = on_round_grid
+
+    # The roadmap's flag name is kept, but it now means "this record's
+    # population describes an administrative area rather than a settlement",
+    # which a declared metro-relevant city-region is not.
+    admin_total = np.isin(unit_class, [ADMIN_CLASS_PURE_REGION, ADMIN_CLASS_UNRESOLVED])
+    status[admin_total] = STATUS_ADMIN
+    out["Population_Possible_Administrative_Total"] = admin_total
 
     # ------------------------------------------------------ extreme values
     out["Population_Extreme"] = _extreme_mask(out, config, valid)
@@ -105,18 +118,28 @@ def run(
         stage=3,
         rule_id="S3.04",
         decision=(
-            f"{int(admin_total.sum())} record(s) classed as suspected "
-            "administrative totals."
+            f"{int(candidate.sum())} administratively suspicious record(s) "
+            "classified: "
+            + ", ".join(
+                f"{int((unit_class == name).sum())} {name}"
+                for name in (
+                    ADMIN_CLASS_PURE_REGION,
+                    ADMIN_CLASS_CITY_REGION,
+                    ADMIN_CLASS_UNRESOLVED,
+                )
+            )
+            + f", {int((candidate & (unit_class == ADMIN_CLASS_NONE)).sum())} "
+            "returned to ordinary settlements."
         ),
         rationale=(
-            "Either the name explicitly denotes an administrative unit, or the "
-            "record repeats its region name, carries a population of at least "
-            f"{config.admin_total_min_population:,}, and sits within "
-            f"{config.centroid_grid_tolerance_degrees} degrees of a "
-            f"{config.centroid_grid_degrees}-degree grid node - the signature of a "
-            "region centroid rather than a settlement."
+            "Name patterns and rounded coordinates raise candidates; the class "
+            "is decided by declared overrides and by the settlement structure "
+            f"within {config.admin_structure_km:.0f} km. A pure region total "
+            "loses anchor and mass eligibility, a declared city-region keeps "
+            "both with a boundary-definition warning, and an unresolved unit "
+            "follows the conservative default until reviewed."
         ),
-        rows_affected=int(admin_total.sum()),
+        rows_affected=int(candidate.sum()),
     )
     log.record(
         stage=3,
@@ -142,6 +165,83 @@ def _on_round_grid(frame: pd.DataFrame, config: CleaningConfig) -> np.ndarray:
         near_lat = distance_to_grid_degrees(latitude, grid) <= tolerance
         near_lon = distance_to_grid_degrees(longitude, grid) <= tolerance
     return np.nan_to_num(near_lat & near_lon, nan=False).astype(bool)
+
+
+def _classify_administrative_units(
+    frame: pd.DataFrame, candidate: np.ndarray, config: CleaningConfig
+) -> tuple[np.ndarray, np.ndarray]:
+    """Sort administratively suspicious records into the Stage 3 taxonomy.
+
+    A broad municipal population is not disqualifying on its own: a
+    consolidated municipality or capital district can be the only record
+    representing a major metropolitan anchor.  The evidence used, in order:
+
+    1. an explicit administrative name ("estado de", "... province");
+    2. a declared decision in ``ADMINISTRATIVE_UNIT_OVERRIDES``;
+    3. the settlement structure around the coordinate - a record already
+       surrounded by at least its own population is an ordinary city inside a
+       metro, while one with no neighbouring population at all is a
+       territorial centroid;
+    4. otherwise the record stays ``Unresolved_Geographic_Unit`` for review.
+    """
+    unit_class = np.full(len(frame), ADMIN_CLASS_NONE, dtype=object)
+    rationale = np.full(len(frame), "", dtype=object)
+    if not candidate.any():
+        return unit_class, rationale
+
+    latitude = frame["Latitude_Numeric"].to_numpy(dtype=float)
+    longitude = frame["Longitude_Numeric"].to_numpy(dtype=float)
+    population = frame["Population_Numeric"].fillna(0).to_numpy(dtype=float)
+    countries = frame["Country_Match"].to_numpy()
+    cities = frame["City_Match"].to_numpy()
+    name_pattern = frame["Administrative_Name_Pattern"].to_numpy()
+
+    for position in np.flatnonzero(candidate):
+        override = ADMINISTRATIVE_UNIT_OVERRIDES.get(
+            (countries[position], cities[position])
+        )
+        if override is not None:
+            unit_class[position], rationale[position] = override
+            continue
+        if name_pattern[position]:
+            unit_class[position] = ADMIN_CLASS_PURE_REGION
+            rationale[position] = "Name explicitly denotes an administrative unit."
+            continue
+
+        distances = haversine_km(
+            latitude[position], longitude[position], latitude, longitude
+        )
+        near = (
+            (np.nan_to_num(distances, nan=np.inf) <= config.admin_structure_km)
+            & (countries == countries[position])
+        )
+        near[position] = False
+        neighbour_population = float(population[near].sum())
+
+        if neighbour_population >= (
+            config.admin_embedded_population_ratio * population[position]
+        ):
+            unit_class[position] = ADMIN_CLASS_NONE
+            rationale[position] = (
+                f"Embedded in {neighbour_population:,.0f} people of neighbouring "
+                f"settlement within {config.admin_structure_km:.0f} km; this is a "
+                "municipality inside a metro, not a regional total."
+            )
+        elif neighbour_population == 0.0:
+            unit_class[position] = ADMIN_CLASS_PURE_REGION
+            rationale[position] = (
+                f"No neighbouring population at all within "
+                f"{config.admin_structure_km:.0f} km; the coordinate is a "
+                "territorial centroid rather than a settlement."
+            )
+        else:
+            unit_class[position] = ADMIN_CLASS_UNRESOLVED
+            rationale[position] = (
+                f"Administratively suspicious but supported by "
+                f"{neighbour_population:,.0f} nearby people; needs review before "
+                "its population is trusted or discarded."
+            )
+    return unit_class, rationale
 
 
 def _coarse_coordinates(frame: pd.DataFrame, config: CleaningConfig) -> np.ndarray:
@@ -213,7 +313,9 @@ def _status_report(frame: pd.DataFrame) -> pd.DataFrame:
                 "Population_Zero",
                 "Population_Unknown",
                 "Population_Extreme",
+                "Administrative_Unit_Candidate",
                 "Population_Possible_Administrative_Total",
+                "Boundary_Definition_Warning",
                 "Population_Eligible_For_Model",
             )
         ]
@@ -254,14 +356,15 @@ def _extreme_table(frame: pd.DataFrame) -> pd.DataFrame:
         "Population_Raw",
         "Population_Status",
         "Population_Extreme",
+        "Administrative_Unit_Class",
+        "Administrative_Unit_Rationale",
         "Population_Possible_Administrative_Total",
         "Population_On_Round_Grid",
         "Region_Repeats_City",
         "Administrative_Name_Pattern",
     ]
     table = frame.loc[
-        frame["Population_Extreme"]
-        | frame["Population_Possible_Administrative_Total"],
+        frame["Population_Extreme"] | frame["Administrative_Unit_Candidate"],
         columns,
     ].copy()
     return table.sort_values(

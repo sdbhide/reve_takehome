@@ -170,9 +170,18 @@ RULES: tuple[CleaningRule, ...] = (
     CleaningRule(
         "S3.04", 3, "Population_Possible_Administrative_Total",
         "Population looks like a region total", "high", "flag+exclude_mass",
-        "Administrative naming or a round-grid centroid coordinate combined with a "
-        "large population. Excluded from anchor detection, local mass and labels "
-        "until verified as a settlement-level value.",
+        "Name patterns and rounded coordinates raise a candidate; the class is "
+        "then decided by declared overrides and by the settlement structure "
+        "around the coordinate. A Pure_Administrative_Region_Total and an "
+        "Unresolved_Geographic_Unit lose anchor, mass and label eligibility; a "
+        "declared Metro_Relevant_City_Region keeps them.",
+    ),
+    CleaningRule(
+        "S3.08", 3, "Boundary_Definition_Warning",
+        "Population uses a broad municipal boundary", "medium", "flag+review",
+        "Set on a declared metro-relevant city-region. The record keeps its "
+        "anchor and mass eligibility because it is the only representation of "
+        "that metro, but its population covers more than the built-up area.",
     ),
     CleaningRule(
         "S3.05", 3, "Population_Possible_Duplicate",
@@ -231,10 +240,12 @@ RULES: tuple[CleaningRule, ...] = (
         "than a settlement location.",
     ),
     CleaningRule(
-        "S4.08", 4, "Possible_Country_Mismatch",
+        "S4.08", 4, "Country_Centroid_Plausibility_Flag",
         "Record far from the centre of its stated country", "low", "flag+review",
-        "Screening heuristic only; no boundary data is used in this version, so it "
-        "never changes eligibility.",
+        "A weak plausibility screen, not boundary validation: it compares a "
+        "record with the median coordinate of its own country and skips "
+        "countries with dispersed territories. Zero flags would not mean country "
+        "assignments are verified, and the flag never changes eligibility.",
     ),
     CleaningRule(
         "S4.09", 4, "Coordinate_Eligible_For_Model", "Coordinates usable for distance",

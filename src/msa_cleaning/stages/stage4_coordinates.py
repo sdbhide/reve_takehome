@@ -111,7 +111,11 @@ def run(
     )
 
     # -------------------------------------------- country plausibility screen
-    out["Possible_Country_Mismatch"] = _country_outliers(out, config)
+    # A weak sanity screen, not boundary validation: it compares each record
+    # with the median coordinate of its own country and skips countries with
+    # dispersed territories entirely. Zero flags here does not mean country
+    # assignments were verified.
+    out["Country_Centroid_Plausibility_Flag"] = _country_outliers(out, config)
     out["Possible_Region_Mismatch"] = np.zeros(len(out), dtype=bool)
 
     # ------------------------------------------------------------- reporting
@@ -130,7 +134,7 @@ def run(
         "geographic_mismatch_review.csv",
         _subset(
             out,
-            (out["Possible_Country_Mismatch"] | out["Possible_Region_Centroid"]).to_numpy(),
+            (out["Country_Centroid_Plausibility_Flag"] | out["Possible_Region_Centroid"]).to_numpy(),
         ),
     )
 
@@ -209,7 +213,7 @@ def _quality_report(frame: pd.DataFrame) -> pd.DataFrame:
         "Exact_Coordinate_Duplicate",
         "Low_Coordinate_Precision",
         "Possible_Region_Centroid",
-        "Possible_Country_Mismatch",
+        "Country_Centroid_Plausibility_Flag",
         "Coordinate_Eligible_For_Model",
     )
     rows = [
@@ -246,6 +250,6 @@ def _subset(frame: pd.DataFrame, mask: np.ndarray) -> pd.DataFrame:
         "Population_Status",
         "Exact_Coordinate_Duplicate",
         "Possible_Region_Centroid",
-        "Possible_Country_Mismatch",
+        "Country_Centroid_Plausibility_Flag",
     ]
     return frame.loc[mask, [c for c in columns if c in frame.columns]].copy()

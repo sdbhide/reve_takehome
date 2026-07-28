@@ -15,14 +15,14 @@ The algorithm will strictly rely on geospatial and demographic dimensions.
 *   **Longitude:** X-coordinate for spatial distance calculations.
 *   **Population:** The mass variable used to calculate density and gravitational pull.
 
-*Note: The **Traditional MSA** column will be carried through the pipeline but is strictly excluded as an input feature. It is reserved exclusively for post-modelling US validation and benchmarking.*
+*Note: The **Traditional MSA** column will be carried through the pipeline but is strictly excluded as an input feature. It is reserved exclusively for post-modelling US validation and benchmarking, and even there it is a higher-confidence reference rather than ground truth.*
 
 ## 4. Expected Outputs
 The pipeline will output a categorized and labeled dataset with the following derivations:
 *   **Classification:** Boolean or categorical flag indicating Metro vs. Non-Metro.
 *   **Assigned Metro ID:** A unique identifier for the generated cluster.
 *   **Human-Readable Metro Label:** Programmatically generated string (e.g., "Chicago-Naperville MSA").
-*   **Assignment Confidence:** A continuous score evaluating the strength of a city's gravitational bind to its assigned core (based on distance and population).
+*   **Assignment Confidence:** A continuous score evaluating the strength of a city's bind to its assigned core, based on the core's mass, the distance between them, and the margin over the next-strongest core.
 
 ### Required Final CSV Columns
 As per the assignment requirements, the final output will contain:
@@ -37,9 +37,16 @@ As per the assignment requirements, the final output will contain:
 ## 5. Modelling Stages
 
 ### Stage 1: Clean and Validate Records
-*   Standardize geographic strings (e.g., lowercasing, stripping whitespace, handling special characters).
-*   Handle missing or zero-population values (imputation or removal).
-*   Verify Latitude and Longitude bounds (e.g., Lat between -90 and 90, Lon between -180 and 180).
+
+Delivered by the cleaning pipeline in this repository (`MSA_Data_Cleaning_Roadmap.md`, `src/msa_cleaning/`). The modelling phase consumes `data/processed/msa_model_nodes.csv` and makes no further data decisions of its own. What arrives is:
+
+*   Standardized geographic strings in three forms - raw, display and matching.
+*   Zero and missing populations recorded as *unknown* rather than imputed or removed, and excluded from mass while remaining assignable.
+*   Verified coordinate bounds, measured coordinate precision, and administrative centroids flagged.
+*   Per-function eligibility flags, so the model never has to re-decide what a zero population or a duplicated city means: `Eligible_For_Anchor_Detection`, `Eligible_For_Local_Mass`, `Eligible_For_Metro_Assignment`, `Eligible_For_Metro_Label`, `Eligible_For_Validation`.
+*   `Population_Overlap_Status` and `Administrative_Unit_Class`, which say *why* a record may or may not carry mass.
+
+Load it through `msa_cleaning.model_input`; `model_features()` returns the only columns permitted as model inputs.
 
 ### Stage 2: Identify Candidate Metropolitan Cores
 
@@ -49,11 +56,11 @@ Metropolitan cores will be identified using a combination of settlement populati
 
 For each city, calculate the total population represented by settlements within multiple distance bands, such as 15, 30, and 50 miles. Nearby cities may be weighted using a distance-decay function so that closer population contributes more strongly than population near the edge of the search area.
 
-[
-LocalMass_i = \sum_j Population_j \cdot e^{-d_{ij}/s}
-]
+$$LocalMass_i = \sum_{j} Population_j \cdot e^{-d_{ij}/s}$$
 
-where (d_{ij}) is the Haversine distance between cities (i) and (j), and (s) controls the rate of distance decay.
+where $d_{ij}$ is the Haversine distance between cities $i$ and $j$, and $s$ controls the rate of distance decay.
+
+Only nodes flagged `Eligible_For_Local_Mass` in the cleaned input contribute to this sum. That flag already excludes unknown populations, administrative-region totals, and populations counted elsewhere, so no de-duplication is needed here.
 
 **Regional Prominence**
 
@@ -84,24 +91,50 @@ The resulting anchors may include nearby primary and secondary centers. These wi
 *   Merge these adjacent cores into a single, polycentric anchor hub to prevent the artificial fracturing of continuous urban zones.
 
 ### Stage 4: Assign Surrounding Cities (Spokes)
-*   Implement a Population-Weighted Gravity Model.
-*   For every non-anchor city, compute the gravitational pull exerted by all nearby cores: 
-    $$Gravity = rac{Population_{core} \cdot Population_{city}}{Distance^2}$$
-*   Assign the city to the Metropolitan Core that exerts the maximum gravitational force.
+
+*   For every non-anchor city, compute the attraction exerted by each nearby core:
+
+    $$Attraction_{ic} = \frac{CoreMass_c}{f(Distance_{ic})}$$
+
+    where $CoreMass_c$ is the merged mass of hub $c$ from Stage 3 and $f$ is a distance-decay function; inverse square, $Distance^2$, is the natural starting point.
+
+*   Assign the city to the core with the maximum attraction.
+
+*   **The spoke's own population is deliberately absent from this expression.** For a given city it is constant across every candidate core, so it cannot change which core wins - but including it would make the score zero for every settlement whose population is unknown. Cleaning keeps those records precisely so they can still be placed geographically: 25,385 nodes are assignment-eligible while only 23,913 carry usable population. All of them must receive a metro or non-metro result.
+
+*   Spoke population remains useful *after* assignment - for aggregate cluster population, for weighting evaluation metrics, and for interpreting assignment confidence.
 
 ### Stage 5: Leave Weakly Connected Cities as Non-Metro
-*   Establish a minimum gravitational threshold or maximum absolute distance constraint (e.g., maximum commutable distance of 75 miles).
-*   If a city's maximum gravitational pull falls below the threshold (or the nearest core is too far away), abort the assignment.
+*   Establish a minimum attraction threshold or a maximum absolute distance constraint (e.g., maximum commutable distance of 75 miles).
+*   If a city's maximum attraction falls below the threshold, or the nearest core is too far away, abort the assignment.
 *   Tag these isolated records explicitly as "Non-Metro".
+*   Apply this to every assignment-eligible node, including those with unknown population.
 
 ### Stage 6: Generate Labels
 *   For each fully formed MSA cluster, rank the constituent cities by Population in descending order.
+*   Use only cities flagged `Eligible_For_Metro_Label`; that flag already excludes unknown populations, administrative units and placeholder names, so a cluster is never named after a record that cannot represent a settlement.
 *   Concatenate the names of the top 1 to 3 most populous cities.
 *   Append "MSA" to the string (e.g., "New York-Newark MSA") and map this label back to all cities within the cluster's ID.
 
 ### Stage 7: Evaluate and Tune the Results
-*   **Validation:** Compare the US subset of our generated clusters against the `Traditional MSA` column to gauge alignment.
-*   **Hyperparameter Tuning:** Iteratively tune the parameters to optimize the output:
-    *   The Modified Z-score threshold (e.g., shifting from 1 to 1.5 if MSAs are too fragmented).
-    *   The fixed search radius for local density.
-    *   The distance/gravity cutoff for non-metro assignment.
+
+**Validation.** Comparison against the `Traditional MSA` column is one input, not the objective:
+
+*   Compare the US subset of the generated clusters against the higher-confidence benchmark subset produced by cleaning (`us_higher_confidence_benchmark.csv`).
+*   Treat that subset as higher confidence, not ground truth. It has been screened for non-US labels and for labels naming a state the record is not in, but it cannot detect a wrong match inside the correct state, a stale MSA definition, or an incorrect non-metro label.
+*   Add a small set of **manually reviewed case studies** - a few large polycentric metros, a few isolated small cities, and a few known cross-border pairs - and inspect them directly.
+*   Report structural metrics that do not depend on the benchmark at all: cluster count and size distribution, share of population assigned versus non-metro, maximum spoke distance, and the stability of the results across the cleaning sensitivity variants.
+
+**Hyperparameter tuning.** The parameters that actually exist in Stages 2 to 5:
+
+*   *Local mass:* the distance bands and the decay scale $s$.
+*   *Anchor eligibility:* the absolute minimum settlement population and the absolute minimum catchment population.
+*   *Regional prominence:* how much stronger a neighbour must be before a city becomes a secondary rather than a primary core.
+*   *Anchor score:* the weights on transformed settlement population, local mass and prominence, and the score threshold.
+*   *Core merging:* the maximum distance between cores that may form one polycentric hub, and any continuity requirement between them.
+*   *Assignment:* the distance-decay form $f$, the maximum commutable distance, and the minimum attraction threshold.
+*   *Confidence:* the margin between the strongest and second-strongest core at which an assignment is called uncertain.
+
+Country-relative percentiles should only be used where `Country_Relative_Statistics_Eligible` is true (56 of 215 countries in the current sample); elsewhere the absolute thresholds carry the decision.
+
+**Stability.** Rerun the chosen parameters against the cleaning sensitivity variants. A metro structure that changes materially between `baseline`, `strict_population` and `inclusive_population` is a signal that a cleaning assumption needs review rather than that the model needs more tuning.
