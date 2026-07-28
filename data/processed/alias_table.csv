@@ -1,0 +1,26 @@
+Source_Record_ID,Mapped_To_Source_Record_ID,Duplicate_Group_ID,City_Display,City_Match,State_Display,Country_Display,Population_Raw
+SRC-0000381,SRC-0000786,DUP-000001,Moody a F B,moody a f b,Georgia,United States,886
+SRC-0001973,SRC-0026382,DUP-000003,Netanya,netanya,Central,Israel,217244
+SRC-0002404,SRC-0010596,DUP-000004,Großostheim,grossostheim,Bavaria,Germany,16346
+SRC-0002466,SRC-0019695,DUP-000005,Weißenfels,weissenfels,Saxony Anhalt,Germany,29792
+SRC-0003321,SRC-0027446,DUP-000006,Weißenhorn,weissenhorn,Bavaria,Germany,13377
+SRC-0004144,SRC-0014492,DUP-000007,Jaffna,jaffna,Northern,Sri Lanka,88138
+SRC-0004629,SRC-0011556,DUP-000008,Petionville,petionville,Ouest,Haiti,283052
+SRC-0006606,SRC-0025377,DUP-000010,The Bronx,the bronx,New York,United States,1385108
+SRC-0007104,SRC-0008108,DUP-000011,Barranca,barranca,Lima Region,Peru,46290
+SRC-0013079,SRC-0018296,DUP-000016,Mek Ele,mek ele,Tigray,Ethiopia,215546
+SRC-0014889,SRC-0028967,DUP-000019,Ramla,ramla,Central District,Israel,63860
+SRC-0016028,SRC-0011922,DUP-000014,Huacho,huacho,Lima Region,Peru,54545
+SRC-0017596,SRC-0005653,DUP-000009,Rehovot,rehovot,Central,Israel,132671
+SRC-0018490,SRC-0030244,DUP-000020,Karmiel,karmiel,Northern,Israel,45300
+SRC-0021767,SRC-0007497,DUP-000012,Unterschleißheim,unterschleissheim,Bavaria,Germany,25567
+SRC-0022249,SRC-0024477,DUP-000023,Białystok,bialystok,Podlasie,Poland,291855
+SRC-0022964,SRC-0026067,DUP-000024,Valdivia,valdivia,Los Rios Region,Chile,133419
+SRC-0024945,SRC-0021799,DUP-000022,Morelia,morelia,Michoacan,Mexico,597511
+SRC-0027019,SRC-0012418,DUP-000015,Yavne,yavne,Central,Israel,0
+SRC-0028450,SRC-0001804,DUP-000002,Wil,wil,Saint Gallen,Switzerland,16808
+SRC-0028623,SRC-0024396,DUP-000025,I Stanbul,i stanbul,Istanbul,Turkey,14160467
+SRC-0029096,SRC-0014638,DUP-000017,Gießen,giessen,Hesse,Germany,74411
+SRC-0029743,SRC-0014717,DUP-000018,Rahimyar Khan,rahimyar khan,Punjab,Pakistan,353203
+SRC-0030680,SRC-0010241,DUP-000013,Matamoros,matamoros,Coahuila de Zaragoza,Mexico,48511
+SRC-0031663,SRC-0020653,DUP-000021,Lod,lod,Central,Israel,75700

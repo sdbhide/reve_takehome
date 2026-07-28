@@ -1,0 +1,9 @@
+source_column,description,type,modelling_use
+Unnamed: 0,Positional index inherited from the upstream extract.,integer,"Metadata only - retained as Source_Index_Raw, never a feature."
+city,"Settlement name, supplied lowercased and ASCII folded.",string,"Identity, duplicate matching and metro labelling."
+state,"Administrative region (state, province, county, region...).",string,"Labelling, geographic grouping, duplicate evidence."
+country,Country or territory name.,string,National baselines and country-relative statistics.
+latitude,"Decimal degrees, WGS84 assumed.",float,Haversine distance for local mass and gravity.
+longitude,"Decimal degrees, WGS84 assumed.",float,Haversine distance for local mass and gravity.
+population,Reported settlement population; 0 is used for unknown.,integer,Mass variable for anchor detection and gravity.
+msa,Traditional US MSA / non-metropolitan-area label.,string,VALIDATION ONLY - quarantined from all model features.

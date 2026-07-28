@@ -1,0 +1,13 @@
+check,records,share
+Missing_Coordinates,0,0.0
+Invalid_Latitude,0,0.0
+Invalid_Longitude,0,0.0
+Zero_Zero_Coordinates,0,0.0
+Exact_Coordinate_Duplicate,6,0.0002
+Low_Coordinate_Precision,499,0.0196
+Possible_Region_Centroid,24,0.0009
+Possible_Country_Mismatch,0,0.0
+Coordinate_Eligible_For_Model,25410,1.0
+Precision_High,23412,0.9214
+Precision_Medium,1499,0.059
+Precision_Low,499,0.0196
