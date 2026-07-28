@@ -36,6 +36,7 @@ __all__ = [
     "default_model_node_path",
     "load_model_nodes",
     "load_crosswalk",
+    "load_standardized_records",
     "model_features",
     "anchor_candidates",
     "local_mass_nodes",
@@ -137,6 +138,26 @@ def load_crosswalk(
         suffix = "" if variant == "baseline" else f"__{variant}"
         path = DEFAULT_PROCESSED_DIR / f"source_to_node_crosswalk{suffix}.csv"
     return _read_csv(Path(path))
+
+
+def load_standardized_records(
+    path: Path | str | None = None, variant: str = "baseline"
+) -> pd.DataFrame:
+    """Load every source record with its raw values and cleaning flags.
+
+    The model works on settlement nodes, but the delivered file needs one row
+    per *source* record - including the aliases that were merged away - so the
+    raw city, coordinates and population of each original row are needed too.
+    """
+    if path is None:
+        suffix = "" if variant == "baseline" else f"__{variant}"
+        path = DEFAULT_PROCESSED_DIR / f"standardized_records{suffix}.csv"
+    resolved = Path(path)
+    if not resolved.exists():
+        raise FileNotFoundError(
+            f"{resolved} not found - run `python run_cleaning.py` first."
+        )
+    return _read_csv(resolved)
 
 
 def model_features(nodes: pd.DataFrame) -> pd.DataFrame:

@@ -11,11 +11,11 @@ QA-POP-01,population,No negative population enters the model.,True,pass,blocking
 QA-POP-02,population,Every record carries an explicit population status.,True,pass,blocking,5 distinct statuses.
 QA-POP-03,population,No unknown population contributes to local mass.,True,pass,blocking,0 violations.
 QA-POP-04,population,No knowingly duplicated population contributes to local mass.,True,pass,high,0 overlapping nodes still contributing.
-QA-POP-05,population,Every high-impact extreme population carries a review disposition.,True,pass_with_exceptions,high,"411 extremes at or above 250,000; 0 without a disposition, 40 awaiting a human decision."
-QA-ENT-01,entity,"High-population duplicate candidates are classified, and resolution is reported separately from classification.",True,pass_with_exceptions,high,"108 high-population candidates, 14 resolved or accepted, 94 still ambiguous."
+QA-POP-05,population,Every high-impact extreme population carries a review disposition.,True,pass_with_exceptions,high,"411 extremes at or above 250,000; 0 without a disposition, 45 awaiting a human decision."
+QA-ENT-01,entity,"High-population duplicate candidates are classified, and resolution is reported separately from classification.",True,pass_with_exceptions,high,"115 high-population candidates, 12 resolved or accepted, 103 still ambiguous."
 QA-ENT-02,entity,Aliases never create separate population mass.,True,pass,blocking,25 aliases checked.
 QA-ENT-04,entity,Records found to hold independent populations keep their mass.,True,pass,blocking,"30 independent-population records, 0 wrongly suppressed."
-QA-ENT-03,entity,Nested geographies do not contribute population mass.,True,pass,high,25 nested records.
+QA-ENT-03,entity,Nested geographies do not contribute population mass.,True,pass,high,32 nested records.
 QA-ADM-01,entity,A pure administrative region total can neither anchor nor carry mass.,True,pass,blocking,19 pure region totals.
 QA-ADM-02,entity,A reviewed metro-relevant city-region is not removed from every modelling role.,True,pass,high,"2 declared city-regions, 2 still anchor-eligible."
 QA-ADM-03,entity,"Unresolved geographic units are held back and queued, not silently kept.",True,pass_with_exceptions,medium,4 unresolved units awaiting review.

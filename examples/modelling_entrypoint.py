@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """How the modelling phase starts from the cleaned data.
 
-This is not a model.  It is the five lines the MSA generation pipeline begins
-with, printed as a handoff summary so the contract between the two phases is
-concrete and testable:
+This is not the model - that lives in ``src/msa_modelling`` and runs via
+``python run_modelling.py``.  This is the handoff itself: the few lines the MSA
+generation pipeline begins with, printed as a summary so the contract between
+the two phases stays concrete and checkable.
 
     python examples/modelling_entrypoint.py
 """

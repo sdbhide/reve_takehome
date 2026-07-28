@@ -3,8 +3,8 @@ source_records,25410,1.001
 model_nodes,25385,1.0
 destination_Model_Node,25385,1.0
 destination_Alias_Mapped_To_Primary_Node,25,0.001
-Eligible_For_Anchor_Detection,23912,0.942
-Eligible_For_Local_Mass,23913,0.942
+Eligible_For_Anchor_Detection,23906,0.9417
+Eligible_For_Local_Mass,23907,0.9418
 Eligible_For_Metro_Assignment,25385,1.0
-Eligible_For_Metro_Label,23911,0.9419
+Eligible_For_Metro_Label,23905,0.9417
 Eligible_For_Validation,6025,0.2373
