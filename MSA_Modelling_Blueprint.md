@@ -1,5 +1,27 @@
 # Metropolitan Statistical Area (MSA) Generation: Modelling Blueprint
 
+## Index
+
+- [1. Objective](#1-objective)
+- [2. Unit of Analysis](#2-unit-of-analysis)
+- [3. Inputs](#3-inputs)
+- [4. Expected Outputs](#4-expected-outputs)
+  - [Required Final CSV Columns](#required-final-csv-columns)
+- [5. Modelling Stages](#5-modelling-stages)
+  - [Stage 1: Clean and Validate Records](#stage-1-clean-and-validate-records)
+  - [Stage 2: Identify Candidate Metropolitan Cores](#stage-2-identify-candidate-metropolitan-cores)
+  - [Stage 3: Merge Related Cores](#stage-3-merge-related-cores)
+  - [Stage 4: Assign Surrounding Cities (Spokes)](#stage-4-assign-surrounding-cities-spokes)
+  - [Stage 5: Leave Weakly Connected Cities as Non-Metro](#stage-5-leave-weakly-connected-cities-as-non-metro)
+  - [Stage 6: Generate Labels](#stage-6-generate-labels)
+  - [Stage 7: Evaluate and Tune the Results](#stage-7-evaluate-and-tune-the-results)
+- [6. What This Method Is](#6-what-this-method-is)
+- [7. What the Model Measures - and What It Does Not](#7-what-the-model-measures---and-what-it-does-not)
+- [8. Known Failure Modes](#8-known-failure-modes)
+- [9. Parameter Selection as Sensitivity Analysis](#9-parameter-selection-as-sensitivity-analysis)
+
+---
+
 ## 1. Objective
 Create operational metropolitan clusters using city location, population, and surrounding settlement density, while explicitly identifying non-metro locations. The objective is to build a programmatic, border-agnostic algorithm that mirrors real-world economic and commuting gravity rather than relying on static political boundaries.
 
