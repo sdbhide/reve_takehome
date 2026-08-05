@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Operational MSA Generation — Defense Deck</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --line: #d7dee8;
+      --line2: #e8edf3;
+      --panel: #f8fafc;
+      --panel2: #f1f5f9;
+      --blue: #1d4ed8;
+      --blue2: #2563eb;
+      --cyan: #0891b2;
+      --green: #047857;
+      --amber: #b45309;
+      --red: #b91c1c;
+      --shadow: 0 18px 45px rgba(15, 23, 42, .08);
+      --radius: 22px;
+      --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      overflow: hidden;
+    }
+
+    .deck { width: 100vw; height: 100vh; position: relative; }
+
+    .slide {
+      display: none;
+      position: absolute;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      padding: 46px 64px 52px;
+      background: #fff;
+    }
+
+    .slide.active {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 24px;
+      animation: fade .16s ease-out;
+    }
+
+    @keyframes fade {
+      from { opacity: .55; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 34px;
+      align-items: start;
+      border-bottom: 1px solid var(--line2);
+      padding-bottom: 20px;
+    }
+
+    .eyebrow {
+      font-size: 13px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--blue);
+      font-weight: 850;
+      margin-bottom: 9px;
+    }
+
+    h1, h2, h3, h4, p { margin: 0; }
+    h1 {
+      font-size: clamp(48px, 5.7vw, 78px);
+      line-height: .98;
+      max-width: 1180px;
+      letter-spacing: -.055em;
+      color: var(--ink);
+    }
+    h2 {
+      font-size: clamp(34px, 3.8vw, 56px);
+      line-height: 1.03;
+      max-width: 1160px;
+      letter-spacing: -.04em;
+      color: var(--ink);
+    }
+    h3 {
+      font-size: 24px;
+      line-height: 1.12;
+      letter-spacing: -.02em;
+      margin-bottom: 14px;
+      color: var(--ink);
+    }
+    h4 {
+      font-size: 18px;
+      color: var(--blue);
+      margin-bottom: 6px;
+      letter-spacing: -.01em;
+    }
+
+    .subtitle {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 25px;
+      line-height: 1.26;
+      max-width: 980px;
+    }
+
+    .slide-num {
+      font-family: var(--mono);
+      color: var(--subtle);
+      font-size: 15px;
+      padding: 6px 0 0;
+      white-space: nowrap;
+    }
+
+    main {
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      color: var(--subtle);
+      font-family: var(--mono);
+      font-size: 13px;
+      border-top: 1px solid var(--line2);
+      padding-top: 14px;
+    }
+
+    .thesis {
+      max-width: 1060px;
+      border-left: 7px solid var(--blue);
+      padding: 18px 0 18px 28px;
+      font-size: 32px;
+      line-height: 1.22;
+      letter-spacing: -.02em;
+      color: var(--ink);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 34px;
+      align-items: center;
+    }
+    .two-col.top { align-items: start; }
+    .wide-narrow {
+      display: grid;
+      grid-template-columns: 1.18fr .82fr;
+      gap: 34px;
+      align-items: center;
+    }
+    .narrow-wide {
+      display: grid;
+      grid-template-columns: .86fr 1.14fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .flat {
+      box-shadow: none;
+      background: #fff;
+    }
+
+    .body {
+      font-size: 23px;
+      line-height: 1.34;
+      color: var(--muted);
+    }
+    .body strong { color: var(--ink); }
+
+    ul { margin: 0; padding-left: 26px; color: var(--muted); }
+    li {
+      font-size: 22px;
+      line-height: 1.28;
+      margin: 9px 0;
+    }
+    .tight li { font-size: 19px; margin: 6px 0; }
+    .mini li { font-size: 16px; margin: 4px 0; }
+
+    .callout {
+      border-left: 6px solid var(--blue);
+      background: #eef6ff;
+      padding: 16px 20px;
+      border-radius: 0 16px 16px 0;
+      color: var(--ink);
+      font-size: 22px;
+      line-height: 1.26;
+      font-weight: 650;
+    }
+    .warn { border-left-color: var(--amber); background: #fffbeb; }
+    .good { border-left-color: var(--green); background: #ecfdf5; }
+    .danger { border-left-color: var(--red); background: #fef2f2; }
+
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .step {
+      min-height: 162px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #fff;
+      padding: 18px 15px;
+      position: relative;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .step:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--blue);
+      font-size: 26px;
+      font-weight: 900;
+      z-index: 2;
+    }
+    .step .k {
+      color: var(--blue);
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .step .label {
+      color: var(--ink);
+      font-size: 22px;
+      line-height: 1.11;
+      font-weight: 850;
+      letter-spacing: -.02em;
+    }
+    .step .note {
+      color: var(--subtle);
+      font-size: 15px;
+      line-height: 1.16;
+    }
+
+    .validation-lane {
+      margin-top: 22px;
+      border: 1px dashed #d97706;
+      color: #92400e;
+      background: #fffbeb;
+      border-radius: 17px;
+      padding: 15px 20px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 750;
+    }
+
+    .reason-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 22px;
+    }
+    .reason {
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .reason .tag {
+      font-family: var(--mono);
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+    .reason p {
+      font-size: 18px;
+      color: var(--muted);
+      line-height: 1.22;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .stat {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .stat .num {
+      font-family: var(--mono);
+      color: var(--blue);
+      font-size: 37px;
+      line-height: 1;
+      letter-spacing: -.045em;
+      font-weight: 950;
+    }
+    .stat .txt {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.18;
+    }
+
+    .formula {
+      font-family: Georgia, "Times New Roman", serif;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      color: var(--ink);
+      padding: 22px 16px;
+      text-align: center;
+      font-size: 38px;
+      line-height: 1.18;
+      margin: 15px 0 18px;
+      box-shadow: var(--shadow);
+    }
+    .formula small {
+      display: block;
+      margin-top: 10px;
+      color: var(--muted);
+      font-family: var(--font);
+      font-size: 17px;
+      line-height: 1.2;
+    }
+
+    .thresholds {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: stretch;
+      gap: 12px;
+      margin: 16px 0 20px;
+    }
+    .threshold {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .threshold .num {
+      font-family: var(--mono);
+      color: var(--green);
+      font-size: 35px;
+      font-weight: 950;
+      letter-spacing: -.04em;
+    }
+    .threshold .desc {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.17;
+      margin-top: 7px;
+    }
+    .or {
+      align-self: center;
+      color: var(--subtle);
+      font-weight: 900;
+      font-size: 18px;
+      padding: 0 2px;
+    }
+
+    .rings {
+      height: 364px;
+      position: relative;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at center, rgba(37,99,235,.06), transparent 38%),
+        linear-gradient(145deg, #fff, #f8fafc);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .ring {
+      position: absolute;
+      border: 2px solid rgba(37, 99, 235, .33);
+      border-radius: 50%;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .ring.r1 { width: 110px; height: 110px; }
+    .ring.r2 { width: 214px; height: 214px; border-color: rgba(8, 145, 178, .32); }
+    .ring.r3 { width: 322px; height: 322px; border-color: rgba(180, 83, 9, .24); }
+    .dot {
+      position: absolute;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--blue2);
+      box-shadow: 0 0 0 7px rgba(37,99,235,.12);
+    }
+    .dot.core { left: calc(50% - 8px); top: calc(50% - 8px); background: var(--green); box-shadow: 0 0 0 8px rgba(4,120,87,.12); }
+    .d1 { left: 41%; top: 39%; opacity: .95; }
+    .d2 { left: 59%; top: 44%; opacity: .82; }
+    .d3 { left: 31%; top: 61%; opacity: .62; }
+    .d4 { left: 70%; top: 68%; opacity: .42; }
+    .d5 { left: 20%; top: 32%; opacity: .32; }
+    .ring-label {
+      position: absolute;
+      color: var(--subtle);
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .rl1 { left: 57%; top: 41%; }
+    .rl2 { left: 63%; top: 30%; }
+    .rl3 { left: 72%; top: 20%; }
+
+    .chain {
+      height: 222px;
+      position: relative;
+      margin: 8px 0 8px;
+    }
+    .node {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      border: 2px solid var(--blue2);
+      border-radius: 50%;
+      color: var(--blue);
+      background: #eff6ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 950;
+    }
+    .edge {
+      position: absolute;
+      height: 4px;
+      background: rgba(37,99,235,.28);
+      transform-origin: left center;
+    }
+    .cap {
+      position: absolute;
+      height: 118px;
+      width: 4px;
+      background: var(--amber);
+      top: 52px;
+      left: 68.5%;
+      box-shadow: 0 0 0 7px rgba(180,83,9,.12);
+    }
+    .cap-label {
+      position: absolute;
+      top: 5px;
+      left: 58%;
+      color: var(--amber);
+      font-weight: 850;
+      font-size: 17px;
+    }
+
+    .axis {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .box {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 17px;
+      padding: 16px;
+    }
+    .box p {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.22;
+    }
+
+    .comparison {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      font-size: 16px;
+      color: var(--muted);
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .comparison th, .comparison td {
+      text-align: left;
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--line2);
+      vertical-align: top;
+    }
+    .comparison tr:last-child td { border-bottom: none; }
+    .comparison th {
+      background: var(--panel2);
+      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    .progress {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 4px;
+      background: #edf2f7;
+      z-index: 20;
+    }
+    .bar {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      transition: width .16s ease;
+    }
+
+    .controls {
+      position: fixed;
+      right: 20px;
+      bottom: 16px;
+      display: flex;
+      gap: 8px;
+      z-index: 30;
+    }
+    button {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-family: var(--mono);
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+    button:hover { background: var(--panel); }
+
+    .notes {
+      position: fixed;
+      left: 24px;
+      bottom: 18px;
+      max-width: 720px;
+      color: var(--subtle);
+      font-size: 13px;
+      font-family: var(--mono);
+      z-index: 30;
+    }
+
+    .appendix-tag {
+      display: inline-flex;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      background: #fffbeb;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 13px;
+      font-weight: 850;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .badge {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 17px;
+      font-weight: 750;
+    }
+
+    @media print {
+      body { overflow: visible; }
+      .deck { height: auto; }
+      .slide, .slide.active {
+        display: block !important;
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        page-break-after: always;
+      }
+      .progress, .controls, .notes { display: none; }
+    }
+
+    @media (max-width: 950px) {
+      .slide { padding: 34px 28px 46px; }
+      .two-col, .wide-narrow, .narrow-wide, .pipeline, .reason-row, .thresholds { grid-template-columns: 1fr; }
+      .step:not(:last-child)::after { display: none; }
+      h1 { font-size: 42px; }
+      h2 { font-size: 34px; }
+      li, .body { font-size: 19px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="deck" id="deck">
+
+    <section class="slide active" data-notes="Open with the thesis and the interpretability rationale. Keep this tight.">
+      <header>
+        <div>
+          <div class="eyebrow">Pitch summary</div>
+          <h1>Generating Operational Metropolitan Areas from Population and Geography</h1>
+          <p class="subtitle">Cleaning, mathematical design, evaluation, and limitations</p>
+        </div>
+        <div class="slide-num">01 / 10</div>
+      </header>
+      <main>
+        <div class="wide-narrow">
+          <p class="thesis">I built a two-phase pipeline that first creates trustworthy settlement nodes and then groups them into interpretable metropolitan systems without using Traditional MSA as a model input.</p>
+          <div class="panel">
+            <h3>Why fully interpretable?</h3>
+            <p class="body">The downstream application was not specified, and there was no reliable global benchmark to optimize against. With a known objective and trustworthy labels, a more complex non-interpretable model could be reasonable; here, explainability is the safer default.</p>
+          </div>
+        </div>
+      </main>
+      <footer>
+        <span>Operational MSA Generation</span>
+        <span>auditable · deterministic · interpretable</span>
+      </footer>
+    </section>
+
+    <section class="slide" data-notes="Explain one sentence per stage. Emphasize the validation-only Traditional MSA path.">
+      <header>
+        <div>
+          <div class="eyebrow">Slide 2</div>
+          <h2>End-to-end pipeline</h2>
+        </div>
+        <div class="slide-num">02 / 10</div>
+      </header>
+      <main>
+        <div class="pipeline">
+          <div class="step"><div class="k">Input</div><div class="label">25,410 source records</div><div class="note">Raw rows preserved and versioned</div></div>
+          <div class="step"><div class="k">Phase 1</div><div class="label">Cleaning + entity resolution</div><div class="note">Eligibility decided before modelling</div></div>
+          <div class="step"><div class="k">Contract</div><div class="label">25,385 settlement nodes</div><div class="note">Approved model input only</div></div>
+          <div class="step"><div class="k">Phase 2</div><div class="label">Cores, hubs, spokes</div><div class="note">Interpretable spatial rules</div></div>
+          <div class="step"><div class="k">Output</div><div class="label">25,410 final assignments</div><div class="note">Expanded back to source rows</div></div>
+        </div>
+        <div class="validation-lane">Traditional MSA is preserved for post-model validation only. It does not correct identities, coordinates, populations, anchors, merges, or assignments.</div>
+        <div class="reason-row">
+          <div class="reason"><div class="tag">Why not black box?</div><p>No known downstream objective to optimize.</p></div>
+          <div class="reason"><div class="tag">Why not supervised?</div><p>No reliable global benchmark label.</p></div>
+          <div class="reason"><div class="tag">Why this?</div><p>Every cluster and assignment can be explained by population, distance, and rules.</p></div>
+        </div>
+      </main>
+      <footer>
+        <span>Main defense</span>
+        <span>Every data decision is traceable back to a source row.</span>
+      </footer>
+    </section>
+
+    <section class="slide" data-notes="Focus on population as the model's mass variable.">
+      <header>
+        <div>
+          <div class="eyebrow">Slide 3</div>
+          <h2>Cleaning rationale: protect population mass</h2>
+        </div>
+        <div class="slide-num">03 / 10</div>
+      </header>
+      <main>
+        <div class="wide-narrow">
+          <div class="panel">
+            <h3>Three decisions before any spatial model can be trusted</h3>
+            <ul>
+              <li><strong>Unknown is not zero.</strong> Zero or missing population cannot anchor or add mass, but can still be assigned geographically.</li>
+              <li><strong>Administrative totals need semantics.</strong> Regional totals can create false cores; broad city-regions may still represent real metros.</li>
+              <li><strong>One population rule.</strong> A centralized rule determines whether population may be summed anywhere in the pipeline.</li>
+            </ul>
+            <div class="callout warn" style="margin-top:22px;">Population is the model’s mass variable, so uncertainty reduces eligibility instead of becoming a silent number.</div>
+          </div>
+          <div class="stats-grid">
+            <div class="stat"><div class="num">1,351</div><div class="txt">source records report zero population</div></div>
+            <div class="stat"><div class="num">25,385</div><div class="txt">nodes can still be assigned geographically</div></div>
+            <div class="stat"><div class="num">São Paulo</div><div class="txt">regional total held back from artificial anchoring</div></div>
+            <div class="stat"><div class="num">Hanoi</div><div class="txt">broad city representation retained as metro-relevant</div></div>
+          </div>
+        </div>
+      </main>
+      <footer>
+        <span>Main defense</span>
+        <span>Eligibility changes; raw evidence remains preserved.</span>
+      </footer>
+    </section>
+
+    <section class="slide" data-notes="Use Kansas City or Traditional MSA leakage as the spoken example.">
+      <header>
+        <div>
+          <div class="eyebrow">Slide 4</div>
+          <h2>Cleaning rationale: identity, overlap, and leakage</h2>
+        </div>
+        <div class="slide-num">04 / 10</div>
+      </header>
+      <main>
+        <div class="two-col top">
+          <div class="panel">
+            <h3>Identity ≠ population overlap</h3>
+            <ul>
+              <li>Similar names do not prove duplicate identity.</li>
+              <li>Nearby independent municipalities must remain distinct.</li>
+              <li>Containment and aliases prevent duplicate population mass.</li>
+            </ul>
+            <div class="axis">
+              <div class="box"><h4>Kansas City MO / KS</h4><p>Distinct jurisdictions; both populations retained.</p></div>
+              <div class="box"><h4>Santiago duplicates</h4><p>Same geographic entity; one authoritative population retained.</p></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Traditional MSA quarantine</h3>
+            <ul>
+              <li>Not used for identity, coordinates, population, anchors, merging, or assignment.</li>
+              <li>Used only after generated clusters exist.</li>
+              <li>Screened into a higher-confidence benchmark subset.</li>
+            </ul>
+            <div class="stats-grid" style="margin-top:18px;">
+              <div class="stat"><div class="num">25</div><div class="txt">alias merges</div></div>
+              <div class="stat"><div class="num">117</div><div class="txt">records lose mass eligibility via duplicate/containment logic</div></div>
+              <div class="stat"><div class="num">915</div><div class="txt">US labels failed state-code screen</div></div>
+              <div class="stat"><div class="num">6,025</div><div class="txt">higher-confidence benchmark records</div></div>
+            </div>
+          </div>
+        </div>
+      </main>
+      <footer>
+        <span>Main defense</span>
+        <span>Prevent duplicate mass and prevent benchmark leakage.</span>
+      </footer>
+    </section>
+
+    <section class="slide" data-notes="Important correction: anchor formation uses both absolute own-population/catchment floors and the decayed local mass scoring.">
+      <header>
+        <div>
+          <div class="eyebrow">Slide 5</div>
+          <h2>Mathematical rationale I: defining metropolitan mass</h2>
+        </div>
+        <div class="slide-num">05 / 10</div>
+      </header>
+      <main>
+        <div class="narrow-wide">
+          <div class="rings">
+            <div class="ring r3"></div>
+            <div class="ring r2"></div>
+            <div class="ring r1"></div>
+            <div class="dot core"></div>
+            <div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div><div class="dot d4"></div><div class="dot d5"></div>
+            <div class="ring-label rl1">15 mi</div>
+            <div class="ring-label rl2">30 mi</div>
+            <div class="ring-label rl3">50 mi</div>
+          </div>
+          <div class="panel">
+            <h3>Anchor eligibility uses both scale and local density</h3>
+            <div class="thresholds">
+              <div class="threshold"><div class="num">&gt; 50k</div><div class="desc">own population qualifies a settlement for core consideration</div></div>
+              <div class="or">OR</div>
+              <div class="threshold"><div class="num">&gt; 250k</div><div class="desc">population within the tight 15-mile catchment</div></div>
+            </div>
+            <div class="formula">LocalMass<sub>i</sub> = Σ Population<sub>j</sub> · e<sup>−d<sub>ij</sub>/25km</sup><small>Mass-eligible neighbors only; distance-decayed surrounding concentration.</small></div>
+            <ul class="tight">
+              <li>The absolute floor prevents tiny outliers from becoming cores.</li>
+              <li>The decay model captures surrounding metropolitan concentration.</li>
+              <li>15 / 30 / 50-mile bands keep the density evidence interpretable.</li>
+              <li>A 50-mile catchment floor alone was too broad: 21,166 of 25,385 settlements became candidate anchors.</li>
+            </ul>
+          </div>
+        </div>
+      </main>
+      <footer>
+        <span>Main defense</span>
+        <span>Core detection combines own population, tight catchment mass, and distance-decayed local mass.</span>
+      </footer>
+    </section>
+
+    <section class="slide" data-notes="Mention actual merge thresholds.">
+      <header>
+        <div>
+          <div class="eyebrow">Slide 6</div>
+          <h2>Mathematical rationale II: prominence and polycentricity</h2>
+        </div>
+        <div class="slide-num">06 / 10</div>
+      </header>
+      <main>
+        <div class="two-col">
+          <div class="panel">
+            <h3>Prominence should demote, not manufacture mass</h3>
+            <ul>
+              <li>An isolated small settlement can have perfect relative prominence.</li>
+              <li>If prominence were additive, isolation could compensate for lack of population.</li>
+              <li>As a discount, it demotes cities standing next to much stronger neighbors.</li>
+            </ul>
+            <div class="callout good" style="margin-top:20px;">Anchor strength combines transformed own population, local mass, regional prominence, and minimum eligibility floors.</div>
+          </div>
+          <div class="panel">
+            <h3>Polycentric hubs need bounded merging</h3>
+            <p class="body">Candidate cores merge when they are close enough to behave as one hub: within 15 miles, or within 35 miles with continuity evidence. A 50-mile hub-span cap prevents transitive corridor chains.</p>
+            <div class="chain">
+              <div class="edge" style="left:11%;top:102px;width:25%;"></div>
+              <div class="edge" style="left:34%;top:102px;width:25%;"></div>
+              <div class="edge" style="left:57%;top:102px;width:25%;"></div>
+              <div class="node" style="left:5%;top:70px;">A</div>
+              <div class="node" style="left:28%;top:70px;">B</div>
+              <div class="node" style="left:51%;top:70px;">C</div>
+              <div class="node" style="left:74%;top:70px;">D</div>
+              <div class="cap"></div>
+              <div class="cap-label">50-mile hub-span cap</div>
+            </div>
+            <ul class="tight">
+              <li>Preserve Dallas–Fort Worth and SF–Oakland–San Jose.</li>
+              <li>Reject uncontrolled Rhine–Randstad chaining.</li>
+              <li>Early failure: 44-core Cologne–Amsterdam chain.</li>
+            </ul>
+          </div>
+        </div>
+      </main>
+      <footer>
+        <span>Main defense</span>
+        <span>Core strength and hub membership are separate decisions.</span>
+      </footer>
+    </section>
+
+    <section class="slide" data-notes="Include operating thresholds: 65 miles / min attraction 150.">
+      <header>
+        <div>
+          <div class="eyebrow">Slide 7</div>
+          <h2>Mathematical rationale III: assignment, non-metro, and confidence</h2>
+        </div>
+        <div class="slide-num">07 / 10</div>
+      </header>
+      <main>
+        <div class="wide-narrow">
+          <div class="panel">
+            <h3>Assignment is gravity-style attraction</h3>
+            <div class="formula">Attraction<sub>ic</sub> = CoreMass<sub>c</sub> / Distance<sub>ic</sub><sup>2</sup><small>Distance is to the hub’s population-weighted center.</small></div>
+            <ul>
+              <li>Larger hubs exert more pull; pull weakens quickly with distance.</li>
+              <li>Baseline assignment requires a hub within <strong>65 miles</strong>.</li>
+              <li>The strongest pull must clear minimum attraction <strong>150</strong>.</li>
+              <li>Otherwise, the city is explicitly classified as <strong>Non-Metro</strong>.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Why the spoke’s own population is absent</h3>
+            <ul class="tight">
+              <li>For one settlement, own population is constant across candidate hubs.</li>
+              <li>It cannot change which hub wins.</li>
+              <li>Including it would make unknown-population settlements score zero.</li>
+            </ul>
+            <div class="callout warn" style="margin-top:20px;">Confidence uses the winning pull, the runner-up margin, and proximity; every assignment can be explained.</div>
+          </div>
+        </div>
+      </main>
+      <footer>
+        <span>Main defense</span>
+        <span>Weak spatial relationships remain non-metro instead of being forced into clusters.</span>
+      </footer>
+    </section>
+
+    <section class="slide" data-notes="Do not call this accuracy. State outputs, benchmark, and qualifier.">
+      <header>
+        <div>
+          <div class="eyebrow">Slide 8</div>
+          <h2>Results and honest evaluation</h2>
+        </div>
+        <div class="slide-num">08 / 10</div>
+      </header>
+      <main>
+        <div class="two-col">
+          <div>
+            <div class="stats-grid">
+              <div class="stat"><div class="num">2,421</div><div class="txt">generated metros</div></div>
+              <div class="stat"><div class="num">451</div><div class="txt">polycentric metros</div></div>
+              <div class="stat"><div class="num">76.9%</div><div class="txt">settlements assigned to a metro</div></div>
+              <div class="stat"><div class="num">96.9%</div><div class="txt">represented population assigned to a metro</div></div>
+            </div>
+            <div class="callout" style="margin-top:18px;">Also: 90 cross-border metros, 5,862 non-metro settlements, 1,240 singleton metros.</div>
+          </div>
+          <div class="panel">
+            <h3>Higher-confidence US benchmark</h3>
+            <ul>
+              <li><strong>6,025</strong> benchmark records after screening.</li>
+              <li><strong>85.1%</strong> metro / non-metro agreement.</li>
+              <li><strong>0.843</strong> traditional-metro recall.</li>
+              <li><strong>0.876</strong> traditional-non-metro recall.</li>
+              <li><strong>0.845</strong> conditional pairwise F1.</li>
+            </ul>
+            <div class="callout warn" style="margin-top:17px;">Conditional clustering metrics exclude metro/non-metro disagreements; they are not overall accuracy.</div>
+          </div>
+        </div>
+      </main>
+      <footer>
+        <span>Main defense</span>
+        <span>Parameters are benchmark-constrained, not benchmark-dictated.</span>
+      </footer>
+    </section>
+
+    <section class="slide" data-notes="Compare only three alternatives aloud. Leave the rest in the visual.">
+      <header>
+        <div>
+          <div class="eyebrow">Slide 9</div>
+          <h2>Alternative frameworks considered</h2>
+        </div>
+        <div class="slide-num">09 / 10</div>
+      </header>
+      <main>
+        <div class="panel">
+          <table class="comparison">
+            <thead>
+              <tr><th>Framework</th><th>What it offers</th><th>Why not baseline?</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Deep / black-box model</strong></td><td>Could learn richer nonlinear structure if a clear target existed.</td><td>No downstream loss function and no reliable global benchmark; interpretability mattered more.</td></tr>
+              <tr><td><strong>Supervised classification</strong></td><td>Could optimize against labels.</td><td>Traditional MSA is noisy, US-specific, and validation-only.</td></tr>
+              <tr><td><strong>DBSCAN / HDBSCAN</strong></td><td>Natural density clusters and noise.</td><td>Sensitive to uneven settlement sampling; population mass is not central.</td></tr>
+              <tr><td><strong>Graph communities</strong></td><td>Flexible settlement connections.</td><td>Edge construction would hide its own distance/mass assumptions.</td></tr>
+              <tr><td><strong>Full gravity model</strong></td><td>Closest conceptual extension.</td><td>Needs employment, travel time, networks, or border impedance not supplied.</td></tr>
+              <tr><td><strong>Official-boundary lookup</strong></td><td>Reproduces existing definitions.</td><td>Not border-agnostic; definitions are inconsistent and unavailable globally.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout good" style="margin-top:18px;">The chosen model borrows from density clustering, gravity models, and graph logic while keeping assumptions visible and aligned with the supplied data.</div>
+      </main>
+      <footer>
+        <span>Main defense</span>
+        <span>Alternatives either require unavailable data or hide equally important assumptions.</span>
+      </footer>
+    </section>
+
+    <section class="slide" data-notes="Close cleanly and invite questions into appendix.">
+      <header>
+        <div>
+          <div class="eyebrow">Slide 10</div>
+          <h2>Conclusion</h2>
+        </div>
+        <div class="slide-num">10 / 10</div>
+      </header>
+      <main>
+        <div class="two-col">
+          <div class="panel">
+            <h3>Why this is defensible</h3>
+            <ul>
+              <li>Cleaning decisions change eligibility instead of silently rewriting uncertainty.</li>
+              <li>Population mass is protected from aliases, containment, unknown values, and administrative totals.</li>
+              <li>Traditional MSA is isolated from model construction.</li>
+              <li>The math is interpretable: local mass, absolute core floors, prominence, polycentric hubs, attraction, and non-metro thresholds.</li>
+              <li>Evaluation states exactly what the benchmark can and cannot prove.</li>
+            </ul>
+          </div>
+          <div>
+            <p class="thesis" style="font-size:30px;margin-top:0;">This is not a claim to discover the one true definition of a metropolitan area. It is a reproducible, inspectable operating model built from the information the dataset can actually support.</p>
+            <div class="badge-row">
+              <div class="badge">Auditable</div><div class="badge">Interpretable</div><div class="badge">Reproducible</div><div class="badge">Global</div><div class="badge">Testable</div><div class="badge">Limited</div>
+            </div>
+          </div>
+        </div>
+      </main>
+      <footer>
+        <span>Discussion entry point</span>
+        <span>Backup slides: cleaning edge cases · thresholds · sensitivity · benchmark · failures</span>
+      </footer>
+    </section>
+
+    <section class="slide" data-notes="If asked what cleaning did stage-by-stage.">
+      <header><div><div class="appendix-tag">Appendix</div><h2>Full cleaning pipeline</h2></div><div class="slide-num">A</div></header>
+      <main>
+        <div class="panel">
+          <ul class="tight">
+            <li><strong>0.</strong> Freeze source and establish governance.</li>
+            <li><strong>1.</strong> Validate schema and field integrity.</li>
+            <li><strong>2.</strong> Standardize city, region, and country strings.</li>
+            <li><strong>3.</strong> Assess population quality.</li>
+            <li><strong>4.</strong> Validate coordinates and geographic plausibility.</li>
+            <li><strong>5.</strong> Resolve duplicates, aliases, and overlapping geographies.</li>
+            <li><strong>6.</strong> Isolate Traditional MSA for validation only.</li>
+            <li><strong>7.</strong> Assess country sample support.</li>
+            <li><strong>8.</strong> Construct model-ready settlement nodes.</li>
+            <li><strong>9.</strong> Run QA and acceptance gates.</li>
+          </ul>
+        </div>
+      </main>
+      <footer><span>Appendix</span><span>Outputs include rule registry, decision log, crosswalk, QA reports.</span></footer>
+    </section>
+
+    <section class="slide" data-notes="Use for eligibility questions.">
+      <header><div><div class="appendix-tag">Appendix</div><h2>Eligibility matrix</h2></div><div class="slide-num">B</div></header>
+      <main>
+        <div class="panel">
+          <table class="comparison">
+            <thead><tr><th>Condition</th><th>Anchor</th><th>Mass</th><th>Assign</th><th>Label</th><th>Output</th></tr></thead>
+            <tbody>
+              <tr><td>Valid distinct settlement</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+              <tr><td>Unknown or zero population</td><td>No</td><td>No</td><td>Yes</td><td>Usually no</td><td>Yes</td></tr>
+              <tr><td>Alias duplicate</td><td>No</td><td>No</td><td>Mapped</td><td>Alias only</td><td>Yes</td></tr>
+              <tr><td>Nested population</td><td>No until resolved</td><td>No until resolved</td><td>Case-specific</td><td>Case-specific</td><td>Yes</td></tr>
+              <tr><td>Pure administrative total</td><td>No</td><td>No</td><td>Case-specific</td><td>No</td><td>Yes</td></tr>
+              <tr><td>Invalid coordinates</td><td>No</td><td>No</td><td>No</td><td>No</td><td>Exception</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+      <footer><span>Appendix</span><span>Retention and modelling eligibility are intentionally separate.</span></footer>
+    </section>
+
+    <section class="slide" data-notes="Use for formula or threshold probing.">
+      <header><div><div class="appendix-tag">Appendix</div><h2>Parameter table: operating point</h2></div><div class="slide-num">C</div></header>
+      <main>
+        <div class="panel">
+          <table class="comparison">
+            <thead><tr><th>Stage</th><th>Parameter</th><th>Baseline</th><th>Role</th></tr></thead>
+            <tbody>
+              <tr><td>Core eligibility</td><td>Minimum own population</td><td>50,000</td><td>Allows substantial settlements to become candidate cores.</td></tr>
+              <tr><td>Core eligibility</td><td>Minimum 15-mile catchment mass</td><td>250,000</td><td>Allows dense local systems to qualify even if the named city is smaller.</td></tr>
+              <tr><td>Local mass</td><td>Distance decay scale</td><td>25 km</td><td>Nearby population contributes more strongly than distant population.</td></tr>
+              <tr><td>Core merging</td><td>Close merge distance</td><td>15 mi</td><td>Automatically permits very nearby cores to become one hub.</td></tr>
+              <tr><td>Core merging</td><td>Continuity merge distance</td><td>35 mi</td><td>Requires evidence of built-up continuity.</td></tr>
+              <tr><td>Core merging</td><td>Maximum hub span</td><td>50 mi</td><td>Prevents transitive corridor chaining.</td></tr>
+              <tr><td>Assignment</td><td>Maximum assignment distance</td><td>65 mi</td><td>Outer boundary for spoke assignment.</td></tr>
+              <tr><td>Assignment</td><td>Minimum attraction</td><td>150</td><td>Preserves explicit non-metro outcomes.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+      <footer><span>Appendix</span><span>Parameters define an operating point, not universal constants.</span></footer>
+    </section>
+
+    <section class="slide" data-notes="Use for questions on the underlying symbols and calibration ranges behind each stage's parameters.">
+      <header><div><div class="appendix-tag">Appendix</div><h2>Hyperparameter reference: symbols &amp; ranges</h2></div><div class="slide-num">D</div></header>
+      <main>
+        <div class="panel">
+          <table class="comparison">
+            <thead><tr><th>Pipeline Stage</th><th>Hyperparameter</th><th>Symbol</th><th>Typical Range</th><th>Effect When Increased</th></tr></thead>
+            <tbody>
+              <tr><td>Mass summation</td><td>Kernel search radius</td><td><em>R</em></td><td>10–30 km</td><td>Smooths urban boundaries; integrates suburbs into core mass.</td></tr>
+              <tr><td>Mass summation</td><td>Distance decay rate</td><td><em>β</em></td><td>5–15 km</td><td>Slows distance decay, extending local spatial weight.</td></tr>
+              <tr><td>Anchor detection</td><td>Density z-score threshold</td><td><em>Z</em><sub>anchor</sub></td><td>1.0σ–2.0σ</td><td>Decreases the total number of detected metro anchors.</td></tr>
+              <tr><td>Anchor detection</td><td>Population floor</td><td><em>P</em><sub>anchor</sub></td><td>25,000–50,000</td><td>Restricts standalone core qualification.</td></tr>
+              <tr><td>Core aggregation</td><td>Merge distance</td><td><em>d</em><sub>merge</sub></td><td>15–30 km</td><td>Aggregates adjacent urban cores into unified polycentric metros.</td></tr>
+              <tr><td>Spoke assignment</td><td>Gravity decay exponent</td><td><em>γ</em></td><td>1.5–2.5</td><td>Restricts hub catchment to immediate spatial neighbors.</td></tr>
+              <tr><td>Spoke assignment</td><td>Pull cutoff</td><td><em>τ</em><sub>gravity</sub></td><td>Regionally calibrated</td><td>Increases the proportion of unassigned singletons.</td></tr>
+              <tr><td>Spoke assignment</td><td>Max catchment distance</td><td><em>d</em><sub>max</sub></td><td>100–150 km</td><td>Limits geographic reach of dominant megacities.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warn" style="margin-top:18px;">These ranges frame the sensitivity space around the Appendix C operating point; classical Newtonian decay (γ = 2.0) is the default gravity exponent.</div>
+      </main>
+      <footer><span>Appendix</span><span>Symbols mirror the density, anchor, merge, and assignment stages defined earlier.</span></footer>
+    </section>
+
+    <section class="slide" data-notes="Use for tuning questions.">
+      <header><div><div class="appendix-tag">Appendix</div><h2>Tuning and sensitivity</h2></div><div class="slide-num">E</div></header>
+      <main>
+        <div class="panel">
+          <ul>
+            <li>Parameter sweep ranks on balanced metro / non-metro recall in calibration regions.</li>
+            <li>The held-out West region is reported but does not choose parameters.</li>
+            <li>Conditional F1 can improve when the model gives up and leaves more places non-metro.</li>
+            <li>One-parameter sensitivity shows the benchmark score moves less than the world output.</li>
+            <li>Minimum core population and minimum attraction are the strongest granularity levers.</li>
+          </ul>
+          <div class="callout warn" style="margin-top:22px;">The operating point is selected as a defensible balance, not as a mathematically identified optimum.</div>
+        </div>
+      </main>
+      <footer><span>Appendix</span><span>Useful phrase: benchmark-constrained, not benchmark-optimized.</span></footer>
+    </section>
+
+    <section class="slide" data-notes="Use if they ask about singleton metros.">
+      <header><div><div class="appendix-tag">Appendix</div><h2>Singleton metros: diagnose, don’t hide</h2></div><div class="slide-num">F</div></header>
+      <main>
+        <div class="stats-grid">
+          <div class="stat"><div class="num">1,240</div><div class="txt">singleton metros total</div></div>
+          <div class="stat"><div class="num">366</div><div class="txt">isolated in the represented sample</div></div>
+          <div class="stat"><div class="num">403</div><div class="txt">surrounded entirely by metro cores</div></div>
+          <div class="stat"><div class="num">471</div><div class="txt">have non-metro neighbors; threshold-sensitive cases</div></div>
+        </div>
+        <div class="callout" style="margin-top:28px;">A singleton means no other represented node passed the assignment rule; it does not prove no urban population exists nearby.</div>
+      </main>
+      <footer><span>Appendix</span><span>Singletons are three different phenomena, not one failure mode.</span></footer>
+    </section>
+
+  </div>
+
+  <div class="notes" id="notes"></div>
+  <div class="controls">
+    <button id="prev" title="Previous slide">←</button>
+    <button id="next" title="Next slide">→</button>
+    <button id="toggleNotes" title="Toggle notes">notes</button>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const bar = document.getElementById('bar');
+    const notes = document.getElementById('notes');
+    const prev = document.getElementById('prev');
+    const next = document.getElementById('next');
+    const toggleNotes = document.getElementById('toggleNotes');
+    let index = 0;
+    let notesOn = true;
+
+    function update() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === index));
+      bar.style.width = ((index + 1) / slides.length * 100) + '%';
+      notes.textContent = notesOn ? 'Speaker note: ' + (slides[index].dataset.notes || '') : '';
+      location.hash = String(index + 1).padStart(2, '0');
+    }
+
+    function go(delta) {
+      index = Math.min(slides.length - 1, Math.max(0, index + delta));
+      update();
+    }
+
+    function goTo(n) {
+      index = Math.min(slides.length - 1, Math.max(0, n));
+      update();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(1); }
+      if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(-1); }
+      if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+      if (e.key === 'End') { e.preventDefault(); goTo(slides.length - 1); }
+      if (e.key.toLowerCase() === 'n') { notesOn = !notesOn; update(); }
+    });
+
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    toggleNotes.addEventListener('click', () => { notesOn = !notesOn; update(); });
+
+    const hashNum = parseInt(location.hash.replace('#', ''), 10);
+    if (!isNaN(hashNum) && hashNum > 0) index = Math.min(slides.length - 1, hashNum - 1);
+    update();
+  </script>
+</body>
+</html>
